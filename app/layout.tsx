@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { Fraunces, Instrument_Sans } from "next/font/google";
+import "./globals.css";
+
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  axes: ["SOFT", "WONK", "opsz"],
+});
+
+const instrument = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Brian Vercauteren",
+  description: "Personal portfolio of Brian Vercauteren.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${instrument.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col">{children}</body>
+    </html>
+  );
+}

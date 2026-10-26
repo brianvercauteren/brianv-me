@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Brian Vercauteren · "Land of the Pines" design tokens
+   For a Next.js + Tailwind v4 + shadcn/ui project (what v0 generates).
+
+   Three layers, top to bottom:
+     1. PRIMITIVES  raw values, named for what they ARE   (--pine-700)
+     2. SEMANTIC    roles, named for what they DO          (--primary)
+     3. TAILWIND    exposes semantic roles as classes      (bg-primary)
+
+   The one rule: components only use semantic tokens or Tailwind classes.
+   Never hard-code a hex value, shadow, radius or duration in a component.
+
+   To change a value everywhere  -> edit a primitive.
+   To change what a role uses    -> repoint a semantic token.
+   Dark mode                     -> repoint semantic tokens inside .dark.
+
+   Fonts are loaded in app/layout.tsx with next/font, e.g.:
+     const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-fraunces" })
+     const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" })
+     <html className={`${fraunces.variable} ${instrument.variable}`}>
+   ========================================================================== */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+
+/* --------------------------------------------------------------------------
+   1. PRIMITIVES
+   Only define steps you actually use. Add new steps later; never rename.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Warm neutrals (lower number = lighter) */
+  --warm-25:  #FBFAF6;   /* card ivory */
+  --warm-50:  #F7F5EF;   /* page ivory */
+  --warm-100: #EDE6D8;   /* well */
+  --warm-200: #D9CDB8;   /* sand */
+  --warm-500: #6B6458;   /* muted ink */
+  --warm-700: #4E483F;   /* soft ink */
+  --warm-900: #2A2722;   /* warm ink */
+  --white:    #FFFFFF;
+
+  /* Brand */
+  --pine-700: #2F5D4E;
+  --pine-800: #234839;
+  --periwinkle-100: #D1D7EB;   /* periwinkle-400 at ~33% on ivory, as a solid */
+  --periwinkle-400: #839BE2;
+
+  /* Feedback (new, for form errors) */
+  --brick-600: #A3432B;
+
+  /* Type */
+  --font-family-fraunces: var(--font-fraunces, "Fraunces"), Georgia, serif;
+  --font-family-instrument: var(--font-instrument-sans, "Instrument Sans"), system-ui, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.8125rem;  /* 13px */
+  --font-size-base: 0.9375rem;  /* 15px */
+  --font-size-md:   1rem;       /* 16px */
+  --font-size-lg:   1.125rem;   /* 18px */
+  --font-size-xl:   1.5rem;     /* 24px */
+  --font-size-2xl:  2rem;       /* 32px */
+  --font-size-3xl:  3rem;       /* 48px */
+  --font-size-4xl:  4.25rem;    /* 68px */
+
+  --line-height-tight:   1.05;
+  --line-height-snug:    1.2;
+  --line-height-relaxed: 1.6;
+
+  --letter-spacing-140: 0.14em;
+
+  /* Radius */
+  --radius-12:   0.75rem;
+  --radius-18:   1.125rem;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --duration-180: 180ms;
+  --duration-240: 240ms;
+  --easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --easing-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* --------------------------------------------------------------------------
+   2. SEMANTIC (light)
+   shadcn/ui components read the first block of names. Below that are ours.
+   -------------------------------------------------------------------------- */
+:root {
+  /* shadcn roles */
+  --background:           var(--warm-50);
+  --foreground:           var(--warm-900);
+  --card:                 var(--warm-25);
+  --card-foreground:      var(--warm-900);
+  --popover:              var(--warm-25);
+  --popover-foreground:   var(--warm-900);
+  --primary:              var(--pine-700);
+  --primary-foreground:   var(--warm-50);
+  --secondary:            var(--periwinkle-100);
+  --secondary-foreground: var(--warm-900);
+  --muted:                var(--warm-100);
+  --muted-foreground:     var(--warm-500);
+  --accent:               var(--periwinkle-100);
+  --accent-foreground:    var(--warm-900);
+  --destructive:          var(--brick-600);
+  --border:               var(--warm-200);
+  --input:                var(--warm-200);
+  --ring:                 var(--pine-700);   /* focus ring: pine passes 3:1; periwinkle does not */
+  --radius:               var(--radius-18);
+
+  /* Our extra color roles */
+  --primary-hover:   var(--pine-800);
+  --foreground-soft: var(--warm-700);
+  --highlight:       var(--periwinkle-400);  /* decoration only: underlines, seal ring. Never text. */
+  --well:            var(--warm-100);
+
+  /* Type roles */
+  --font-heading:          var(--font-family-fraunces);
+  --font-heading-settings: "SOFT" 100, "WONK" 1;
+  --font-heading-weight:   var(--font-weight-medium);
+  --font-mark-weight:      var(--font-weight-bold);   /* the bv seal */
+  --font-body:             var(--font-family-instrument);
+
+  --type-display: clamp(2.5rem, 5vw, var(--font-size-4xl));
+  --type-title:   var(--font-size-xl);
+  --type-body:    var(--font-size-lg);
+  --type-small:   var(--font-size-base);
+  --type-eyebrow: var(--font-size-sm);
+  --type-tag:     var(--font-size-xs);
+  --eyebrow-tracking: var(--letter-spacing-140);
+
+  /* Radius roles */
+  --radius-inner: var(--radius-12);   /* images inside cards */
+
+  /* Elevation roles: every shadow is built from these two colors */
+  --shadow-tint:      var(--warm-900);
+  --shadow-highlight: var(--white);
+
+  --elevation-rest:
+    0 1px 1px color-mix(in srgb, var(--shadow-tint) 4%, transparent),
+    0 2px 6px color-mix(in srgb, var(--shadow-tint) 5%, transparent),
+    0 10px 24px -8px color-mix(in srgb, var(--shadow-tint) 10%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--shadow-highlight) 90%, transparent);
+  --elevation-raised:
+    0 1px 1px color-mix(in srgb, var(--shadow-tint) 4%, transparent),
+    0 6px 12px color-mix(in srgb, var(--shadow-tint) 6%, transparent),
+    0 20px 40px -12px color-mix(in srgb, var(--shadow-tint) 16%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--shadow-highlight) 90%, transparent);
+  --elevation-pressed:
+    inset 0 2px 6px color-mix(in srgb, var(--shadow-tint) 10%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--shadow-highlight) 70%, transparent);
+  --elevation-well:
+    inset 0 1px 3px color-mix(in srgb, var(--shadow-tint) 10%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--shadow-highlight) 60%, transparent);
+
+  /* Motion roles */
+  --motion-lift:   var(--duration-180) var(--easing-standard);
+  --motion-spring: var(--duration-240) var(--easing-spring);
+  --lift-distance: -2px;
+  --seal-rotate:   -7deg;
+
+  /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
+  --gutter:      1.5rem;
+  --section-gap: 4rem;
+  --column-gap:  4.5rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   2b. SEMANTIC (dark) — placeholder for later.
+   Add dark primitives above (e.g. --pine-950), then repoint roles here.
+   Components never change.
+   -------------------------------------------------------------------------- */
+.dark {
+  /* --background:       var(--pine-950);
+     --foreground:       var(--warm-50);
+     --card:             var(--pine-900);
+     --border:           var(--pine-800);
+     --shadow-tint:      #000000;
+     --shadow-highlight: transparent; */
+}
+
+
+/* --------------------------------------------------------------------------
+   3. TAILWIND MAP — turns semantic roles into classes
+   bg-primary, text-muted-foreground, font-serif, rounded-lg, shadow-rest, text-display…
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-primary-hover:        var(--primary-hover);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+  --color-foreground-soft:      var(--foreground-soft);
+  --color-highlight:            var(--highlight);
+  --color-well:                 var(--well);
+
+  --font-sans:  var(--font-body);
+  --font-serif: var(--font-heading);
+
+  --radius-sm: var(--radius-inner);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-rest:    var(--elevation-rest);
+  --shadow-raised:  var(--elevation-raised);
+  --shadow-pressed: var(--elevation-pressed);
+  --shadow-well:    var(--elevation-well);
+
+  --text-display: var(--type-display);
+  --text-title:   var(--type-title);
+  --text-body:    var(--type-body);
+  --text-small:   var(--type-small);
+  --text-eyebrow: var(--type-eyebrow);
+  --text-tag:     var(--type-tag);
+
+  --ease-spring: var(--easing-spring);
+}
+
+
+/* --------------------------------------------------------------------------
+   BASE STYLES
+   -------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: var(--type-body);
+    line-height: var(--line-height-relaxed);
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-heading-settings);
+    font-weight: var(--font-heading-weight);
+    line-height: var(--line-height-snug);
+  }
+
+  h1 {
+    font-size: var(--type-display);
+    line-height: var(--line-height-tight);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   COMPONENT HELPERS — built only from semantic tokens
+   -------------------------------------------------------------------------- */
+@layer components {
+  .bv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--elevation-rest);
+    transition: transform var(--motion-lift), box-shadow var(--motion-lift);
+  }
+  .bv-card:hover {
+    transform: translateY(var(--lift-distance));
+    box-shadow: var(--elevation-raised);
+  }
+  .bv-card:active {
+    transform: none;
+    box-shadow: var(--elevation-pressed);
+  }
+
+  .bv-well {
+    background: var(--well);
+    border-radius: var(--radius-inner);
+    box-shadow: var(--elevation-well);
+  }
+
+  .bv-eyebrow {
+    font-size: var(--type-eyebrow);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--eyebrow-tracking);
+    text-transform: uppercase;
+  }
+
+  .bv-seal {
+    transform: rotate(var(--seal-rotate));
+    transition: transform var(--motion-spring);
+  }
+  a:hover .bv-seal,
+  .bv-seal:hover {
+    transform: rotate(0deg);
+  }
+}

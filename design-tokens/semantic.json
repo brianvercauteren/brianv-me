@@ -1,0 +1,100 @@
+{
+  "$description": "Layer 2 · Semantic. Roles named for what they do. Every value points at a primitive with {curly.brace} references. Names match shadcn/ui where shadcn has a role.",
+  "color": {
+    "$type": "color",
+    "background":           { "$value": "{color.warm.50}" },
+    "foreground":           { "$value": "{color.warm.900}" },
+    "foreground-soft":      { "$value": "{color.warm.700}", "$description": "Supporting paragraphs" },
+    "card":                 { "$value": "{color.warm.25}" },
+    "card-foreground":      { "$value": "{color.warm.900}" },
+    "popover":              { "$value": "{color.warm.25}" },
+    "popover-foreground":   { "$value": "{color.warm.900}" },
+    "primary":              { "$value": "{color.pine.700}" },
+    "primary-foreground":   { "$value": "{color.warm.50}" },
+    "primary-hover":        { "$value": "{color.pine.800}" },
+    "secondary":            { "$value": "{color.periwinkle.100}" },
+    "secondary-foreground": { "$value": "{color.warm.900}" },
+    "muted":                { "$value": "{color.warm.100}" },
+    "muted-foreground":     { "$value": "{color.warm.500}" },
+    "accent":               { "$value": "{color.periwinkle.100}" },
+    "accent-foreground":    { "$value": "{color.warm.900}" },
+    "destructive":          { "$value": "{color.brick.600}" },
+    "border":               { "$value": "{color.warm.200}" },
+    "input":                { "$value": "{color.warm.200}" },
+    "ring":                 { "$value": "{color.pine.700}", "$description": "Focus ring. Pine passes 3:1 on ivory; periwinkle does not." },
+    "highlight":            { "$value": "{color.periwinkle.400}", "$description": "Decoration only: underlines, seal ring. Never text." },
+    "well":                 { "$value": "{color.warm.100}" },
+    "shadow-tint":          { "$value": "{color.warm.900}", "$description": "The color every shadow is mixed from" },
+    "shadow-highlight":     { "$value": "{color.white}" }
+  },
+  "font": {
+    "heading":        { "$type": "fontFamily", "$value": "{fontFamily.fraunces}", "$description": "Always with variation settings SOFT 100, WONK 1" },
+    "heading-weight": { "$type": "fontWeight", "$value": "{fontWeight.medium}" },
+    "mark-weight":    { "$type": "fontWeight", "$value": "{fontWeight.bold}", "$description": "The bv seal" },
+    "body":           { "$type": "fontFamily", "$value": "{fontFamily.instrument}" }
+  },
+  "type": {
+    "$type": "dimension",
+    "display": { "$value": "{fontSize.4xl}", "$description": "Max size. Fluid in CSS: clamp(2.5rem, 5vw, 4.25rem)" },
+    "title":   { "$value": "{fontSize.xl}" },
+    "body":    { "$value": "{fontSize.lg}" },
+    "small":   { "$value": "{fontSize.base}" },
+    "eyebrow": { "$value": "{fontSize.sm}", "$description": "Uppercase, letterSpacing.140, semibold" },
+    "tag":     { "$value": "{fontSize.xs}" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "card":  { "$value": "{radius.18}" },
+    "inner": { "$value": "{radius.12}", "$description": "Images inside cards" },
+    "pill":  { "$value": "{radius.pill}", "$description": "Buttons and tags" }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "rest": {
+      "$description": "Built from color.shadow-tint at 4%, 5%, 10% plus a white top highlight",
+      "$value": [
+        { "color": "#2A27220A", "offsetX": "0px", "offsetY": "1px",  "blur": "1px",  "spread": "0px" },
+        { "color": "#2A27220D", "offsetX": "0px", "offsetY": "2px",  "blur": "6px",  "spread": "0px" },
+        { "color": "#2A27221A", "offsetX": "0px", "offsetY": "10px", "blur": "24px", "spread": "-8px" },
+        { "color": "#FFFFFFE6", "offsetX": "0px", "offsetY": "1px",  "blur": "0px",  "spread": "0px", "inset": true }
+      ]
+    },
+    "raised": {
+      "$description": "Hover state: deeper, wider",
+      "$value": [
+        { "color": "#2A27220A", "offsetX": "0px", "offsetY": "1px",  "blur": "1px",  "spread": "0px" },
+        { "color": "#2A27220F", "offsetX": "0px", "offsetY": "6px",  "blur": "12px", "spread": "0px" },
+        { "color": "#2A272229", "offsetX": "0px", "offsetY": "20px", "blur": "40px", "spread": "-12px" },
+        { "color": "#FFFFFFE6", "offsetX": "0px", "offsetY": "1px",  "blur": "0px",  "spread": "0px", "inset": true }
+      ]
+    },
+    "pressed": {
+      "$description": "Active state: shadow flips inward",
+      "$value": [
+        { "color": "#2A27221A", "offsetX": "0px", "offsetY": "2px",  "blur": "6px",  "spread": "0px", "inset": true },
+        { "color": "#FFFFFFB3", "offsetX": "0px", "offsetY": "-1px", "blur": "0px",  "spread": "0px", "inset": true }
+      ]
+    },
+    "well": {
+      "$description": "Recessed image slots",
+      "$value": [
+        { "color": "#2A27221A", "offsetX": "0px", "offsetY": "1px",  "blur": "3px",  "spread": "0px", "inset": true },
+        { "color": "#FFFFFF99", "offsetX": "0px", "offsetY": "-1px", "blur": "0px",  "spread": "0px", "inset": true }
+      ]
+    }
+  },
+  "motion": {
+    "lift-duration":   { "$type": "duration",    "$value": "{duration.180}" },
+    "lift-easing":     { "$type": "cubicBezier", "$value": "{easing.standard}" },
+    "spring-duration": { "$type": "duration",    "$value": "{duration.240}" },
+    "spring-easing":   { "$type": "cubicBezier", "$value": "{easing.spring}" },
+    "lift-distance":   { "$type": "dimension",   "$value": "-2px" },
+    "seal-rotate":     { "$type": "number",      "$value": -7, "$description": "Degrees. Component-level token for the bv seal." }
+  },
+  "layout": {
+    "$type": "dimension",
+    "gutter":      { "$value": "1.5rem" },
+    "section-gap": { "$value": "4rem" },
+    "column-gap":  { "$value": "4.5rem" }
+  }
+}

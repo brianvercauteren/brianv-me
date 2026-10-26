@@ -1,0 +1,77 @@
+{
+  "$description": "Layer 1 · Primitives. Raw values named for what they are. Components never use these directly; semantic tokens point at them.",
+  "color": {
+    "$type": "color",
+    "warm": {
+      "25":  { "$value": "#FBFAF6", "$description": "Card ivory" },
+      "50":  { "$value": "#F7F5EF", "$description": "Page ivory" },
+      "100": { "$value": "#EDE6D8", "$description": "Well" },
+      "200": { "$value": "#D9CDB8", "$description": "Sand" },
+      "500": { "$value": "#6B6458", "$description": "Muted ink" },
+      "700": { "$value": "#4E483F", "$description": "Soft ink" },
+      "900": { "$value": "#2A2722", "$description": "Warm ink" }
+    },
+    "white": { "$value": "#FFFFFF" },
+    "pine": {
+      "700": { "$value": "#2F5D4E" },
+      "800": { "$value": "#234839" }
+    },
+    "periwinkle": {
+      "100": { "$value": "#D1D7EB", "$description": "periwinkle.400 at ~33% on ivory, as a solid" },
+      "400": { "$value": "#839BE2" }
+    },
+    "brick": {
+      "600": { "$value": "#A3432B", "$description": "New: form errors" }
+    }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "fraunces":   { "$value": ["Fraunces", "Georgia", "serif"] },
+    "instrument": { "$value": ["Instrument Sans", "system-ui", "sans-serif"] }
+  },
+  "fontWeight": {
+    "$type": "fontWeight",
+    "regular":  { "$value": 400 },
+    "medium":   { "$value": 500 },
+    "semibold": { "$value": 600 },
+    "bold":     { "$value": 700 }
+  },
+  "fontSize": {
+    "$type": "dimension",
+    "xs":   { "$value": "0.75rem",   "$description": "12px" },
+    "sm":   { "$value": "0.8125rem", "$description": "13px" },
+    "base": { "$value": "0.9375rem", "$description": "15px" },
+    "md":   { "$value": "1rem",      "$description": "16px" },
+    "lg":   { "$value": "1.125rem",  "$description": "18px" },
+    "xl":   { "$value": "1.5rem",    "$description": "24px" },
+    "2xl":  { "$value": "2rem",      "$description": "32px" },
+    "3xl":  { "$value": "3rem",      "$description": "48px" },
+    "4xl":  { "$value": "4.25rem",   "$description": "68px" }
+  },
+  "lineHeight": {
+    "$type": "number",
+    "tight":   { "$value": 1.05 },
+    "snug":    { "$value": 1.2 },
+    "relaxed": { "$value": 1.6 }
+  },
+  "letterSpacing": {
+    "$type": "number",
+    "140": { "$value": 0.14, "$description": "In em. Used for uppercase eyebrows." }
+  },
+  "radius": {
+    "$type": "dimension",
+    "12":   { "$value": "12px" },
+    "18":   { "$value": "18px" },
+    "pill": { "$value": "9999px" }
+  },
+  "duration": {
+    "$type": "duration",
+    "180": { "$value": "180ms" },
+    "240": { "$value": "240ms" }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": [0.25, 0.1, 0.25, 1] },
+    "spring":   { "$value": [0.34, 1.56, 0.64, 1], "$description": "Slight overshoot, for the seal" }
+  }
+}
