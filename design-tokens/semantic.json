@@ -98,6 +98,8 @@
     "section-gap": { "$value": "4rem" },
     "column-gap":  { "$value": "4.5rem" },
     "tag-pad-x":   { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" },
-    "tag-pad-y":   { "$value": "0.25rem",  "$description": "4px. CSS: calc(var(--spacing) * 1)" }
+    "tag-pad-y":   { "$value": "0.25rem",  "$description": "4px. CSS: calc(var(--spacing) * 1)" },
+  "button-pad-x": { "$value": "1.5rem",   "$description": "24px. CSS: calc(var(--spacing) * 6)" },
+  "button-pad-y": { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" }
   }
 }

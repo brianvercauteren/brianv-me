@@ -173,6 +173,8 @@
   --column-gap:  4.5rem;
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
+  --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
+  --button-pad-y: calc(var(--spacing) * 2.5);  /* 10px */
 }
 
 
@@ -320,6 +322,21 @@
   }
 
   .bv-seal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--spacing) * 24);
+    height: calc(var(--spacing) * 24);
+    border: calc(var(--spacing) * 1) solid var(--highlight);
+    border-radius: var(--radius-pill);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: var(--elevation-rest);
+    font-family: var(--font-heading);
+    font-variation-settings: var(--font-heading-settings);
+    font-weight: var(--font-mark-weight);
+    font-size: var(--type-title);
+    line-height: 1;
     transform: rotate(var(--seal-rotate));
     transition: transform var(--motion-spring);
   }
