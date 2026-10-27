@@ -1,3 +1,5 @@
+import { Badge } from "@/components/ui/badge"
+
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-1 border-b border-border pb-4">
@@ -29,10 +31,8 @@ export function TypeSamples() {
       <Row label=".bv-eyebrow">
         <span className="bv-eyebrow text-primary">Case study</span>
       </Row>
-      <Row label="tag · text-tag">
-        <span className="w-fit rounded-full bg-secondary px-2.5 py-0.5 text-tag font-medium text-secondary-foreground">
-          Design systems
-        </span>
+      <Row label="tag · Badge default · text-tag">
+        <Badge>Design systems</Badge>
       </Row>
     </div>
   )

@@ -8,6 +8,7 @@ const swatches = [
   { name: "popover-foreground", className: "bg-popover-foreground" },
   { name: "primary", className: "bg-primary" },
   { name: "primary-hover", className: "bg-primary-hover" },
+  { name: "primary-tint", className: "bg-primary-tint" },
   { name: "primary-foreground", className: "bg-primary-foreground" },
   { name: "secondary", className: "bg-secondary" },
   { name: "secondary-foreground", className: "bg-secondary-foreground" },

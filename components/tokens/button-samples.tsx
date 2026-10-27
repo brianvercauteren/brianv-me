@@ -21,10 +21,12 @@ export function ButtonSamples() {
       </Row>
       <Row label="Forced hover">
         <Button className="bg-primary-hover">Primary</Button>
-        <Button
-          variant="secondary"
-          className="bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]"
-        >
+        <Button variant="secondary" className="bg-primary-tint">
+          Secondary
+        </Button>
+      </Row>
+      <Row label="Forced active">
+        <Button variant="secondary" className="shadow-pressed">
           Secondary
         </Button>
       </Row>
