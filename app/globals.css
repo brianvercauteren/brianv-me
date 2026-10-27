@@ -117,6 +117,7 @@
 
   /* Our extra color roles */
   --primary-hover:   var(--pine-800);
+  --primary-tint:    color-mix(in srgb, var(--primary) 8%, transparent);
   --foreground-soft: var(--warm-700);
   --highlight:       var(--periwinkle-400);  /* decoration only: underlines, seal ring. Never text. */
   --well:            var(--warm-100);
@@ -170,6 +171,10 @@
   --gutter:      1.5rem;
   --section-gap: 4rem;
   --column-gap:  4.5rem;
+  --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
+  --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
+  --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
+  --button-pad-y: calc(var(--spacing) * 2.5);  /* 10px */
 }
 
 
@@ -202,6 +207,7 @@
   --color-primary:              var(--primary);
   --color-primary-foreground:   var(--primary-foreground);
   --color-primary-hover:        var(--primary-hover);
+  --color-primary-tint:         var(--primary-tint);
   --color-secondary:            var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted:                var(--muted);
