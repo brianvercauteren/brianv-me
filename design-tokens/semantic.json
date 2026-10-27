@@ -43,6 +43,7 @@
     "small":   { "$value": "{fontSize.base}" },
     "eyebrow": { "$value": "{fontSize.sm}", "$description": "Uppercase, type.eyebrow-tracking, semibold" },
     "tag":     { "$value": "{fontSize.xs}" },
+    "stat":    { "$value": "{fontSize.2xl}", "$description": "32px. Case study metric values, Fraunces" },
     "eyebrow-tracking": { "$type": "number", "$value": "{letterSpacing.140}", "$description": "In em" }
   },
   "radius": {

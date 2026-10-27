@@ -135,6 +135,7 @@
   --type-small:   var(--font-size-base);
   --type-eyebrow: var(--font-size-sm);
   --type-tag:     var(--font-size-xs);
+  --type-stat:    var(--font-size-2xl);   /* 32px */
   --eyebrow-tracking: var(--letter-spacing-140);
 
   /* Radius roles */
@@ -241,6 +242,7 @@
   --text-small:   var(--type-small);
   --text-eyebrow: var(--type-eyebrow);
   --text-tag:     var(--type-tag);
+  --text-stat:    var(--type-stat);
 
   --ease-spring: var(--easing-spring);
 }
