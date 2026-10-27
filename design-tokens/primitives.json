@@ -60,8 +60,8 @@
   },
   "radius": {
     "$type": "dimension",
-    "12":   { "$value": "12px" },
-    "18":   { "$value": "18px" },
+    "12":   { "$value": "0.75rem",  "$description": "12px" },
+    "18":   { "$value": "1.125rem", "$description": "18px" },
     "pill": { "$value": "9999px" }
   },
   "duration": {

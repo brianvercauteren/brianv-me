@@ -29,10 +29,11 @@
     "shadow-highlight":     { "$value": "{color.white}" }
   },
   "font": {
-    "heading":        { "$type": "fontFamily", "$value": "{fontFamily.fraunces}", "$description": "Always with variation settings SOFT 100, WONK 1" },
-    "heading-weight": { "$type": "fontWeight", "$value": "{fontWeight.medium}" },
-    "mark-weight":    { "$type": "fontWeight", "$value": "{fontWeight.bold}", "$description": "The bv seal" },
-    "body":           { "$type": "fontFamily", "$value": "{fontFamily.instrument}" }
+    "heading":          { "$type": "fontFamily", "$value": "{fontFamily.fraunces}", "$description": "Always with font.heading-settings" },
+    "heading-settings": { "$type": "string",     "$value": "\"SOFT\" 100, \"WONK\" 1", "$description": "font-variation-settings for headings and the bv seal" },
+    "heading-weight":   { "$type": "fontWeight", "$value": "{fontWeight.medium}" },
+    "mark-weight":      { "$type": "fontWeight", "$value": "{fontWeight.bold}", "$description": "The bv seal" },
+    "body":             { "$type": "fontFamily", "$value": "{fontFamily.instrument}" }
   },
   "type": {
     "$type": "dimension",
@@ -40,14 +41,14 @@
     "title":   { "$value": "{fontSize.xl}" },
     "body":    { "$value": "{fontSize.lg}" },
     "small":   { "$value": "{fontSize.base}" },
-    "eyebrow": { "$value": "{fontSize.sm}", "$description": "Uppercase, letterSpacing.140, semibold" },
-    "tag":     { "$value": "{fontSize.xs}" }
+    "eyebrow": { "$value": "{fontSize.sm}", "$description": "Uppercase, type.eyebrow-tracking, semibold" },
+    "tag":     { "$value": "{fontSize.xs}" },
+    "eyebrow-tracking": { "$type": "number", "$value": "{letterSpacing.140}", "$description": "In em" }
   },
   "radius": {
     "$type": "dimension",
-    "card":  { "$value": "{radius.18}" },
-    "inner": { "$value": "{radius.12}", "$description": "Images inside cards" },
-    "pill":  { "$value": "{radius.pill}", "$description": "Buttons and tags" }
+    "card":  { "$value": "{radius.18}", "$description": "CSS: --radius" },
+    "inner": { "$value": "{radius.12}", "$description": "Images inside cards" }
   },
   "elevation": {
     "$type": "shadow",
@@ -99,7 +100,7 @@
     "column-gap":  { "$value": "4.5rem" },
     "tag-pad-x":   { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" },
     "tag-pad-y":   { "$value": "0.25rem",  "$description": "4px. CSS: calc(var(--spacing) * 1)" },
-  "button-pad-x": { "$value": "1.5rem",   "$description": "24px. CSS: calc(var(--spacing) * 6)" },
-  "button-pad-y": { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" }
+    "button-pad-x": { "$value": "1.5rem",   "$description": "24px. CSS: calc(var(--spacing) * 6)" },
+    "button-pad-y": { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" }
   }
 }
