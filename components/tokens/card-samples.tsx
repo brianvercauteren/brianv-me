@@ -20,6 +20,19 @@ export function CardSamples() {
         description="[One or two sentences describing the problem, the work, and the outcome.]"
         href="#"
       />
+      <div className="w-80 max-w-full">
+        <CaseStudyCard
+          tags={["[Tag]", "[Tag]"]}
+          title="[Case study title]"
+          description="[One or two sentences describing the problem, the work, and the outcome.]"
+          metrics={[
+            { value: "[00%]", label: "[Label]" },
+            { value: "[10K+]", label: "[Label two]" },
+            { value: "[3x]", label: "[Label three]" },
+          ]}
+          href="#"
+        />
+      </div>
     </div>
   )
 }

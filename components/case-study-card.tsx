@@ -21,7 +21,7 @@ export function CaseStudyCard({ tags, title, description, metrics = [], image, h
   const visibleMetrics = metrics.slice(0, 3)
 
   return (
-    <Link href={href} className="bv-card flex flex-col gap-4 p-4">
+    <Link href={href} className="bv-card @container flex flex-col gap-4 p-4">
       <div className="bv-well relative aspect-video overflow-hidden">
         {image ? (
           <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
@@ -44,13 +44,16 @@ export function CaseStudyCard({ tags, title, description, metrics = [], image, h
       </div>
 
       {visibleMetrics.length > 0 ? (
-        <dl className="grid auto-cols-fr grid-flow-col divide-x divide-border">
+        <dl className="flex flex-col @md:grid @md:auto-cols-fr @md:grid-flow-col">
           {visibleMetrics.map((metric, index) => (
-            <div key={`${index}-${metric.label}`} className="flex flex-col-reverse gap-1 px-3 first:pl-0 last:pr-0">
-              <dt className="text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground">
+            <div
+              key={`${index}-${metric.label}`}
+              className="flex min-w-0 flex-row-reverse items-baseline justify-end gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0 @md:flex-col-reverse @md:items-stretch @md:justify-start @md:gap-1 @md:border-t-0 @md:border-l @md:px-3 @md:py-0 @md:first:border-l-0 @md:first:pl-0 @md:last:pr-0"
+            >
+              <dt className="min-w-0 text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground">
                 {metric.label}
               </dt>
-              <dd className="font-heading text-stat leading-tight text-primary">{metric.value}</dd>
+              <dd className="min-w-0 break-words font-heading text-stat leading-tight text-primary">{metric.value}</dd>
             </div>
           ))}
         </dl>
