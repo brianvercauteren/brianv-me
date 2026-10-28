@@ -8,9 +8,9 @@ export function CardSamples() {
         title="[Case study title]"
         description="[One or two sentences describing the problem, the work, and the outcome.]"
         metrics={[
-          { value: "[METRIC]", label: "[Label]" },
-          { value: "[METRIC]", label: "[Label two]" },
-          { value: "[METRIC]", label: "[Label three]" },
+    { value: "[00%]", label: "[Label]" },
+    { value: "[10K+]", label: "[Label two]" },
+    { value: "[3x]", label: "[Label three]" },
         ]}
         href="#"
       />
