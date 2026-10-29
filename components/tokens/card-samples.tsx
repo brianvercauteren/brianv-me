@@ -5,7 +5,7 @@ const sample: CaseStudyCardProps = {
   title: "The Wall Street Journal • Stock quote page redesign",
   description: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
   metrics: [
-    { value: "10,000+", label: "US stock pages live" },
+    { value: "10,000+", label: "pages live" },
     { value: "6 wks", label: "to MVP" },
     { value: "4", label: "Dow Jones brands" },
   ],
