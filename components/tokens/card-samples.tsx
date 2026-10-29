@@ -2,7 +2,7 @@ import { CaseStudyCard, type CaseStudyCardProps } from "@/components/case-study-
 
 const sample: CaseStudyCardProps = {
   tags: ["[Tag]", "[Tag]", "[Tag]"],
-  title: "The Wall Street Journal • Stock quote page redesign",
+  title: "Redesigning stock quote pages at The Wall Street Journal",
   description: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
   metrics: [
     { value: "10,000+", label: "pages live" },
