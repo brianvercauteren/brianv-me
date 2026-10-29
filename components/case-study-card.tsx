@@ -21,43 +21,49 @@ export function CaseStudyCard({ tags, title, description, metrics = [], image, h
   const visibleMetrics = metrics.slice(0, 3)
 
   return (
-    <Link href={href} className="bv-card @container flex flex-col gap-4 p-4">
-      <div className="bv-well relative aspect-video overflow-hidden">
-        {image ? (
-          <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
-        ) : null}
+    <Link href={href} className="bv-card @container/card block p-4">
+      <div className="flex flex-col gap-4 @2xl/card:grid @2xl/card:grid-cols-[3fr_2fr]">
+        <div className="bv-well relative aspect-video overflow-hidden @2xl/card:order-last @2xl/card:aspect-auto @2xl/card:h-full">
+          {image ? (
+            <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+          ) : null}
+        </div>
+
+        <div className="@container flex min-w-0 flex-col gap-4">
+          {visibleTags.length > 0 ? (
+            <ul className="flex flex-wrap gap-2" aria-label="Tags">
+              {visibleTags.map((tag, index) => (
+                <li key={`${index}-${tag}`}>
+                  <Badge>{tag}</Badge>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+
+          <div className="flex flex-col gap-1">
+            <h3 className="text-title text-pretty">{title}</h3>
+            <p className="text-small text-foreground-soft text-pretty @2xl/card:line-clamp-2">{description}</p>
+          </div>
+
+          {visibleMetrics.length > 0 ? (
+            <dl className="flex flex-col @xs:grid @xs:auto-cols-fr @xs:grid-flow-col @xs:grid-rows-[auto_auto]">
+              {visibleMetrics.map((metric, index) => (
+                <div
+                  key={`${index}-${metric.label}`}
+                  className="flex min-w-0 flex-row-reverse items-baseline justify-end gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0 @xs:row-span-2 @xs:grid @xs:grid-rows-subgrid @xs:justify-start @xs:gap-1 @xs:border-t-0 @xs:border-l @xs:px-3 @xs:py-0 @xs:first:border-l-0 @xs:first:pl-0 @xs:last:pr-0"
+                >
+                  <dt className="min-w-0 text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground @xs:row-start-2 @xs:self-start">
+                    {metric.label}
+                  </dt>
+                  <dd className="min-w-0 break-words font-heading text-stat leading-tight text-primary @xs:row-start-1 @xs:self-baseline">
+                    {metric.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+        </div>
       </div>
-
-      {visibleTags.length > 0 ? (
-        <ul className="flex flex-wrap gap-2" aria-label="Tags">
-          {visibleTags.map((tag, index) => (
-            <li key={`${index}-${tag}`}>
-              <Badge>{tag}</Badge>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-
-      <div className="flex flex-col gap-1">
-        <h3 className="text-title text-pretty">{title}</h3>
-        <p className="text-small text-foreground-soft text-pretty">{description}</p>
-      </div>
-
-      {visibleMetrics.length > 0 ? (
-        <dl className="flex flex-col @md:grid @md:auto-cols-fr @md:grid-flow-col">
-          {visibleMetrics.map((metric, index) => (
-            <div
-              key={`${index}-${metric.label}`}
-              className="flex min-w-0 flex-row-reverse items-baseline justify-end gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0 @md:flex-col-reverse @md:items-stretch @md:justify-start @md:gap-1 @md:border-t-0 @md:border-l @md:px-3 @md:py-0 @md:first:border-l-0 @md:first:pl-0 @md:last:pr-0"
-            >
-              <dt className="min-w-0 text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground">
-                {metric.label}
-              </dt>
-              <dd className="min-w-0 break-words font-heading text-stat leading-tight text-primary">{metric.value}</dd>
-            </div>
-          ))}
-        </dl>
-      ) : null}
     </Link>
   )
 }
