@@ -48,6 +48,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const menuPillRef = React.useRef<HTMLButtonElement>(null)
   const menuHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const contactHeadingRef = React.useRef<HTMLHeadingElement>(null)
+  const contactRowRef = React.useRef<HTMLButtonElement>(null)
   const focusHeadingOnViewChange = React.useRef(false)
 
   const openMenu = React.useCallback((nextView: MobileMenuView = "menu") => {
@@ -67,8 +68,8 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   React.useEffect(() => {
     if (!focusHeadingOnViewChange.current) return
     focusHeadingOnViewChange.current = false
-    const heading = view === "contact" ? contactHeadingRef.current : menuHeadingRef.current
-    heading?.focus()
+    const target = view === "contact" ? contactHeadingRef.current : contactRowRef.current
+    target?.focus()
   }, [view])
 
   const value = React.useMemo(
@@ -105,13 +106,11 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
             <div key={view} className={viewTransitionClassName[transition]}>
               {view === "menu" ? (
                 <nav aria-label="Mobile" className="flex flex-col gap-1 p-3">
-                  <Link
-                    href="/"
-                    onClick={closeMenu}
-                    className="flex items-center gap-3 self-start rounded-full pr-3 text-sm text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >
-                    <Seal size={36} decorative />
-                    Home
+                  <Link href="/" onClick={closeMenu} className={rowClassName}>
+                    <span className="flex items-center gap-3 text-sm text-muted-foreground">
+                      <Seal size={36} decorative />
+                      Home
+                    </span>
                   </Link>
                   <div className="mt-2 flex flex-col gap-1">
                     <Link href="/about" onClick={closeMenu} className={rowClassName}>
@@ -130,7 +129,12 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       </span>
                       <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
                     </a>
-                    <button type="button" onClick={() => goToView("contact")} className={rowClassName}>
+                    <button
+                      ref={contactRowRef}
+                      type="button"
+                      onClick={() => goToView("contact")}
+                      className={rowClassName}
+                    >
                       Contact
                       <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />
                     </button>
@@ -138,13 +142,11 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                 </nav>
               ) : (
                 <section aria-labelledby="mobile-contact-heading" className="flex flex-col gap-1 p-3">
-                  <button
-                    type="button"
-                    onClick={() => goToView("menu")}
-                    className="flex items-center gap-1 self-start rounded-full py-1 pr-3 pl-1 text-sm text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >
-                    <ChevronLeft className="size-4" aria-hidden="true" />
-                    Menu
+                  <button type="button" onClick={() => goToView("menu")} className={rowClassName}>
+                    <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                      <ChevronLeft className="size-4" aria-hidden="true" />
+                      Menu
+                    </span>
                   </button>
                   <h2
                     id="mobile-contact-heading"
