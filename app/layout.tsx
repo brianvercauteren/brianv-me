@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
+import { MobileMenuProvider } from "@/components/mobile-menu";
+import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -19,13 +21,22 @@ export const metadata: Metadata = {
   description: "Personal portfolio of Brian Vercauteren.",
 };
 
+export const viewport: Viewport = {
+  viewportFit: "cover",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${fraunces.variable} ${instrument.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <MobileMenuProvider>
+          <SiteHeader />
+          {children}
+        </MobileMenuProvider>
+      </body>
     </html>
   );
 }

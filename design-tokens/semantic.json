@@ -38,6 +38,7 @@
   "type": {
     "$type": "dimension",
     "display": { "$value": "{fontSize.4xl}", "$description": "Max size. Fluid in CSS: clamp(2.5rem, 5vw, 4.25rem)" },
+    "hero":    { "$value": "clamp(2rem, 1rem + 2.2vw, 3rem)", "$description": "32px → 48px, fluid with viewport width. Homepage intro h1, Fraunces" },
     "title":   { "$value": "{fontSize.xl}" },
     "body":    { "$value": "{fontSize.lg}" },
     "small":   { "$value": "{fontSize.base}" },
@@ -99,6 +100,7 @@
     "gutter":      { "$value": "1.5rem" },
     "section-gap": { "$value": "4rem" },
     "column-gap":  { "$value": "4.5rem" },
+    "header-clearance": { "$value": "7rem", "$description": "Space content needs below the fixed header" },
     "tag-pad-x":   { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" },
     "tag-pad-y":   { "$value": "0.25rem",  "$description": "4px. CSS: calc(var(--spacing) * 1)" },
     "button-pad-x": { "$value": "1.5rem",   "$description": "24px. CSS: calc(var(--spacing) * 6)" },
