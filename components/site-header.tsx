@@ -19,7 +19,7 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Main"
-          className="pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-background/85 p-1 shadow-rest backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+          className="pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-background/70 p-1 shadow-rest backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
         >
           <Link href="/about" className={navItemClassName}>
             About

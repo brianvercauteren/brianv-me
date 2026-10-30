@@ -173,6 +173,7 @@
   --gutter:      1.5rem;
   --section-gap: 4rem;
   --column-gap:  4.5rem;
+  --header-clearance: 7rem;
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
   --button-pad-x: calc(var(--spacing) * 6);    /* 24px */

@@ -38,7 +38,7 @@ const caseStudies: CaseStudyCardProps[] = [
 
 export function CaseStudyList() {
   return (
-    <section aria-label="Case studies" className="flex flex-col gap-6 pb-(--section-gap) min-[1100px]:py-(--section-gap)">
+    <section aria-label="Case studies" className="flex flex-col gap-6 pb-(--section-gap) min-[1100px]:pt-(--header-clearance)">
       {caseStudies.map((study) => (
         <CaseStudyCard key={study.title} {...study} />
       ))}

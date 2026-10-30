@@ -1,3 +1,7 @@
 export default function AboutPage() {
-  return <h1>About</h1>
+  return (
+    <main className="mx-auto max-w-[80rem] px-(--gutter) pt-(--section-gap) min-[1100px]:pt-(--header-clearance)">
+      <h1>About</h1>
+    </main>
+  )
 }
