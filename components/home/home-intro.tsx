@@ -1,3 +1,6 @@
+import { ArrowUpRight } from "lucide-react"
+
+import { ContactMenu } from "@/components/contact-menu"
 import { Button } from "@/components/ui/button"
 
 export function HomeIntro() {
@@ -14,8 +17,18 @@ export function HomeIntro() {
         Product designer, systems and strategy. [One line on the decade at Dow Jones.]
       </p>
       <div className="flex flex-wrap gap-4">
-        <Button>Get in touch</Button>
-        <Button variant="secondary">Resume</Button>
+        <ContactMenu>
+          <Button>Get in touch</Button>
+        </ContactMenu>
+        <Button
+          variant="secondary"
+          nativeButton={false}
+          render={<a href="/resume.pdf" target="_blank" rel="noopener noreferrer" />}
+        >
+          Resume
+          <ArrowUpRight aria-hidden="true" />
+          <span className="sr-only">(opens in new tab)</span>
+        </Button>
       </div>
     </section>
   )
