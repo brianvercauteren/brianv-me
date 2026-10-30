@@ -289,6 +289,11 @@
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
     }
+    /* Outranks the reset above so the sheet's view change still cross-fades. */
+    .bv-view-forward,
+    .bv-view-back {
+      animation-duration: var(--duration-180) !important;
+    }
   }
 }
 
@@ -334,4 +339,27 @@
   .bv-seal:hover {
     transform: rotate(0deg);
   }
+
+  .bv-view-forward {
+    animation: bv-view-from-end var(--motion-spring) both;
+  }
+  .bv-view-back {
+    animation: bv-view-from-start var(--motion-spring) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bv-view-forward,
+    .bv-view-back {
+      animation: bv-view-fade var(--motion-lift) both;
+    }
+  }
+}
+
+@keyframes bv-view-from-end {
+  from { transform: translateX(2rem); opacity: 0; }
+}
+@keyframes bv-view-from-start {
+  from { transform: translateX(-2rem); opacity: 0; }
+}
+@keyframes bv-view-fade {
+  from { opacity: 0; }
 }

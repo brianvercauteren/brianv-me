@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react"
 
-import { ContactMenu } from "@/components/contact-menu"
+import { GetInTouchButton } from "@/components/home/get-in-touch-button"
 import { Button } from "@/components/ui/button"
 
 export function HomeIntro() {
@@ -17,9 +17,7 @@ export function HomeIntro() {
         Product designer, systems and strategy. [One line on the decade at Dow Jones.]
       </p>
       <div className="flex flex-wrap gap-4">
-        <ContactMenu>
-          <Button>Get in touch</Button>
-        </ContactMenu>
+        <GetInTouchButton />
         <Button
           variant="secondary"
           nativeButton={false}
