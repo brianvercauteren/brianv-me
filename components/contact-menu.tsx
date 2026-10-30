@@ -12,7 +12,13 @@ const COPIED_DURATION_MS = 2000
 const rowClassName =
   "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
 
-export function ContactMenu({ children }: { children: React.ReactElement }) {
+export function ContactMenu({
+  children,
+  align = "start",
+}: {
+  children: React.ReactElement
+  align?: "start" | "center" | "end"
+}) {
   const [copied, setCopied] = React.useState(false)
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
 
@@ -34,7 +40,7 @@ export function ContactMenu({ children }: { children: React.ReactElement }) {
       <PopoverTrigger render={children} />
       <PopoverContent
         side="bottom"
-        align="start"
+        align={align}
         sideOffset={8}
         className="w-auto max-w-[calc(100vw-2rem)] gap-1 rounded-lg border border-border bg-card p-2 text-card-foreground shadow-raised ring-0"
       >
