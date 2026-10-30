@@ -38,6 +38,7 @@
   "type": {
     "$type": "dimension",
     "display": { "$value": "{fontSize.4xl}", "$description": "Max size. Fluid in CSS: clamp(2.5rem, 5vw, 4.25rem)" },
+    "hero":    { "$value": "clamp(2rem, 1rem + 2.2vw, 3rem)", "$description": "32px → 48px, fluid with viewport width. Homepage intro h1, Fraunces" },
     "title":   { "$value": "{fontSize.xl}" },
     "body":    { "$value": "{fontSize.lg}" },
     "small":   { "$value": "{fontSize.base}" },

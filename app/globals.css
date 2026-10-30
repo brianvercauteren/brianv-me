@@ -130,6 +130,7 @@
   --font-body:             var(--font-family-instrument);
 
   --type-display: clamp(2.5rem, 5vw, var(--font-size-4xl));
+  --type-hero:    clamp(2rem, 1rem + 2.2vw, 3rem);   /* 32px → 48px */
   --type-title:   var(--font-size-xl);
   --type-body:    var(--font-size-lg);
   --type-small:   var(--font-size-base);
@@ -237,6 +238,7 @@
   --shadow-well:    var(--elevation-well);
 
   --text-display: var(--type-display);
+  --text-hero:    var(--type-hero);
   --text-title:   var(--type-title);
   --text-body:    var(--type-body);
   --text-small:   var(--type-small);
