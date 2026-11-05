@@ -51,7 +51,14 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
             <h1 className="text-hero text-balance">{study.title}</h1>
             <p className="max-w-prose text-foreground-soft text-pretty">{study.subhead}</p>
           </div>
-          <div />
+          <dl className="flex flex-col gap-4">
+            {study.facts.map((fact, index) => (
+              <div key={`${index}-${fact.label}`}>
+                <dt className="bv-eyebrow text-muted-foreground">{fact.label}</dt>
+                <dd className="text-small text-foreground-soft text-pretty">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </header>
 
         <div className="bv-well relative aspect-16/10 overflow-hidden">

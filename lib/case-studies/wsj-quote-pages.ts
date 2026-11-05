@@ -15,4 +15,22 @@ export const wsjQuotePages: CaseStudy = {
     { value: "6 wks", label: "MVP sprint" },
     { value: "4", label: "Dow Jones brands" },
   ],
+  facts: [
+    { label: "Role", value: "Lead Product Designer, Market Data team" },
+    {
+      label: "Team",
+      value:
+        "WSJ design, branding and engineering teams; Dow Jones accessibility and design ops teams; my design manager; a PM partner",
+    },
+    {
+      label: "Timeline",
+      value:
+        "Assigned in March; reprioritized to the top at the end of March; six-week MVP for the overview page, with a complete design by early June; page live by mid-October",
+    },
+    {
+      label: "Scope",
+      value: "IBD and WSJ quote pages; shared components for WSJ, Barron's, MarketWatch and IBD",
+    },
+    { label: "Tools", value: "Figma, Dev Mode, Figma Make, Claude, Claude Code with Figma MCP, Gemini" },
+  ],
 }

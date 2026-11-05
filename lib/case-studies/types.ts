@@ -8,5 +8,6 @@ export type CaseStudy = {
   cardDescription: string
   intro: string[]
   stats: CaseStudyMetric[]
+  facts: { label: string; value: string }[]
   heroImage?: { src: string; alt: string }
 }
