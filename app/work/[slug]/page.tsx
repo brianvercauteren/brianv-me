@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
 import { Badge } from "@/components/ui/badge"
 import { caseStudies, getCaseStudy } from "@/lib/case-studies"
 
@@ -19,13 +20,22 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   return { title: `${study.title} · Brian Vercauteren` }
 }
 
-export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
+export default function CaseStudyPage({ params }: CaseStudyPageProps) {
+  return (
+    <main className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-(--section-gap) min-[1100px]:pt-(--header-clearance)">
+      <Suspense fallback={null}>
+        <CaseStudyContent params={params} />
+      </Suspense>
+    </main>
+  )
+}
+
+async function CaseStudyContent({ params }: CaseStudyPageProps) {
   const { slug } = await params
   const study = getCaseStudy(slug)
   if (!study) notFound()
 
   return (
-    <main className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-(--section-gap) min-[1100px]:pt-(--header-clearance)">
       <div className="flex flex-col gap-10">
         <header className="grid gap-6 min-[1100px]:grid-cols-[2fr_1fr] min-[1100px]:gap-x-(--column-gap)">
           <div className="flex flex-col gap-4">
@@ -50,7 +60,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
               src={study.heroImage.src}
               alt={study.heroImage.alt}
               fill
-              priority
+              preload
               sizes="(min-width: 80rem) 80rem, 100vw"
               className="object-cover"
             />
@@ -79,6 +89,5 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
           ))}
         </div>
       </div>
-    </main>
   )
 }
