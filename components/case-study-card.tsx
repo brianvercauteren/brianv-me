@@ -17,7 +17,7 @@ export type CaseStudyCardProps = {
 }
 
 export function CaseStudyCard({ tags, title, description, metrics = [], image, href }: CaseStudyCardProps) {
-  const visibleTags = tags.slice(0, 4)
+  const visibleTags = tags.slice(0, 3)
   const visibleMetrics = metrics.slice(0, 3)
 
   return (

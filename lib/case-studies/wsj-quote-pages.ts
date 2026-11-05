@@ -3,7 +3,7 @@ import type { CaseStudy } from "./types"
 export const wsjQuotePages: CaseStudy = {
   slug: "wsj-quote-pages",
   title: "Redesigning stock quote pages at The Wall Street Journal",
-  tags: ["Financial data", "Data visualization", "Design systems", "AI prototyping"],
+  tags: ["Data visualization", "Design systems", "AI prototyping", "Financial data"],
   subhead:
     "I redesigned the stock pages nearly a million WSJ readers a month use to make money decisions, and built them from components every Dow Jones brand can share.",
   cardDescription: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
