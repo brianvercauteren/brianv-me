@@ -66,7 +66,12 @@ export const wsjQuotePages: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "IBD readers had to visit three pages to research one stock: a quote page for IBD's proprietary ratings, a Stock Checkup page ranking it against its industry group, and a chart page that only made the price chart bigger. They told us the site was \u201ca maze of good information, but you have to dig or go in circles to find it.\u201d",
+          text: "IBD readers had to visit three pages to research one stock: a quote page for IBD's proprietary ratings, a Stock Checkup page ranking it against its industry group, and a chart page that only made the price chart bigger.",
+        },
+        {
+          type: "quote",
+          text: "A maze of good information, but you have to dig or go in circles to find it.",
+          attribution: "IBD readers",
         },
         {
           type: "paragraph",

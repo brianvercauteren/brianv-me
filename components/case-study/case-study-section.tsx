@@ -62,5 +62,21 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
           ) : null}
         </figure>
       )
+    case "quote":
+      return (
+        <figure className="max-w-prose border-l-2 border-highlight py-1 pl-6">
+          <blockquote className="font-heading text-title text-foreground text-pretty">{block.text}</blockquote>
+          {block.attribution ? (
+            <figcaption className="pt-3 text-small text-muted-foreground">{block.attribution}</figcaption>
+          ) : null}
+        </figure>
+      )
+    case "metric":
+      return (
+        <div className="flex flex-col gap-1 py-2">
+          <p className="font-heading text-hero leading-tight text-primary">{block.value}</p>
+          <p className="max-w-prose text-small text-foreground-soft text-pretty">{block.label}</p>
+        </div>
+      )
   }
 }
