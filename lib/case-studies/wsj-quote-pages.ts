@@ -6,6 +6,7 @@ export const wsjQuotePages: CaseStudy = {
   tags: ["Financial data", "Data visualization", "Design systems", "AI prototyping"],
   subhead:
     "I redesigned the stock pages nearly a million WSJ readers a month use to make money decisions, and built them from components every Dow Jones brand can share.",
+  cardDescription: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
   intro: [
     "Most of the job was juggling: two brands, a design system migration still underway, a six-week MVP, an app redesign to stay in step with, and engineers building while I was still designing.",
   ],

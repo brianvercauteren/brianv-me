@@ -5,6 +5,7 @@ export type CaseStudy = {
   title: string
   tags: string[]
   subhead: string
+  cardDescription: string
   intro: string[]
   stats: CaseStudyMetric[]
   heroImage?: { src: string; alt: string }

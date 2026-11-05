@@ -1,16 +1,13 @@
 import { CaseStudyCard, type CaseStudyCardProps } from "@/components/case-study-card"
+import { wsjQuotePages } from "@/lib/case-studies/wsj-quote-pages"
 
 const caseStudies: CaseStudyCardProps[] = [
   {
-    tags: ["[Tag]", "[Tag]", "[Tag]"],
-    title: "Redesigning stock quote pages at The Wall Street Journal",
-    description: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
-    metrics: [
-      { value: "10,000+", label: "pages live" },
-      { value: "6 wks", label: "MVP sprint" },
-      { value: "4", label: "Dow Jones brands" },
-    ],
-    href: "/work/wsj-quote-pages",
+    tags: wsjQuotePages.tags,
+    title: wsjQuotePages.title,
+    description: wsjQuotePages.cardDescription,
+    metrics: wsjQuotePages.stats,
+    href: `/work/${wsjQuotePages.slug}`,
   },
   {
     tags: ["[Tag]", "[Tag]", "[Tag]"],
