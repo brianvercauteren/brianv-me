@@ -99,7 +99,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
 
         <div className="grid gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[1fr_3fr] min-[1100px]:gap-x-(--column-gap)">
           <div className="hidden min-[1100px]:block" />
-          <div className="flex flex-col gap-(--section-gap)">
+          <div className="flex flex-col gap-[calc(var(--section-gap)*2)]">
             {study.sections.map((section) => (
               <CaseStudySection key={section.id} {...section} />
             ))}
