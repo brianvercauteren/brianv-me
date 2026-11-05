@@ -7,7 +7,7 @@ const caseStudies: CaseStudyCardProps[] = [
     description: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
     metrics: [
       { value: "10,000+", label: "pages live" },
-      { value: "6 wks", label: "to MVP" },
+      { value: "6 wks", label: "MVP sprint" },
       { value: "4", label: "Dow Jones brands" },
     ],
     href: "/work/wsj-quote-pages",
