@@ -23,7 +23,7 @@ export function CaseStudyCard({ tags, title, description, metrics = [], image, h
   return (
     <Link href={href} className="bv-card @container/card block p-4">
       <div className="flex flex-col gap-4 @2xl/card:grid @2xl/card:grid-cols-[3fr_2fr]">
-        <div className="bv-well relative aspect-video overflow-hidden @2xl/card:order-last @2xl/card:aspect-auto @2xl/card:h-full">
+        <div className="bv-well relative aspect-4/3 overflow-hidden @2xl/card:order-last @2xl/card:self-start">
           {image ? (
             <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
           ) : null}
