@@ -64,10 +64,10 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "quote":
       return (
-        <figure className="max-w-prose border-l-2 border-highlight py-1 pl-6">
-          <blockquote className="font-heading text-title text-foreground text-pretty">{block.text}</blockquote>
+        <figure className="my-4 max-w-prose border-l-2 border-highlight py-1 pl-6">
+          <blockquote className="font-heading text-title text-foreground text-pretty">&ldquo;{block.text}&rdquo;</blockquote>
           {block.attribution ? (
-            <figcaption className="pt-3 text-small text-muted-foreground">{block.attribution}</figcaption>
+            <figcaption className="pt-3 text-small text-muted-foreground">&mdash; {block.attribution}</figcaption>
           ) : null}
         </figure>
       )

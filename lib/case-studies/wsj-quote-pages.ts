@@ -70,8 +70,8 @@ export const wsjQuotePages: CaseStudy = {
         },
         {
           type: "quote",
-          text: "A maze of good information, but you have to dig or go in circles to find it.",
-          attribution: "IBD readers",
+text: "IBD is a maze of good information, but you have to dig or go in circles to find it.",
+        attribution: "IBD reader",
         },
         {
           type: "paragraph",
