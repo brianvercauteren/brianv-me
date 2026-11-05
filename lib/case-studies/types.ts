@@ -4,6 +4,7 @@ export type CaseStudyBlock =
   | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { lead?: string; text: string }[] }
+  | { type: "image"; alt: string; caption?: string; src?: string; width?: number; height?: number }
 
 export type CaseStudySection = {
   id: string

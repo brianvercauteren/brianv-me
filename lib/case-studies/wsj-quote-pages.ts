@@ -52,6 +52,11 @@ export const wsjQuotePages: CaseStudy = {
             },
           ],
         },
+        {
+          type: "image",
+          alt: "[Alt text: redesigned WSJ overview page, desktop]",
+          caption: "[Caption]",
+        },
       ],
     },
     {
@@ -70,6 +75,11 @@ export const wsjQuotePages: CaseStudy = {
         {
           type: "paragraph",
           text: "The structure made it worse. Tabs led to landing pages that led to more pages, and on mobile the key stock data sat behind an accordion. WSJ's quote pages also trailed our other brands in search, and we suspected why: crawlers had to dig as hard as readers did.",
+        },
+        {
+          type: "image",
+          alt: "[Alt text: original WSJ quote page, desktop]",
+          caption: "[Caption]",
         },
         { type: "subheading", text: "The real question" },
         {

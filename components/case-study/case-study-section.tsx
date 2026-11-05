@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { CaseStudyBlock, CaseStudySection as CaseStudySectionData } from "@/lib/case-studies/types"
 
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
@@ -38,6 +39,28 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
             </li>
           ))}
         </ul>
+      )
+    case "image":
+      return (
+        <figure className="flex flex-col gap-3 pt-2">
+          {block.src && block.width && block.height ? (
+            <div className="bv-well overflow-hidden">
+              <Image
+                src={block.src}
+                width={block.width}
+                height={block.height}
+                alt={block.alt}
+                sizes="(min-width: 1100px) 70vw, 100vw"
+                className="h-auto w-full"
+              />
+            </div>
+          ) : (
+            <div className="bv-well aspect-16/10" aria-hidden="true" />
+          )}
+          {block.caption ? (
+            <figcaption className="text-small text-muted-foreground text-pretty">{block.caption}</figcaption>
+          ) : null}
+        </figure>
       )
   }
 }
