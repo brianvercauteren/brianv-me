@@ -1,0 +1,100 @@
+import type { Metadata } from "next"
+import Image from "next/image"
+import { notFound } from "next/navigation"
+import { Suspense } from "react"
+import { Badge } from "@/components/ui/badge"
+import { caseStudies, getCaseStudy } from "@/lib/case-studies"
+
+type CaseStudyPageProps = {
+  params: Promise<{ slug: string }>
+}
+
+export function generateStaticParams() {
+  return caseStudies.map((study) => ({ slug: study.slug }))
+}
+
+export async function generateMetadata({ params }: CaseStudyPageProps): Promise<Metadata> {
+  const { slug } = await params
+  const study = getCaseStudy(slug)
+  if (!study) return {}
+  return { title: `${study.title} · Brian Vercauteren` }
+}
+
+export default function CaseStudyPage({ params }: CaseStudyPageProps) {
+  return (
+    <main className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-(--section-gap) min-[1100px]:pt-[calc(var(--header-clearance)+var(--section-gap))]">
+      <Suspense fallback={null}>
+        <CaseStudyContent params={params} />
+      </Suspense>
+    </main>
+  )
+}
+
+async function CaseStudyContent({ params }: CaseStudyPageProps) {
+  const { slug } = await params
+  const study = getCaseStudy(slug)
+  if (!study) notFound()
+
+  return (
+      <div className="flex flex-col gap-10">
+        <header className="grid gap-6 min-[1100px]:grid-cols-[2fr_1fr] min-[1100px]:gap-x-(--column-gap)">
+          <div className="flex flex-col gap-4">
+            {study.tags.length > 0 ? (
+              <ul className="flex flex-wrap gap-2" aria-label="Tags">
+                {study.tags.map((tag, index) => (
+                  <li key={`${index}-${tag}`}>
+                    <Badge>{tag}</Badge>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <h1 className="text-hero text-balance">{study.title}</h1>
+            <p className="max-w-prose text-foreground-soft text-pretty">{study.subhead}</p>
+          </div>
+          <dl className="flex flex-col gap-4">
+            {study.facts.map((fact, index) => (
+              <div key={`${index}-${fact.label}`}>
+                <dt className="bv-eyebrow text-muted-foreground">{fact.label}</dt>
+                <dd className="text-small text-foreground-soft text-pretty">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </header>
+
+        <div className="bv-well relative aspect-16/10 overflow-hidden">
+          {study.heroImage ? (
+            <Image
+              src={study.heroImage.src}
+              alt={study.heroImage.alt}
+              fill
+              preload
+              sizes="(min-width: 80rem) 80rem, 100vw"
+              className="object-cover"
+            />
+          ) : null}
+        </div>
+
+        {study.stats.length > 0 ? (
+          <dl className="@container grid grid-cols-3">
+            {study.stats.map((stat, index) => (
+              <div
+                key={`${index}-${stat.label}`}
+                className="flex min-w-0 flex-col-reverse justify-end gap-1 border-l border-border px-3 first:border-l-0 first:pl-0"
+              >
+                <dt className="text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground">{stat.label}</dt>
+                <dd className="font-heading text-stat leading-tight text-primary">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        <div className="flex flex-col gap-4">
+          {study.intro.map((paragraph, index) => (
+            <p key={index} className="max-w-prose text-foreground-soft text-pretty">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </div>
+  )
+}
