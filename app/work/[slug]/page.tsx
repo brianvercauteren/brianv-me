@@ -3,6 +3,7 @@ import Image from "next/image"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { CaseStudySection } from "@/components/case-study/case-study-section"
+import { CaseStudyToc } from "@/components/case-study/case-study-toc"
 import { Badge } from "@/components/ui/badge"
 import { caseStudies, getCaseStudy } from "@/lib/case-studies"
 
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
 
 export default function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
-    <main className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-(--section-gap) min-[1100px]:pt-[calc(var(--header-clearance)+var(--section-gap))]">
+    <main id="top" className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-(--section-gap) min-[1100px]:pt-[calc(var(--header-clearance)+var(--section-gap))]">
       <Suspense fallback={null}>
         <CaseStudyContent params={params} />
       </Suspense>
@@ -98,7 +99,9 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
         </div>
 
         <div className="grid gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[1fr_3fr] min-[1100px]:gap-x-(--column-gap)">
-          <div className="hidden min-[1100px]:block" />
+          <aside className="hidden min-[1100px]:block">
+            <CaseStudyToc items={study.sections.map((section) => ({ id: section.id, label: section.eyebrow }))} />
+          </aside>
           <div className="flex flex-col gap-[calc(var(--section-gap)*2)]">
             {study.sections.map((section) => (
               <CaseStudySection key={section.id} {...section} />
