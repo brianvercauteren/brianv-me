@@ -43,7 +43,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
   return (
       <div className="flex flex-col gap-10">
         <MobileMenuPageSections items={tocItems} />
-        <header className="grid gap-6 min-[1100px]:grid-cols-[2fr_1fr] min-[1100px]:gap-x-(--column-gap)">
+        <header className="grid grid-cols-[minmax(0,1fr)] gap-6 min-[1100px]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] min-[1100px]:gap-x-(--column-gap)">
           <div className="flex flex-col gap-4">
             {study.tags.length > 0 ? (
               <ul className="flex flex-wrap gap-2" aria-label="Tags">
@@ -102,7 +102,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
           ))}
         </div>
 
-        <div className="grid gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[1fr_3fr] min-[1100px]:gap-x-(--column-gap)">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[1100px]:gap-x-(--column-gap)">
           <aside className="hidden min-[1100px]:block">
             <CaseStudyToc items={tocItems} />
           </aside>

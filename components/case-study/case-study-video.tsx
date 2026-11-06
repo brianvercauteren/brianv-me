@@ -1,25 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { MediaFrame } from "@/components/case-study/case-study-media"
 import type { CaseStudyMedia } from "@/lib/case-studies/types"
-
-const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
-
-function subscribeToReducedMotion(onChange: () => void) {
-  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY)
-  mediaQuery.addEventListener("change", onChange)
-  return () => mediaQuery.removeEventListener("change", onChange)
-}
-
-function getReducedMotion() {
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches
-}
-
-function getServerReducedMotion() {
-  return false
-}
+import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 type CaseStudyVideoProps = {
   label: string
@@ -33,7 +18,7 @@ type CaseStudyVideoProps = {
 const SIZES = "(min-width: 1100px) 70vw, 100vw"
 
 export function CaseStudyVideo({ label, src, poster, width, height, stills }: CaseStudyVideoProps) {
-  const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, getReducedMotion, getServerReducedMotion)
+  const reducedMotion = useReducedMotion()
   const videoRef = useRef<HTMLVideoElement>(null)
   const pausedByReaderRef = useRef(false)
   const [playing, setPlaying] = useState(false)
