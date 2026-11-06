@@ -1,4 +1,4 @@
-import Image from "next/image"
+import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import type { CaseStudyBlock, CaseStudySection as CaseStudySectionData } from "@/lib/case-studies/types"
 
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
@@ -43,23 +43,22 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
     case "image":
       return (
         <figure className="flex flex-col gap-3 pt-2">
-          {block.src && block.width && block.height ? (
-            <div className="bv-well overflow-hidden">
-              <Image
-                src={block.src}
-                width={block.width}
-                height={block.height}
-                alt={block.alt}
-                sizes="(min-width: 1100px) 70vw, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-          ) : (
-            <div className="bv-well aspect-16/10" aria-hidden="true" />
-          )}
-          {block.caption ? (
-            <figcaption className="text-small text-muted-foreground text-pretty">{block.caption}</figcaption>
-          ) : null}
+          <MediaFrame media={block} sizes="(min-width: 1100px) 70vw, 100vw" />
+          <MediaCaption caption={block.caption} tag={block.tag} />
+        </figure>
+      )
+    case "imagePair":
+      return (
+        <figure className="flex flex-col gap-3 pt-2">
+          <div className="grid items-start gap-4 sm:grid-cols-2">
+            {block.items.map((item, index) => (
+              <div key={index} className="flex flex-col gap-2">
+                {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
+                <MediaFrame media={item} sizes="(min-width: 1100px) 35vw, (min-width: 640px) 50vw, 100vw" />
+              </div>
+            ))}
+          </div>
+          <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
     case "quote":

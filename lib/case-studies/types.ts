@@ -1,10 +1,18 @@
 import type { CaseStudyMetric } from "@/components/case-study-card"
 
+export type CaseStudyMedia = { alt: string; src?: string; width?: number; height?: number }
+
 export type CaseStudyBlock =
   | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { lead?: string; text: string }[] }
-  | { type: "image"; alt: string; caption?: string; src?: string; width?: number; height?: number }
+  | ({ type: "image"; caption?: string; tag?: string } & CaseStudyMedia)
+  | {
+      type: "imagePair"
+      items: [CaseStudyMedia & { label?: string }, CaseStudyMedia & { label?: string }]
+      caption?: string
+      tag?: string
+    }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "metric"; value: string; label: string }
 

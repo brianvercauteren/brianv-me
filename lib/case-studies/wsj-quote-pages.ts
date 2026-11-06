@@ -53,8 +53,23 @@ export const wsjQuotePages: CaseStudy = {
           ],
         },
         {
-          type: "image",
-          alt: "[Alt text: redesigned WSJ overview page, desktop]",
+          type: "imagePair",
+          items: [
+            {
+              label: "Before",
+              src: "/work/wsj-quote-pages/cs1-problem-wsj-before-desktop.png",
+              width: 2880,
+              height: 1800,
+              alt: "[Alt text: original WSJ quote page, desktop]",
+            },
+            {
+              label: "After",
+              src: "/work/wsj-quote-pages/cs1-outcomes-wsj-after-desktop.png",
+              width: 2880,
+              height: 1800,
+              alt: "[Alt text: redesigned WSJ overview page, desktop]",
+            },
+          ],
           caption: "[Caption]",
         },
       ],
