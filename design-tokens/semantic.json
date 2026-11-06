@@ -25,6 +25,7 @@
     "ring":                 { "$value": "{color.pine.700}", "$description": "Focus ring. Pine passes 3:1 on ivory; periwinkle does not." },
     "highlight":            { "$value": "{color.periwinkle.400}", "$description": "Decoration only: underlines, seal ring. Never text." },
     "well":                 { "$value": "{color.warm.100}" },
+    "border-media":         { "$value": "#2A27222E", "$description": "color.foreground at 18% over transparent. CSS: color-mix(in srgb, var(--foreground) 18%, transparent). 1px frame on images and video (.bv-well)." },
     "shadow-tint":          { "$value": "{color.warm.900}", "$description": "The color every shadow is mixed from" },
     "shadow-highlight":     { "$value": "{color.white}" }
   },

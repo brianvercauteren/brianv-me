@@ -121,6 +121,7 @@
   --foreground-soft: var(--warm-700);
   --highlight:       var(--periwinkle-400);  /* decoration only: underlines, seal ring. Never text. */
   --well:            var(--warm-100);
+  --border-media: color-mix(in srgb, var(--foreground) 18%, transparent);
 
   /* Type roles */
   --font-heading:          var(--font-family-fraunces);
@@ -319,8 +320,9 @@
   }
 
   .bv-well {
-    background: var(--well);
-    border-radius: var(--radius-inner);
+  background: var(--well);
+  border: 1px solid var(--border-media);
+  border-radius: var(--radius-inner);
     box-shadow: var(--elevation-well);
   }
 

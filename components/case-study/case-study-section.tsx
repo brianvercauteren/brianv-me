@@ -1,4 +1,5 @@
-import Image from "next/image"
+import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
+import { CaseStudyVideo } from "@/components/case-study/case-study-video"
 import type { CaseStudyBlock, CaseStudySection as CaseStudySectionData } from "@/lib/case-studies/types"
 
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
@@ -42,24 +43,56 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "image":
       return (
-        <figure className="flex flex-col gap-3 pt-2">
-          {block.src && block.width && block.height ? (
-            <div className="bv-well overflow-hidden">
-              <Image
-                src={block.src}
-                width={block.width}
-                height={block.height}
-                alt={block.alt}
-                sizes="(min-width: 1100px) 70vw, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-          ) : (
-            <div className="bv-well aspect-16/10" aria-hidden="true" />
-          )}
-          {block.caption ? (
-            <figcaption className="text-small text-muted-foreground text-pretty">{block.caption}</figcaption>
-          ) : null}
+        <figure className="flex flex-col gap-3 py-4">
+          <MediaFrame media={block} sizes="(min-width: 1100px) 70vw, 100vw" />
+          <MediaCaption caption={block.caption} tag={block.tag} />
+        </figure>
+      )
+    case "imagePair":
+      return (
+        <figure className="flex flex-col gap-3 py-4">
+          <div className="grid items-start gap-4 sm:grid-cols-2">
+            {block.items.map((item, index) => (
+              <div key={index} className="flex flex-col gap-2">
+                {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
+                <MediaFrame media={item} sizes="(min-width: 1100px) 35vw, (min-width: 640px) 50vw, 100vw" />
+              </div>
+            ))}
+          </div>
+          <MediaCaption caption={block.caption} tag={block.tag} />
+        </figure>
+      )
+    case "imageRow":
+      return (
+        <figure className="flex flex-col gap-3 py-4">
+          <div
+            role="region"
+            aria-label={block.caption ?? "Image sequence"}
+            tabIndex={0}
+            className="-mx-(--gutter) flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:mx-0 sm:grid sm:auto-cols-fr sm:grid-flow-col sm:overflow-visible sm:px-0 sm:pb-0"
+          >
+            {block.items.map((item, index) => (
+              <div key={index} className="flex shrink-0 basis-3/4 snap-start flex-col gap-2 sm:basis-auto">
+                <MediaFrame media={item} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 33vw, 75vw" />
+                {item.caption ? <p className="text-small text-muted-foreground text-pretty">{item.caption}</p> : null}
+              </div>
+            ))}
+          </div>
+          <MediaCaption caption={block.caption} tag={block.tag} />
+        </figure>
+      )
+    case "video":
+      return (
+        <figure className="flex flex-col gap-3 py-4">
+          <CaseStudyVideo
+            label={block.label}
+            src={block.src}
+            poster={block.poster}
+            width={block.width}
+            height={block.height}
+            stills={block.stills}
+          />
+          <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
     case "quote":
