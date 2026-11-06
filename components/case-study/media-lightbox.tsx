@@ -30,10 +30,6 @@ export function MediaLightbox({
         <Dialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-(--gutter)">
           <Dialog.Popup className="flex max-h-full max-w-full flex-col items-end gap-3 outline-none transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0">
             <Dialog.Title className="sr-only">{alt}</Dialog.Title>
-            <Dialog.Close className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-              <X className="size-4" aria-hidden="true" />
-              Close
-            </Dialog.Close>
             <Image
               src={src}
               width={width}
@@ -42,6 +38,10 @@ export function MediaLightbox({
               sizes="100vw"
               className="h-auto max-h-[calc(100svh-var(--gutter)*2-var(--spacing)*14)] w-auto max-w-full rounded-sm border border-(--border-media) object-contain shadow-raised"
             />
+            <Dialog.Close className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 min-[1100px]:order-first">
+              <X className="size-4" aria-hidden="true" />
+              Close
+            </Dialog.Close>
           </Dialog.Popup>
         </Dialog.Viewport>
       </Dialog.Portal>
