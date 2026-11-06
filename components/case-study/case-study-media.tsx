@@ -5,7 +5,7 @@ import type { CaseStudyMedia } from "@/lib/case-studies/types"
 export function MediaFrame({ media, sizes }: { media: CaseStudyMedia; sizes: string }) {
   if (media.src && media.width && media.height) {
     return (
-      <div className="bv-well shadow-rest overflow-hidden">
+      <div className="bv-well overflow-hidden">
         <Image
           src={media.src}
           width={media.width}

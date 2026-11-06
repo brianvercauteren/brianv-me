@@ -88,7 +88,7 @@ export function CaseStudyVideo({ label, src, poster, width, height, stills }: Ca
   }
 
   return (
-    <div className="bv-well shadow-rest relative overflow-hidden">
+    <div className="bv-well relative overflow-hidden">
       <video
         ref={videoRef}
         muted

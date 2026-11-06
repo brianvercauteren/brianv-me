@@ -321,7 +321,7 @@
 
   .bv-well {
   background: var(--well);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-media);
   border-radius: var(--radius-inner);
     box-shadow: var(--elevation-well);
   }
