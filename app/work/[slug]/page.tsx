@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { CaseStudySection } from "@/components/case-study/case-study-section"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
+import { MobileMenuPageSections } from "@/components/mobile-menu"
 import { Badge } from "@/components/ui/badge"
 import { caseStudies, getCaseStudy } from "@/lib/case-studies"
 
@@ -37,8 +38,11 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
   const study = getCaseStudy(slug)
   if (!study) notFound()
 
+  const tocItems = study.sections.map((section) => ({ id: section.id, label: section.eyebrow }))
+
   return (
       <div className="flex flex-col gap-10">
+        <MobileMenuPageSections items={tocItems} />
         <header className="grid gap-6 min-[1100px]:grid-cols-[2fr_1fr] min-[1100px]:gap-x-(--column-gap)">
           <div className="flex flex-col gap-4">
             {study.tags.length > 0 ? (
@@ -100,7 +104,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
 
         <div className="grid gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[1fr_3fr] min-[1100px]:gap-x-(--column-gap)">
           <aside className="hidden min-[1100px]:block">
-            <CaseStudyToc items={study.sections.map((section) => ({ id: section.id, label: section.eyebrow }))} />
+            <CaseStudyToc items={tocItems} />
           </aside>
           <div className="flex flex-col gap-[calc(var(--section-gap)*2)]">
             {study.sections.map((section) => (
