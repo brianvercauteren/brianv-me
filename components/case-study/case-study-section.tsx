@@ -3,7 +3,7 @@ import type { CaseStudyBlock, CaseStudySection as CaseStudySectionData } from "@
 
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="flex scroll-mt-(--header-clearance) flex-col gap-6">
+    <section id={id} aria-labelledby={`${id}-heading`} className="flex scroll-mt-(--section-gap) flex-col min-[1100px]:scroll-mt-(--header-clearance) gap-6">
       <div className="flex flex-col gap-2">
         <p className="bv-eyebrow text-muted-foreground">{eyebrow}</p>
         <h2 id={`${id}-heading`} className="text-title text-balance">
