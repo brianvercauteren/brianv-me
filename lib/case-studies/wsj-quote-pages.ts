@@ -33,7 +33,7 @@ export const wsjQuotePages: CaseStudy = {
     {
       id: "outcomes",
       eyebrow: "Outcomes",
-      heading: "[Outcomes heading]",
+      heading: "Flatter architecture, mobile-first and live on 10,000+ pages",
       blocks: [
         {
           type: "paragraph",
@@ -68,17 +68,16 @@ export const wsjQuotePages: CaseStudy = {
               src: "/work/wsj-quote-pages/cs1-problem-wsj-before-desktop.png",
               width: 2880,
               height: 1800,
-              alt: "[Alt text: original WSJ quote page, desktop]",
+              alt: "Legacy WSJ quote page for Toyota's Tokyo listing, with a dark quote module and blue area chart above stacked news and data tables.",
             },
             {
               label: "After",
               src: "/work/wsj-quote-pages/cs1-outcomes-wsj-after-desktop.png",
               width: 2880,
               height: 1800,
-              alt: "[Alt text: redesigned WSJ overview page, desktop]",
+              alt: "Redesigned WSJ quote page for Toyota's U.S. listing, with price, tabs, a one-day chart and sidebar on one screen.",
             },
           ],
-          caption: "[Caption]",
         },
       ],
     },
@@ -105,9 +104,23 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
           text: "The structure made it worse. Tabs led to landing pages that led to more pages, and on mobile the key stock data sat behind an accordion. WSJ's quote pages also trailed our other brands in search, and we suspected why: crawlers had to dig as hard as readers did.",
         },
         {
-          type: "image",
-          alt: "[Alt text: original WSJ quote page, desktop]",
-          caption: "[Caption]",
+          type: "imagePair",
+          items: [
+            {
+              label: "Accordion closed",
+              src: "/work/wsj-quote-pages/cs1-problem-wsj-before-mobile.png",
+              width: 780,
+              height: 1688,
+              alt: "Legacy WSJ quote page on mobile, with key stock data collapsed behind an accordion.",
+            },
+            {
+              label: "Accordion opened",
+              src: "/work/wsj-quote-pages/cs1-problem-legacy-key-data-expanded-mobile.png",
+              width: 780,
+              height: 1546,
+              alt: "Legacy mobile page with the Key Stock Data accordion opened, showing P/E, EPS, market cap and dividend data.",
+            },
+          ],
         },
         { type: "subheading", text: "The real question" },
         {
