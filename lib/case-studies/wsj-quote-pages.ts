@@ -21,6 +21,14 @@ export const wsjQuotePages: CaseStudy = {
     { label: "Timeline", value: "March to October · 6-week MVP sprint" },
     { label: "Scope", value: "WSJ and IBD quote pages, shared components for 4 brands" },
   ],
+  heroImage: {
+    src: "/work/wsj-quote-pages/cs1-hero-overview-desktop-mobile.png",
+    alt: "Redesigned WSJ stock quote page for Oklo Inc., shown on desktop and mobile.",
+  },
+  cardImage: {
+    src: "/work/wsj-quote-pages/cs1-card-thumb.png",
+    alt: "Redesigned WSJ stock quote page on desktop and mobile.",
+  },
   sections: [
     {
       id: "outcomes",

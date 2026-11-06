@@ -7,6 +7,7 @@ const caseStudies: CaseStudyCardProps[] = [
     title: wsjQuotePages.title,
     description: wsjQuotePages.cardDescription,
     metrics: wsjQuotePages.stats,
+    image: wsjQuotePages.cardImage,
     href: `/work/${wsjQuotePages.slug}`,
   },
   {

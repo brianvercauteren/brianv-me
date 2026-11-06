@@ -57,5 +57,6 @@ export type CaseStudy = {
   stats: CaseStudyMetric[]
   facts: { label: string; value: string }[]
   heroImage?: { src: string; alt: string }
+  cardImage?: { src: string; alt: string }
   sections: CaseStudySection[]
 }
