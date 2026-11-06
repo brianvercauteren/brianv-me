@@ -82,7 +82,7 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
             {block.items.map((item, index) => (
               <div key={index} className="flex flex-col gap-2">
                 {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
-                {"type" in item && item.type === "video" ? (
+                {"type" in item ? (
                   <CaseStudyVideo
                     label={item.description}
                     src={item.src}
