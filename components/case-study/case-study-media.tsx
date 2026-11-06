@@ -1,20 +1,17 @@
-import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
+import { MediaLightbox } from "@/components/case-study/media-lightbox"
 import type { CaseStudyMedia } from "@/lib/case-studies/types"
 
 export function MediaFrame({ media, sizes }: { media: CaseStudyMedia; sizes: string }) {
   if (media.src && media.width && media.height) {
     return (
-      <div className="bv-well overflow-hidden">
-        <Image
-          src={media.src}
-          width={media.width}
-          height={media.height}
-          alt={media.alt}
-          sizes={sizes}
-          className="h-auto w-full"
-        />
-      </div>
+      <MediaLightbox
+        src={media.src}
+        width={media.width}
+        height={media.height}
+        alt={media.alt}
+        sizes={sizes}
+      />
     )
   }
 
