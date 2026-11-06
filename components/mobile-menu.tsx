@@ -7,6 +7,8 @@ import { ArrowUp, ArrowUpRight, ChevronLeft, ChevronRight, Menu, X } from "lucid
 import { ContactOptions } from "@/components/contact-options"
 import { Seal } from "@/components/seal"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
+import { getCurrentSectionId } from "@/lib/current-section"
+import { cn } from "@/lib/utils"
 
 type MobileMenuView = "menu" | "contact"
 
@@ -67,6 +69,12 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const focusHeadingOnViewChange = React.useRef(false)
   const [pageSections, setPageSections] = React.useState<PageSection[]>([])
   const pendingScrollTargetRef = React.useRef<string | null>(null)
+  const [currentSectionId, setCurrentSectionId] = React.useState<string | null>(null)
+
+  React.useLayoutEffect(() => {
+    if (!open || pageSections.length === 0) return
+    setCurrentSectionId(getCurrentSectionId(pageSections.map((section) => section.id)))
+  }, [open, pageSections])
 
   const openMenu = React.useCallback((nextView: MobileMenuView = "menu") => {
     setView(nextView)
@@ -141,16 +149,20 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                 {pageSections.length > 0 ? (
                   <nav aria-label="On this page" className="flex flex-col gap-1 border-b border-border p-3">
                     <p className="bv-eyebrow px-3 pt-1 pb-2 text-muted-foreground">On this page</p>
-                    {pageSections.map((section) => (
-                      <a
-                        key={section.id}
-                        href={`#${section.id}`}
-                        onClick={(event) => handleSectionLinkClick(event, section.id)}
-                        className={rowClassName}
-                      >
-                        {section.label}
-                      </a>
-                    ))}
+                    {pageSections.map((section) => {
+                      const isCurrent = section.id === currentSectionId
+                      return (
+                        <a
+                          key={section.id}
+                          href={`#${section.id}`}
+                          aria-current={isCurrent ? "location" : undefined}
+                          onClick={(event) => handleSectionLinkClick(event, section.id)}
+                          className={cn(rowClassName, isCurrent && "bg-muted")}
+                        >
+                          {section.label}
+                        </a>
+                      )
+                    })}
                     <a href="#top" onClick={(event) => handleSectionLinkClick(event, "top")} className={rowClassName}>
                       <span className="flex items-center gap-3">
                         <ArrowUp className="size-4 text-muted-foreground" aria-hidden="true" />

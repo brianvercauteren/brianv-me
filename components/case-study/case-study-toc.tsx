@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react"
 import { ArrowUp } from "lucide-react"
+import { getCurrentSectionId } from "@/lib/current-section"
 import { cn } from "@/lib/utils"
 
 type CaseStudyTocProps = {
   items: { id: string; label: string }[]
 }
-
-const ACTIVATION_LINE = 0.4
 
 export function CaseStudyToc({ items }: CaseStudyTocProps) {
   const [activeId, setActiveId] = useState<string | null>(null)
@@ -18,15 +17,7 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
 
     const update = () => {
       frame = 0
-      const line = window.innerHeight * ACTIVATION_LINE
-      let current: string | null = null
-      for (const item of items) {
-        const section = document.getElementById(item.id)
-        if (section && section.getBoundingClientRect().top <= line) {
-          current = item.id
-        }
-      }
-      setActiveId(current)
+      setActiveId(getCurrentSectionId(items.map((item) => item.id)))
     }
 
     const schedule = () => {
