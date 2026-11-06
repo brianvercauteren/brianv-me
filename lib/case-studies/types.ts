@@ -2,6 +2,18 @@ import type { CaseStudyMetric } from "@/components/case-study-card"
 
 export type CaseStudyMedia = { alt: string; src?: string; width?: number; height?: number }
 
+export type CaseStudyPairItem =
+  | (CaseStudyMedia & { label?: string })
+  | {
+      type: "video"
+      label?: string
+      description: string
+      src?: string
+      poster?: string
+      width?: number
+      height?: number
+    }
+
 export type CaseStudyBlock =
   | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
@@ -9,7 +21,7 @@ export type CaseStudyBlock =
   | ({ type: "image"; caption?: string; tag?: string } & CaseStudyMedia)
   | {
       type: "imagePair"
-      items: [CaseStudyMedia & { label?: string }, CaseStudyMedia & { label?: string }]
+      items: [CaseStudyPairItem, CaseStudyPairItem]
       caption?: string
       tag?: string
     }
