@@ -319,8 +319,9 @@
   }
 
   .bv-well {
-    background: var(--well);
-    border-radius: var(--radius-inner);
+  background: var(--well);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-inner);
     box-shadow: var(--elevation-well);
   }
 

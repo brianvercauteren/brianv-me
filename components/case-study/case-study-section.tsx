@@ -43,14 +43,14 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "image":
       return (
-        <figure className="flex flex-col gap-3 pt-2">
+        <figure className="flex flex-col gap-3 py-4">
           <MediaFrame media={block} sizes="(min-width: 1100px) 70vw, 100vw" />
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
     case "imagePair":
       return (
-        <figure className="flex flex-col gap-3 pt-2">
+        <figure className="flex flex-col gap-3 py-4">
           <div className="grid items-start gap-4 sm:grid-cols-2">
             {block.items.map((item, index) => (
               <div key={index} className="flex flex-col gap-2">
@@ -64,7 +64,7 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "imageRow":
       return (
-        <figure className="flex flex-col gap-3 pt-2">
+        <figure className="flex flex-col gap-3 py-4">
           <div
             role="region"
             aria-label={block.caption ?? "Image sequence"}
@@ -83,7 +83,7 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "video":
       return (
-        <figure className="flex flex-col gap-3 pt-2">
+        <figure className="flex flex-col gap-3 py-4">
           <CaseStudyVideo
             label={block.label}
             src={block.src}
