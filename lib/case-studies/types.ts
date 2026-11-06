@@ -13,6 +13,7 @@ export type CaseStudyBlock =
       caption?: string
       tag?: string
     }
+  | { type: "imageRow"; items: (CaseStudyMedia & { caption?: string })[]; caption?: string; tag?: string }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "metric"; value: string; label: string }
 

@@ -61,6 +61,25 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
+    case "imageRow":
+      return (
+        <figure className="flex flex-col gap-3 pt-2">
+          <div
+            role="region"
+            aria-label={block.caption ?? "Image sequence"}
+            tabIndex={0}
+            className="-mx-(--gutter) flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:mx-0 sm:grid sm:auto-cols-fr sm:grid-flow-col sm:overflow-visible sm:px-0 sm:pb-0"
+          >
+            {block.items.map((item, index) => (
+              <div key={index} className="flex shrink-0 basis-3/4 snap-start flex-col gap-2 sm:basis-auto">
+                <MediaFrame media={item} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 33vw, 75vw" />
+                {item.caption ? <p className="text-small text-muted-foreground text-pretty">{item.caption}</p> : null}
+              </div>
+            ))}
+          </div>
+          <MediaCaption caption={block.caption} tag={block.tag} />
+        </figure>
+      )
     case "quote":
       return (
         <figure className="my-4 max-w-prose border-l-2 border-highlight py-1 pl-6">

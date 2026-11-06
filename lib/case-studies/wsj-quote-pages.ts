@@ -112,5 +112,48 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
         },
       ],
     },
+    {
+      id: "approach",
+      eyebrow: "Approach",
+      heading: "[Approach heading]",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Each step built on the last: the IBD work earned me the project, a fast prototype got the team talking, the template debate set the direction, and then I designed the page change by change while keeping engineering in step.",
+        },
+        { type: "subheading", text: "1. A flatter structure, mobile first" },
+        {
+          type: "paragraph",
+          text: "Readers find things faster, and search crawlers no longer have to dig.",
+        },
+        {
+          type: "imageRow",
+          items: [
+            {
+              src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-1-before.png",
+              width: 1520,
+              height: 950,
+              alt: "[Alt text: navigation structure before]",
+              caption: "[Caption]",
+            },
+            {
+              src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-2-removed.png",
+              width: 1520,
+              height: 950,
+              alt: "[Alt text: navigation structure, pages removed]",
+              caption: "[Caption]",
+            },
+            {
+              src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-3-after.png",
+              width: 1520,
+              height: 950,
+              alt: "[Alt text: navigation structure after]",
+              caption: "[Caption]",
+            },
+          ],
+          caption: "[Caption]",
+        },
+      ],
+    },
   ],
 }
