@@ -14,6 +14,17 @@ export type CaseStudyBlock =
       tag?: string
     }
   | { type: "imageRow"; items: (CaseStudyMedia & { caption?: string })[]; caption?: string; tag?: string }
+  | {
+      type: "video"
+      label: string
+      src?: string
+      poster?: string
+      width?: number
+      height?: number
+      stills?: CaseStudyMedia[]
+      caption?: string
+      tag?: string
+    }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "metric"; value: string; label: string }
 

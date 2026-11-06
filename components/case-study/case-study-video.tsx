@@ -1,0 +1,118 @@
+"use client"
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { Pause, Play } from "lucide-react"
+import { MediaFrame } from "@/components/case-study/case-study-media"
+import type { CaseStudyMedia } from "@/lib/case-studies/types"
+
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
+
+function subscribeToReducedMotion(onChange: () => void) {
+  const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY)
+  mediaQuery.addEventListener("change", onChange)
+  return () => mediaQuery.removeEventListener("change", onChange)
+}
+
+function getReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches
+}
+
+function getServerReducedMotion() {
+  return false
+}
+
+type CaseStudyVideoProps = {
+  label: string
+  src?: string
+  poster?: string
+  width?: number
+  height?: number
+  stills?: CaseStudyMedia[]
+}
+
+const SIZES = "(min-width: 1100px) 70vw, 100vw"
+
+export function CaseStudyVideo({ label, src, poster, width, height, stills }: CaseStudyVideoProps) {
+  const reducedMotion = useSyncExternalStore(subscribeToReducedMotion, getReducedMotion, getServerReducedMotion)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const pausedByReaderRef = useRef(false)
+  const [playing, setPlaying] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!pausedByReaderRef.current) video.play().catch(() => {})
+        } else {
+          video.pause()
+        }
+      },
+      { rootMargin: "200px 0px" },
+    )
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [reducedMotion, src])
+
+  if (!src) {
+    return <div className="bv-well aspect-16/10" aria-hidden="true" />
+  }
+
+  if (reducedMotion) {
+    if (stills && stills.length > 0) {
+      return (
+        <div className="flex flex-col gap-4">
+          {stills.map((still, index) => (
+            <MediaFrame key={index} media={still} sizes={SIZES} />
+          ))}
+        </div>
+      )
+    }
+
+    return <MediaFrame media={{ src: poster, alt: label, width, height }} sizes={SIZES} />
+  }
+
+  function togglePlayback() {
+    const video = videoRef.current
+    if (!video) return
+
+    if (video.paused) {
+      pausedByReaderRef.current = false
+      video.play().catch(() => {})
+    } else {
+      pausedByReaderRef.current = true
+      video.pause()
+    }
+  }
+
+  return (
+    <div className="bv-well relative overflow-hidden">
+      <video
+        ref={videoRef}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={poster}
+        width={width}
+        height={height}
+        aria-label={label}
+        className="h-auto w-full"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      <button
+        type="button"
+        onClick={togglePlayback}
+        aria-label={playing ? "Pause video" : "Play video"}
+        className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-rest backdrop-blur-md outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+      >
+        {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+      </button>
+    </div>
+  )
+}

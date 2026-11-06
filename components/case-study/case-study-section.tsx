@@ -1,4 +1,5 @@
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
+import { CaseStudyVideo } from "@/components/case-study/case-study-video"
 import type { CaseStudyBlock, CaseStudySection as CaseStudySectionData } from "@/lib/case-studies/types"
 
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
@@ -77,6 +78,20 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
               </div>
             ))}
           </div>
+          <MediaCaption caption={block.caption} tag={block.tag} />
+        </figure>
+      )
+    case "video":
+      return (
+        <figure className="flex flex-col gap-3 pt-2">
+          <CaseStudyVideo
+            label={block.label}
+            src={block.src}
+            poster={block.poster}
+            width={block.width}
+            height={block.height}
+            stills={block.stills}
+          />
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
