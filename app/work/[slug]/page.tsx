@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
+import { CaseStudySection } from "@/components/case-study/case-study-section"
 import { Badge } from "@/components/ui/badge"
 import { caseStudies, getCaseStudy } from "@/lib/case-studies"
 
@@ -94,6 +95,15 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
               {paragraph}
             </p>
           ))}
+        </div>
+
+        <div className="grid gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[1fr_3fr] min-[1100px]:gap-x-(--column-gap)">
+          <div className="hidden min-[1100px]:block" />
+          <div className="flex flex-col gap-[calc(var(--section-gap)*2)]">
+            {study.sections.map((section) => (
+              <CaseStudySection key={section.id} {...section} />
+            ))}
+          </div>
         </div>
       </div>
   )

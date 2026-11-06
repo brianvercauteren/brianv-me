@@ -21,4 +21,81 @@ export const wsjQuotePages: CaseStudy = {
     { label: "Timeline", value: "March to October · 6-week MVP sprint" },
     { label: "Scope", value: "WSJ and IBD quote pages, shared components for 4 brands" },
   ],
+  sections: [
+    {
+      id: "outcomes",
+      eyebrow: "Outcomes",
+      heading: "[Outcomes heading]",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "WSJ's Market Data center is one of the most heavily trafficked data hubs in financial media. WSJ trusted me with its quote pages, where institutional investors, day traders and everyday readers make high-stakes financial decisions every day. By mid-October, after I'd left, the redesigned overview tab was live for every US-traded stock, more than 10,000 pages including over-the-counter listings, following the milestones I set: overview first, then subpages, then indices, ETFs, bonds, forex and crypto.",
+        },
+        {
+          type: "list",
+          items: [
+            {
+              lead: "Shipped on plan.",
+              text: "WSJ's design team, engineers and leadership said the rollout stayed on the milestones I'd set.",
+            },
+            {
+              lead: "A faster start for engineering.",
+              text: "Developers built the page's scaffolding from my prototype instead of waiting on final specs.",
+            },
+            {
+              lead: "Ready for every brand.",
+              text: "The new charts and modules live in the Market Data library. No other brand has used them yet, but any of them can pull a component and apply its own theme without a redesign.",
+            },
+            {
+              lead: "Built for the business goal.",
+              text: "Stable pages, a flatter structure and a mobile-first layout were designed to win back the search traffic WSJ was losing to our other brands. I left before results came in.",
+            },
+          ],
+        },
+        {
+          type: "image",
+          alt: "[Alt text: redesigned WSJ overview page, desktop]",
+          caption: "[Caption]",
+        },
+      ],
+    },
+    {
+      id: "problem",
+      eyebrow: "The problem",
+      heading: "Two brands, two broken experiences",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "IBD readers had to visit three pages to research one stock: a quote page for IBD's proprietary ratings, a Stock Checkup page ranking it against its industry group, and a chart page that only made the price chart bigger.",
+        },
+        {
+          type: "quote",
+text: "IBD is a maze of good information, but you have to dig or go in circles to find it.",
+        attribution: "IBD reader",
+        },
+        {
+          type: "paragraph",
+          text: "WSJ had plenty of data, but it was buried and breaking. Nearly a million visitors a month hit pages that rendered badly, showed charts that looked broken, and sometimes returned a 404 straight from search. The competitors widget didn't work at all.",
+        },
+        {
+          type: "paragraph",
+          text: "The structure made it worse. Tabs led to landing pages that led to more pages, and on mobile the key stock data sat behind an accordion. WSJ's quote pages also trailed our other brands in search, and we suspected why: crawlers had to dig as hard as readers did.",
+        },
+        {
+          type: "image",
+          alt: "[Alt text: original WSJ quote page, desktop]",
+          caption: "[Caption]",
+        },
+        { type: "subheading", text: "The real question" },
+        {
+          type: "paragraph",
+          text: "I owned the Market Data team's component library, so every chart I designed would become the standard for every Dow Jones brand. My earnings graph would be the earnings graph on every quote page.",
+        },
+        {
+          type: "paragraph",
+          text: "That raised the question underneath the whole project: should every brand's quote page be the same template when each brand serves different readers with different goals?",
+        },
+      ],
+    },
+  ],
 }
