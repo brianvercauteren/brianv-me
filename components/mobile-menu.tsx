@@ -71,16 +71,17 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const pendingScrollTargetRef = React.useRef<string | null>(null)
   const [currentSectionId, setCurrentSectionId] = React.useState<string | null>(null)
 
-  React.useLayoutEffect(() => {
-    if (!open || pageSections.length === 0) return
-    setCurrentSectionId(getCurrentSectionId(pageSections.map((section) => section.id)))
-  }, [open, pageSections])
-
-  const openMenu = React.useCallback((nextView: MobileMenuView = "menu") => {
-    setView(nextView)
-    setTransition("none")
-    setOpen(true)
-  }, [])
+  const openMenu = React.useCallback(
+    (nextView: MobileMenuView = "menu") => {
+      setView(nextView)
+      setTransition("none")
+      setCurrentSectionId(
+        pageSections.length > 0 ? getCurrentSectionId(pageSections.map((section) => section.id)) : null
+      )
+      setOpen(true)
+    },
+    [pageSections]
+  )
 
   const closeMenu = React.useCallback(() => setOpen(false), [])
 
