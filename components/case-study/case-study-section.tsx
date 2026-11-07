@@ -65,37 +65,42 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "imagePair": {
       const [first, second] = block.items
-      const bothPortrait = isPortrait(first) && isPortrait(second)
-      const pairStyle = {
-        "--pair-cols": `minmax(0, ${aspectRatio(first)}fr) minmax(0, ${aspectRatio(second)}fr)`,
-      } as CSSProperties
-      return (
-        <figure className="flex flex-col gap-3 py-4">
-          <div
-            style={pairStyle}
-            className={
-              bothPortrait
-                ? "grid grid-cols-(--pair-cols) items-start gap-4"
-                : "grid items-start gap-4 sm:grid-cols-(--pair-cols)"
-            }
-          >
-            {block.items.map((item, index) => (
-              <div key={index} className="flex flex-col gap-2">
-                {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
-                {"type" in item ? (
-                  <CaseStudyVideo
-                    label={item.description}
-                    src={item.src}
-                    poster={item.poster}
-                    width={item.width}
-                    height={item.height}
-                    sizes={PAIR_SIZES}
-                  />
-                ) : (
-                  <MediaFrame media={item} sizes={PAIR_SIZES} />
-                )}
-              </div>
-            ))}
+  const bothPortrait = isPortrait(first) && isPortrait(second)
+  const hasLabels = Boolean(first.label || second.label)
+  const pairStyle = {
+  "--pair-cols": `minmax(0, ${aspectRatio(first)}fr) minmax(0, ${aspectRatio(second)}fr)`,
+  } as CSSProperties
+  return (
+  <figure className="flex flex-col gap-3 py-4">
+  <div
+  style={pairStyle}
+  className={`grid items-start gap-4 ${bothPortrait ? "grid-cols-(--pair-cols)" : "sm:grid-cols-(--pair-cols)"}${hasLabels ? " grid-rows-[auto_auto]" : ""}`}
+  >
+  {block.items.map((item, index) => {
+  const media =
+  "type" in item ? (
+  <CaseStudyVideo
+  label={item.description}
+  src={item.src}
+  poster={item.poster}
+  width={item.width}
+  height={item.height}
+  sizes={PAIR_SIZES}
+  />
+  ) : (
+  <MediaFrame media={item} sizes={PAIR_SIZES} />
+  )
+  return hasLabels ? (
+  <div key={index} className="row-span-2 grid grid-rows-subgrid gap-2">
+  {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
+  <div className="row-start-2">{media}</div>
+  </div>
+  ) : (
+  <div key={index} className="flex flex-col gap-2">
+  {media}
+  </div>
+  )
+  })}
           </div>
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
