@@ -586,7 +586,7 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
     {
       id: "reflection",
       eyebrow: "Reflection",
-      heading: "AI is best at the big cuts",
+      heading: "AI roughed out the stone. I carved the details.",
       blocks: [
         { type: "subheading", text: "What I learned" },
         {
