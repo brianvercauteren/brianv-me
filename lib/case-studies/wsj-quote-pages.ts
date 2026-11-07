@@ -583,5 +583,33 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
         },
       ],
     },
+    {
+      id: "reflection",
+      eyebrow: "Reflection",
+      heading: "AI is best at the big cuts",
+      blocks: [
+        { type: "subheading", text: "What I learned" },
+        {
+          type: "paragraph",
+          text: "AI is best at the big cuts. Figma Make and Claude got us from a blank canvas to something the team could react to and argue about. The finer work, like wiring up tokens and deciding exactly what a chart should say, still needed me on the canvas. And an agent is only as reliable as the design system it's pointed at. It's also why the IBD Foundations work mattered: the cleaner the system, the more an agent can do with it.",
+        },
+
+        { type: "subheading", text: "What I'd do differently" },
+        {
+          type: "paragraph",
+          text: "This was my first real experiment with AI in my workflow, and I'd spend my Figma Make credits more wisely. I learned late that I could match the model to how complex a prompt was. And I was prompting for tiny tweaks I could have made faster with point-and-click edits on the canvas.",
+        },
+        {
+          type: "paragraph",
+          text: "I'd also put the prototype in front of real customers, even just for high-level feedback, to check that the new data visualizations made sense to them. Our newly formed UX research team already had a full backlog, so that step never happened.",
+        },
+
+        { type: "subheading", text: "Finding it live" },
+        {
+          type: "paragraph",
+          text: "In October, after I'd left, I found out WSJ had shipped the stock overview tab on the milestones I'd set. It was a thrilling, bittersweet moment to see our hard work come to life. I'm excited to see how the rest of the quote pages take shape on the foundation I laid.",
+        },
+      ],
+    },
   ],
 }
