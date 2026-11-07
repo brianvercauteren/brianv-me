@@ -1,6 +1,21 @@
+import type { CSSProperties } from "react"
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import { CaseStudyVideo } from "@/components/case-study/case-study-video"
-import type { CaseStudyBlock, CaseStudySection as CaseStudySectionData } from "@/lib/case-studies/types"
+import type {
+  CaseStudyBlock,
+  CaseStudyPairItem,
+  CaseStudySection as CaseStudySectionData,
+} from "@/lib/case-studies/types"
+
+const PAIR_SIZES = "(min-width: 1100px) 35vw, (min-width: 640px) 50vw, 100vw"
+
+function aspectRatio(item: CaseStudyPairItem) {
+  return item.width && item.height ? item.width / item.height : 1
+}
+
+function isPortrait(item: CaseStudyPairItem) {
+  return Boolean(item.width && item.height && item.height > item.width)
+}
 
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
   return (
@@ -48,20 +63,49 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
-    case "imagePair":
-      return (
-        <figure className="flex flex-col gap-3 py-4">
-          <div className="grid items-start gap-4 sm:grid-cols-2">
-            {block.items.map((item, index) => (
-              <div key={index} className="flex flex-col gap-2">
-                {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
-                <MediaFrame media={item} sizes="(min-width: 1100px) 35vw, (min-width: 640px) 50vw, 100vw" />
-              </div>
-            ))}
+    case "imagePair": {
+      const [first, second] = block.items
+  const bothPortrait = isPortrait(first) && isPortrait(second)
+  const hasLabels = Boolean(first.label || second.label)
+  const pairStyle = {
+  "--pair-cols": `minmax(0, ${aspectRatio(first)}fr) minmax(0, ${aspectRatio(second)}fr)`,
+  } as CSSProperties
+  return (
+  <figure className="flex flex-col gap-3 py-4">
+  <div
+  style={pairStyle}
+  className={`grid items-start gap-4 ${bothPortrait ? "grid-cols-(--pair-cols)" : "sm:grid-cols-(--pair-cols)"}${hasLabels ? " grid-rows-[auto_auto]" : ""}`}
+  >
+  {block.items.map((item, index) => {
+  const media =
+  "type" in item ? (
+  <CaseStudyVideo
+  label={item.description}
+  src={item.src}
+  poster={item.poster}
+  width={item.width}
+  height={item.height}
+  sizes={PAIR_SIZES}
+  />
+  ) : (
+  <MediaFrame media={item} sizes={PAIR_SIZES} />
+  )
+  return hasLabels ? (
+  <div key={index} className="row-span-2 grid grid-rows-subgrid gap-3">
+  {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
+  <div className="row-start-2">{media}</div>
+  </div>
+  ) : (
+  <div key={index} className="flex flex-col gap-2">
+  {media}
+  </div>
+  )
+  })}
           </div>
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
+    }
     case "imageRow":
       return (
         <figure className="flex flex-col gap-3 py-4">

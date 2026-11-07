@@ -13,11 +13,12 @@ type CaseStudyVideoProps = {
   width?: number
   height?: number
   stills?: CaseStudyMedia[]
+  sizes?: string
 }
 
 const SIZES = "(min-width: 1100px) 70vw, 100vw"
 
-export function CaseStudyVideo({ label, src, poster, width, height, stills }: CaseStudyVideoProps) {
+export function CaseStudyVideo({ label, src, poster, width, height, stills, sizes = SIZES }: CaseStudyVideoProps) {
   const reducedMotion = useReducedMotion()
   const videoRef = useRef<HTMLVideoElement>(null)
   const pausedByReaderRef = useRef(false)
@@ -50,13 +51,13 @@ export function CaseStudyVideo({ label, src, poster, width, height, stills }: Ca
       return (
         <div className="flex flex-col gap-4">
           {stills.map((still, index) => (
-            <MediaFrame key={index} media={still} sizes={SIZES} />
+            <MediaFrame key={index} media={still} sizes={sizes} />
           ))}
         </div>
       )
     }
 
-    return <MediaFrame media={{ src: poster, alt: label, width, height }} sizes={SIZES} />
+    return <MediaFrame media={{ src: poster, alt: label, width, height }} sizes={sizes} />
   }
 
   function togglePlayback() {
