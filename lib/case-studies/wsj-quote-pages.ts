@@ -134,6 +134,42 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
       ],
     },
     {
+      id: "constraints",
+      eyebrow: "Constraints",
+      heading: "Designing while the ground moved",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "I came to the WSJ project as an outsider, a Market Data designer working in another team's system. And the ground was moving.",
+        },
+        {
+          type: "list",
+          items: [
+            {
+              lead: "A migration underway.",
+              text: "WSJ was moving its tokens and components onto the global Dow Jones design system. Some components I needed weren't migrated yet, so I tracked those dependencies with WSJ's design and branding teams. Modernizing the front end was a goal, so I flagged early that WSJ's library needed the new global semantic tokens before I could use them, and that held up my work.",
+            },
+            {
+              lead: "Six weeks to an MVP.",
+              text: "The project started as an experiment with a PM. When leadership moved it to the top of the list at the end of March, we planned to ship in increments: the overview tab first, subpages next, other asset types later.",
+            },
+            {
+              lead: "An app redesign in parallel.",
+              text: "The WSJ app was redesigning its markets section at the same time. I kept the web pages consistent with it so we wouldn't build up design debt between the two.",
+            },
+            {
+              lead: "Engineers building alongside me.",
+              text: "Developers built signed-off components while I was still iterating on others.",
+            },
+            {
+              lead: "New tools.",
+              text: "We were learning Figma Make, Claude Code and Gemini in the middle of all of it.",
+            },
+          ],
+        },
+      ],
+    },
+    {
       id: "approach",
       eyebrow: "Approach",
       heading: "[Approach heading]",
