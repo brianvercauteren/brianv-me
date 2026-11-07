@@ -172,12 +172,93 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
     {
       id: "approach",
       eyebrow: "Approach",
-      heading: "[Approach heading]",
-      blocks: [
-        {
-          type: "paragraph",
-          text: "Each step built on the last: the IBD work earned me the project, a fast prototype got the team talking, the template debate set the direction, and then I designed the page change by change while keeping engineering in step.",
-        },
+    heading: "A library of components, not one template",
+    blocks: [
+      {
+        type: "paragraph",
+        text: "Each step built on the last: the IBD work earned me the project, a fast prototype got the team talking, the template debate set the direction, and then I designed the page change by change while keeping engineering in step.",
+      },
+      { type: "subheading", text: "Earning the WSJ project at IBD" },
+      {
+        type: "paragraph",
+        text: "IBD's consolidated quote page had been scrapped twice as designers turned over before it came to me. By then Dow Jones had acquired IBD, so I first mapped IBD's styles onto the global design system (that's the IBD Foundations case study).",
+      },
+      {
+        type: "paragraph",
+        text: "Then I designed one page to replace the three, with new components, guided by user testing from earlier rounds. Leadership liked how I made IBD's dense ratings readable, and my manager asked me to take on WSJ next.",
+      },
+      {
+        type: "imageRow",
+        caption: "Before: three legacy IBD pages for one stock",
+        items: [
+          {
+            caption: "Quote",
+            src: "/work/wsj-quote-pages/cs1-approach-ibd-legacy-quote-desktop.png",
+            width: 2880,
+            height: 1552,
+            alt: "Legacy IBD stock quote page for Atlassian (TEAM).",
+          },
+          {
+            caption: "Stock Checkup",
+            src: "/work/wsj-quote-pages/cs1-approach-ibd-legacy-checkup-desktop.png",
+            width: 2880,
+            height: 1552,
+            alt: "Legacy IBD Stock Checkup page for Atlassian, ranking it within its industry group.",
+          },
+          {
+            caption: "Chart",
+            src: "/work/wsj-quote-pages/cs1-approach-ibd-legacy-chart-desktop.png",
+            width: 2880,
+            height: 1552,
+            alt: "Legacy IBD chart page for Atlassian, showing an enlarged price chart.",
+          },
+        ],
+      },
+      {
+        type: "image",
+        caption: "After: one consolidated page",
+        src: "/work/wsj-quote-pages/cs1-approach-ibd-consolidated-desktop.png",
+        width: 2880,
+        height: 1800,
+        alt: "Redesigned IBD quote page combining the quote, Stock Checkup and chart content into one page.",
+      },
+
+      { type: "subheading", text: "A working prototype instead of wireframes" },
+      {
+        type: "paragraph",
+        text: "We had a few ideas for WSJ, so I used Figma Make to get a mobile-web-first v0 in front of the team fast. It got us past the blank canvas and straight into talking about scope.",
+      },
+      {
+        type: "paragraph",
+        text: "I treated AI like sculpting. Figma Make chiseled out the big chunks; then I moved to the Figma canvas to refine details and connect design tokens.",
+      },
+      {
+        type: "paragraph",
+        text: "The prototype showed interactions that static frames couldn't, so we skipped low-fidelity wireframes entirely. Developers used it to start building the page's scaffolding weeks sooner than they otherwise could have. Getting it to look and behave right took more than 300 prompts.",
+      },
+      {
+        type: "video",
+        label: "Three Figma Make prototype drafts side by side, from a rough wireframe to a WSJ-styled mobile page.",
+        src: "/work/wsj-quote-pages/cs1-approach-prototype-evolution-mobile.mp4",
+        poster: "/work/wsj-quote-pages/cs1-approach-prototype-evolution-mobile-poster.png",
+        width: 1152,
+        height: 810,
+      },
+
+      { type: "subheading", text: "Making the case against one template" },
+      {
+        type: "paragraph",
+        text: "My design manager proposed a single standardized quote page, modeled on the editorial article templates Dow Jones already used.",
+      },
+      {
+        type: "paragraph",
+        text: "I pushed back. I'd just designed for IBD readers, who live in proprietary ratings and rarely open financial statements. Market research showed WSJ readers lean on macro economic data, historical earnings and analyst estimates. Same stock, different questions.",
+      },
+      {
+        type: "paragraph",
+        text: "So I proposed a library of quote page components that each brand picks from and themes as its own, inside the global design system. That argument won, and it shaped every decision that followed.",
+      },
+
         { type: "subheading", text: "1. A flatter structure, mobile first" },
         {
           type: "paragraph",
