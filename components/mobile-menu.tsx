@@ -85,17 +85,23 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
       )
     }
 
-    // Scroll only the list (not the page) so the current section's link is visible, like block: "nearest".
+    // Scroll only the list (not the page) so the current section's link is visible, like block: "nearest",
+    // keeping it clear of the edge fade.
+    const links = list.querySelectorAll<HTMLElement>("a[href]")
     const currentLink = list.querySelector<HTMLElement>('[aria-current="location"]')
     if (currentLink) {
-      const listRect = list.getBoundingClientRect()
-      const linkRect = currentLink.getBoundingClientRect()
-      let delta = 0
-      if (linkRect.top < listRect.top) delta = linkRect.top - listRect.top
-      else if (linkRect.bottom > listRect.bottom) delta = linkRect.bottom - listRect.bottom
-      if (delta !== 0) {
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        list.scrollTo({ top: list.scrollTop + delta, behavior: prefersReducedMotion ? "auto" : "smooth" })
+      if (currentLink === links[links.length - 1]) {
+        list.scrollTo({ top: list.scrollHeight, behavior: "auto" })
+      } else if (currentLink === links[0]) {
+        list.scrollTo({ top: 0, behavior: "auto" })
+      } else {
+        const fade = 1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+        const listRect = list.getBoundingClientRect()
+        const linkRect = currentLink.getBoundingClientRect()
+        let delta = 0
+        if (linkRect.top < listRect.top + fade) delta = linkRect.top - (listRect.top + fade)
+        else if (linkRect.bottom > listRect.bottom - fade) delta = linkRect.bottom - (listRect.bottom - fade)
+        if (delta !== 0) list.scrollTo({ top: list.scrollTop + delta, behavior: "auto" })
       }
     }
 
@@ -153,6 +159,8 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
     window.history.replaceState(window.history.state, "", `#${targetId}`)
   }
 
+  const twoColumnLandscape = view === "menu" && pageSections.length > 0
+
   const value = React.useMemo(
     () => ({ open, view, openMenu, closeMenu, pageSections, setPageSections }),
     [open, view, openMenu, closeMenu, pageSections]
@@ -178,17 +186,37 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
           showCloseButton={false}
           initialFocus={view === "contact" ? contactHeadingRef : undefined}
           finalFocus={menuPillRef}
-          className="gap-0 rounded-xl border border-border shadow-raised data-[side=bottom]:inset-x-(--gutter) data-[side=bottom]:bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[side=bottom]:max-h-[calc(100dvh_-_1rem_-_env(safe-area-inset-bottom)_-_var(--gutter))] data-[side=bottom]:border data-[side=bottom]:transition-[translate,opacity] duration-(--duration-240) ease-(--easing-spring) min-[1100px]:hidden motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0 motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:duration-(--duration-180)! motion-reduce:ease-(--easing-standard)"
+          className={cn(
+            "gap-0 rounded-xl border border-border shadow-raised data-[side=bottom]:inset-x-(--gutter) data-[side=bottom]:bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[side=bottom]:max-h-[calc(100dvh_-_1rem_-_env(safe-area-inset-bottom)_-_var(--gutter))] data-[side=bottom]:border data-[side=bottom]:transition-[translate,opacity] duration-(--duration-240) ease-(--easing-spring) min-[1100px]:hidden motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0 motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:duration-(--duration-180)! motion-reduce:ease-(--easing-standard)",
+            twoColumnLandscape && "landscape:grid landscape:grid-cols-2 landscape:grid-rows-[minmax(0,1fr)_auto]"
+          )}
         >
           <SheetTitle ref={menuHeadingRef} tabIndex={-1} className="sr-only">
             Menu
           </SheetTitle>
-          <div className="flex min-h-0 flex-col overflow-hidden">
-            <div key={view} className={cn("flex min-h-0 flex-col", viewTransitionClassName[transition])}>
+          <div
+            className={cn(
+              "flex min-h-0 flex-col overflow-hidden",
+              twoColumnLandscape &&
+                "landscape:col-span-2 landscape:col-start-1 landscape:row-span-2 landscape:row-start-1 landscape:grid landscape:grid-cols-subgrid landscape:grid-rows-subgrid"
+            )}
+          >
+            <div
+              key={view}
+              className={cn(
+                "flex min-h-0 flex-col",
+                twoColumnLandscape &&
+                  "landscape:col-span-2 landscape:row-span-2 landscape:grid landscape:grid-cols-subgrid landscape:grid-rows-subgrid",
+                viewTransitionClassName[transition]
+              )}
+            >
               {view === "menu" ? (
                 <>
                 {pageSections.length > 0 ? (
-                  <nav aria-label="On this page" className="flex min-h-0 flex-col gap-1 border-b border-border p-3">
+                  <nav
+                    aria-label="On this page"
+                    className="flex min-h-0 flex-col gap-1 border-b border-border p-3 landscape:col-start-1 landscape:row-span-2 landscape:row-start-1 landscape:border-r landscape:border-b-0"
+                  >
                     <p className="bv-eyebrow shrink-0 px-3 pt-1 pb-2 text-muted-foreground">On this page</p>
                     <div
                       ref={setSectionList}
@@ -212,16 +240,23 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                         </a>
                       )
                     })}
-                    <a href="#top" onClick={(event) => handleSectionLinkClick(event, "top")} className={rowClassName}>
+                    </div>
+                    <a
+                      href="#top"
+                      onClick={(event) => handleSectionLinkClick(event, "top")}
+                      className={cn(rowClassName, "shrink-0")}
+                    >
                       <span className="flex items-center gap-3">
                         <ArrowUp className="size-4 text-muted-foreground" aria-hidden="true" />
                         Back to top
                       </span>
                     </a>
-                    </div>
                   </nav>
                 ) : null}
-                <nav aria-label="Mobile" className="flex shrink-0 flex-col gap-1 p-3">
+                <nav
+                  aria-label="Mobile"
+                  className="flex shrink-0 flex-col gap-1 p-3 landscape:col-start-2 landscape:row-start-1"
+                >
                   <Link href="/" onClick={closeMenu} className={rowClassName}>
                     <span className="flex items-center gap-3 text-sm text-muted-foreground">
                       <Seal size={36} decorative />
@@ -258,7 +293,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                 </nav>
                 </>
               ) : (
-                <section aria-labelledby="mobile-contact-heading" className="flex flex-col gap-1 p-3">
+                <section aria-labelledby="mobile-contact-heading" className="flex flex-col gap-1 p-3 landscape:min-h-0 landscape:overflow-y-auto landscape:overscroll-contain">
                   <button type="button" onClick={() => goToView("menu")} className={rowClassName}>
                     <span className="flex items-center gap-1 text-sm text-muted-foreground">
                       <ChevronLeft className="size-4" aria-hidden="true" />
@@ -280,7 +315,12 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
               )}
             </div>
           </div>
-          <div className="flex shrink-0 justify-end p-2">
+          <div
+            className={cn(
+              "flex shrink-0 justify-end p-2",
+              twoColumnLandscape && "landscape:col-start-2 landscape:row-start-2 landscape:items-end"
+            )}
+          >
             <SheetClose className={`${pillClassName} bg-muted`}>
               <X className="size-4" aria-hidden="true" />
               Close
