@@ -70,6 +70,46 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const [pageSections, setPageSections] = React.useState<PageSection[]>([])
   const pendingScrollTargetRef = React.useRef<string | null>(null)
   const [currentSectionId, setCurrentSectionId] = React.useState<string | null>(null)
+  const [sectionList, setSectionList] = React.useState<HTMLDivElement | null>(null)
+  const [sectionListFade, setSectionListFade] = React.useState({ top: false, bottom: false })
+
+  React.useEffect(() => {
+    if (!sectionList) return
+    const list = sectionList
+
+    function updateFade() {
+      const top = list.scrollTop > 0
+      const bottom = list.scrollTop + list.clientHeight < list.scrollHeight - 1
+      setSectionListFade((previous) =>
+        previous.top === top && previous.bottom === bottom ? previous : { top, bottom }
+      )
+    }
+
+    // Scroll only the list (not the page) so the current section's link is visible, like block: "nearest".
+    const currentLink = list.querySelector<HTMLElement>('[aria-current="location"]')
+    if (currentLink) {
+      const listRect = list.getBoundingClientRect()
+      const linkRect = currentLink.getBoundingClientRect()
+      let delta = 0
+      if (linkRect.top < listRect.top) delta = linkRect.top - listRect.top
+      else if (linkRect.bottom > listRect.bottom) delta = linkRect.bottom - listRect.bottom
+      if (delta !== 0) {
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        list.scrollTo({ top: list.scrollTop + delta, behavior: prefersReducedMotion ? "auto" : "smooth" })
+      }
+    }
+
+    updateFade()
+    list.addEventListener("scroll", updateFade, { passive: true })
+    window.addEventListener("resize", updateFade)
+    const resizeObserver = new ResizeObserver(updateFade)
+    resizeObserver.observe(list)
+    return () => {
+      list.removeEventListener("scroll", updateFade)
+      window.removeEventListener("resize", updateFade)
+      resizeObserver.disconnect()
+    }
+  }, [sectionList])
 
   const openMenu = React.useCallback(
     (nextView: MobileMenuView = "menu") => {
@@ -138,18 +178,26 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
           showCloseButton={false}
           initialFocus={view === "contact" ? contactHeadingRef : undefined}
           finalFocus={menuPillRef}
-          className="gap-0 rounded-xl border border-border shadow-raised data-[side=bottom]:inset-x-(--gutter) data-[side=bottom]:bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[side=bottom]:border data-[side=bottom]:transition-[translate,opacity] duration-(--duration-240) ease-(--easing-spring) min-[1100px]:hidden motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0 motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:duration-(--duration-180)! motion-reduce:ease-(--easing-standard)"
+          className="gap-0 rounded-xl border border-border shadow-raised data-[side=bottom]:inset-x-(--gutter) data-[side=bottom]:bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[side=bottom]:max-h-[calc(100dvh_-_1rem_-_env(safe-area-inset-bottom)_-_var(--gutter))] data-[side=bottom]:border data-[side=bottom]:transition-[translate,opacity] duration-(--duration-240) ease-(--easing-spring) min-[1100px]:hidden motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0 motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:duration-(--duration-180)! motion-reduce:ease-(--easing-standard)"
         >
           <SheetTitle ref={menuHeadingRef} tabIndex={-1} className="sr-only">
             Menu
           </SheetTitle>
-          <div className="overflow-hidden">
-            <div key={view} className={viewTransitionClassName[transition]}>
+          <div className="flex min-h-0 flex-col overflow-hidden">
+            <div key={view} className={cn("flex min-h-0 flex-col", viewTransitionClassName[transition])}>
               {view === "menu" ? (
                 <>
                 {pageSections.length > 0 ? (
-                  <nav aria-label="On this page" className="flex flex-col gap-1 border-b border-border p-3">
-                    <p className="bv-eyebrow px-3 pt-1 pb-2 text-muted-foreground">On this page</p>
+                  <nav aria-label="On this page" className="flex min-h-0 flex-col gap-1 border-b border-border p-3">
+                    <p className="bv-eyebrow shrink-0 px-3 pt-1 pb-2 text-muted-foreground">On this page</p>
+                    <div
+                      ref={setSectionList}
+                      className={cn(
+                        "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain p-1",
+                        sectionListFade.top && "mask-t-from-[calc(100%_-_1.5rem)]",
+                        sectionListFade.bottom && "mask-b-from-[calc(100%_-_1.5rem)]"
+                      )}
+                    >
                     {pageSections.map((section) => {
                       const isCurrent = section.id === currentSectionId
                       return (
@@ -170,9 +218,10 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                         Back to top
                       </span>
                     </a>
+                    </div>
                   </nav>
                 ) : null}
-                <nav aria-label="Mobile" className="flex flex-col gap-1 p-3">
+                <nav aria-label="Mobile" className="flex shrink-0 flex-col gap-1 p-3">
                   <Link href="/" onClick={closeMenu} className={rowClassName}>
                     <span className="flex items-center gap-3 text-sm text-muted-foreground">
                       <Seal size={36} decorative />
@@ -231,7 +280,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
               )}
             </div>
           </div>
-          <div className="flex justify-end p-2">
+          <div className="flex shrink-0 justify-end p-2">
             <SheetClose className={`${pillClassName} bg-muted`}>
               <X className="size-4" aria-hidden="true" />
               Close
