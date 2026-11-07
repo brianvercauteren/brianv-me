@@ -390,6 +390,106 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
           ],
         },
 
+        { type: "subheading", text: "3. Earnings charts that each say one thing" },
+        {
+          type: "paragraph",
+          text: "The old visualizations mixed forecasts with actual results, and their tables didn't connect to the graphs. I split them apart.",
+        },
+        {
+          type: "list",
+          items: [
+            {
+              lead: "Earnings vs. estimates.",
+              text: "A simple chart showing whether the company beat, met or missed estimates each quarter or year, plus the next two estimates when available. It barely changed in critique.",
+            },
+            {
+              lead: "Estimate trends.",
+              text: "A separate chart of high, low and consensus estimates today, one month ago and three months ago, toggleable between quarterly and yearly. I started with a shaded range band and a connected consensus line, then switched to vertical bars with a consensus dot inside each: these are snapshots at three fixed points in time, and a line implies data between them that doesn't exist.",
+            },
+            {
+              lead: "Financial snapshot.",
+              text: "Early versions had bar charts for income and cash flow. That was too much for an overview, so I cut it to a snapshot table and price performance that point readers into the subpages.",
+            },
+          ],
+        },
+        {
+          type: "imagePair",
+          items: [
+            {
+              label: "First version",
+              src: "/work/wsj-quote-pages/cs1-estimate-trends-v1-range-band.png",
+              width: 1240,
+              height: 1040,
+              alt: "Estimate trends, first version: a shaded analyst range with a connected consensus line.",
+            },
+            {
+              label: "Final version",
+              src: "/work/wsj-quote-pages/cs1-estimate-trends-v2-bars.png",
+              width: 1240,
+              height: 1040,
+              alt: "Estimate trends, final version: vertical range bars with a consensus dot for each snapshot.",
+            },
+          ],
+        },
+
+        { type: "subheading", text: "4. Analyst ratings and price targets up front" },
+        {
+          type: "list",
+          items: [
+            {
+              lead: "Ratings that scan.",
+              text: "Every Dow Jones brand showed analyst ratings in a single color, which made them hard to tell apart. I gave each its own: green for Buy and Overweight, black for Hold, red for Underweight and Sell. A portfolio analyst might call that misleading, since Buy isn't strictly a \"good\" signal, but we argued retail investors mainly need to tell the bars apart at a glance, and green and red are the convention they already read.",
+            },
+            {
+              lead: "Price target, in three tries.",
+              text: "The first version, a point on a horizontal line, looked like a slider people would try to drag. A tooltip version came next, but it broke whenever the current price sat outside the analysts' range. The final chart shows the last 12 months of price, then fans out into the range of estimates for the next 12, so you can see where the targets sit against today's price. We also tried green and red in the callout version to show whether the average target sat above or below today's price, but the color only made sense once the fan chart showed that direction on its own.",
+            },
+          ],
+        },
+        {
+          type: "imagePair",
+          items: [
+            {
+              label: "First version",
+              src: "/work/wsj-quote-pages/cs1-ratings-v0-single-color.png",
+              width: 1860,
+              height: 1119,
+              alt: "Analyst ratings, first version: bars in a single color across three time periods.",
+            },
+            {
+              label: "Final version",
+              src: "/work/wsj-quote-pages/cs1-ratings-v1-color-coded.png",
+              width: 1240,
+              height: 727,
+              alt: "Analyst ratings, final version: Buy and Overweight in green, Hold in black, Underweight and Sell in red.",
+            },
+          ],
+        },
+        {
+          type: "image",
+          caption: "Try 1: looked like a slider people would drag.",
+          src: "/work/wsj-quote-pages/cs1-price-target-v0-slider.png",
+          width: 906,
+          height: 332,
+          alt: "Price target, first version: a dot on a horizontal line between the low and high targets, which looked like a slider.",
+        },
+        {
+          type: "image",
+          caption: "Try 2: broke when the current price fell outside the analysts' range.",
+          src: "/work/wsj-quote-pages/cs1-price-target-v1-callouts-above-range.png",
+          width: 906,
+          height: 440,
+          alt: "Price target, second version: callouts mark the current price and the average target, breaking down when the current price falls outside the analysts' range.",
+        },
+        {
+          type: "image",
+          caption: "Final: past price fans out into the range of analyst targets.",
+          src: "/work/wsj-quote-pages/cs1-price-target-v3-fan.png",
+          width: 1240,
+          height: 737,
+          alt: "Price target, final version: past price fans out into a shaded range of analyst targets for the next 12 months.",
+        },
+
         {
           type: "paragraph",
           text: "Before I left, I also designed the Historical Prices, Profile and Financials subpages.",
