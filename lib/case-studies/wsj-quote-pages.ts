@@ -528,5 +528,60 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
         },
       ],
     },
+    {
+      id: "process",
+      eyebrow: "Process",
+      heading: "Iterating fast without leaving engineering behind",
+      blocks: [
+        { type: "subheading", text: "Iterating on charts with AI as a thought partner" },
+        {
+          type: "paragraph",
+          text: "When I got stuck on the data visualizations, I used Claude and Gemini to build interactive artifacts, like charts with real hover behavior, and tested them with internal teams to see what worked. Claude was most useful when I came in knowing exactly what the data needed to say. Many of our final chart decisions came out of those sessions.",
+        },
+        {
+          type: "paragraph",
+          text: "The charts changed several times after critique, which made the next problem harder.",
+        },
+
+        { type: "subheading", text: "Keeping engineers on the current version" },
+        {
+          type: "paragraph",
+          text: "With developers building while I iterated, the risk was someone building last week's design. Some of them didn't have Figma Dev Mode, so I made the case to get them access. Then I used it like version control: components marked \"Ready for dev\" lived on their own page, apart from the ones still in progress, and every change after a critique was flagged so the right developers were notified. Looking back, I was making design commits. We also met daily, and I kept track of which Figma Make prototype was current. That's how engineering built the page while I kept refining it.",
+        },
+
+        { type: "subheading", text: "Testing an agent on the canvas" },
+        {
+          type: "paragraph",
+          text: "I also wanted to see whether an agent could design directly in Figma. This was before Figma released its own agents. I connected Claude Code to Figma's MCP server in VS Code, pointed it at the Dow Jones design system and brand libraries, and told it to use only established tokens, never hard-coded values, and to check its work with screenshots.",
+        },
+        {
+          type: "paragraph",
+          text: "It drafted the Profile and Financials subpages, but the drafts were rough. Some tokens were misapplied and some fonts didn't render, because each brand was at a different stage of its migration. The agent was only as connected as the system it was pointed at.",
+        },
+        {
+          type: "paragraph",
+          text: "Still, those drafts gave me starting concepts to refine and bring to the team.",
+        },
+        {
+          type: "imagePair",
+          items: [
+            {
+              label: "Agent draft",
+              src: "/work/wsj-quote-pages/cs1-approach-agent-profile-draft.png",
+              width: 2880,
+              height: 1800,
+              alt: "A Profile page drafted by Claude Code through Figma's MCP server, with a company description, company info and key people cards, before refinement.",
+            },
+            {
+              label: "Final design",
+              src: "/work/wsj-quote-pages/cs1-subpage-profile-desktop.png",
+              width: 2880,
+              height: 1800,
+              alt: "The final Profile page design: company details, description and five-year average growth rates for revenue, net income and earnings per share.",
+            },
+          ],
+        },
+      ],
+    },
   ],
 }
