@@ -489,6 +489,30 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
           height: 737,
           alt: "Price target, final version: past price fans out into a shaded range of analyst targets for the next 12 months.",
         },
+        { type: "subheading", text: "The system underneath" },
+        {
+          type: "paragraph",
+          text: "Every element is tied to existing tokens. New components went into the Market Data library with documentation, so Barron's, MarketWatch or IBD can drop them in and apply their own theme.",
+        },
+        {
+          type: "imagePair",
+          items: [
+            {
+              label: "Components",
+              src: "/work/wsj-quote-pages/cs1-system-components-overview.png",
+              width: 3390,
+              height: 2035,
+              alt: "The Figma components page for the quote page redesign: 38 components with 175 variants, including the watchlist modal, quote headers, price charts, compare charts, price performance, key data, earnings and news modules.",
+            },
+            {
+              label: "Quote header states",
+              src: "/work/wsj-quote-pages/cs1-system-quote-header-states.png",
+              width: 1952,
+              height: 3992,
+              alt: "Quote header variants on desktop and mobile: real-time, last updated, pre-market and after-hours trading with the previous close shown alongside, and a pre-IPO state with no price data.",
+            },
+          ],
+        },
 
         {
           type: "paragraph",
@@ -499,9 +523,8 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
           src: "/work/wsj-quote-pages/cs1-subpage-financials-desktop.png",
           width: 2880,
           height: 1800,
-          alt: "[Alt text: Financials subpage, desktop]",
+          alt: "Financials page design with Income Statement, Balance Sheet and Cash Flow toggles, quarterly and yearly views, and an expandable five-year income statement table.",
           tag: "Designed, not shipped",
-          caption: "[Caption]",
         },
       ],
     },
