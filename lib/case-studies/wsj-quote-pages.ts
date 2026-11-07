@@ -258,51 +258,138 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
         type: "paragraph",
         text: "So I proposed a library of quote page components that each brand picks from and themes as its own, inside the global design system. That argument won, and it shaped every decision that followed.",
       },
+      ],
+    },
+    {
+      id: "design",
+      eyebrow: "Design",
+      heading: "An overview that answers most questions without leaving it",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "The new WSJ overview page answers most questions without leaving it, and nothing sits deeper than one subpage. Four changes did most of the work.",
+        },
 
         { type: "subheading", text: "1. A flatter structure, mobile first" },
+        {
+          type: "list",
+          items: [
+            {
+              lead: "No in-between pages.",
+              text: "Financials used to open a landing page you clicked through to reach cash flow or the balance sheet. Now nothing sits more than one level down.",
+            },
+            {
+              lead: "A consistent nav.",
+              text: "No more one-off dropdown menus in the secondary nav. On mobile web, a horizontally scrolling bar replaced the dropdown modal.",
+            },
+            {
+              lead: "Signposts on the overview.",
+              text: "Section callouts lead into subpages: a financial snapshot into Financials, the company description into Profile.",
+            },
+            {
+              lead: "Fewer tabs.",
+              text: "I moved analyst ratings and price targets onto the overview and retired the Research & Ratings tab.",
+            },
+            {
+              lead: "A price that stays in view.",
+              text: "On mobile web, a compact quote header sticks to the top as you scroll, so readers can watch the price move while they research. Competitor sites already did this, and so did another Dow Jones brand.",
+            },
+          ],
+        },
         {
           type: "paragraph",
           text: "Readers find things faster, and search crawlers no longer have to dig.",
         },
         {
           type: "video",
-          label: "[Video description: navigation structure collapsing from nested landing pages to one level]",
+          label: "Animated diagram of the navigation change across tabs, level 1 pages and level 2 pages. The Financials and Research & Ratings landing pages disappear, the three financial statements merge into one level 1 page with a toggle, Historical Prices and Options become level 1 pages with their own tabs, analyst ratings and estimate trends are absorbed into the Overview page, and no level 2 pages remain. The tabs then become a horizontally scrolling bar.",
           src: "/work/wsj-quote-pages/cs1-nav-structure-diagram.mp4",
           poster: "/work/wsj-quote-pages/cs1-nav-structure-diagram-poster.png",
           width: 1520,
           height: 950,
-          caption: "[Caption]",
           stills: [
             {
               src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-1-before.png",
               width: 1520,
               height: 950,
-              alt: "[Alt text: navigation structure before]",
+              alt: "Navigation before the redesign. Each tab leads to a level 1 page; Financials and Research & Ratings lead to landing pages with level 2 pages beneath them.",
             },
             {
               src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-2-removed.png",
               width: 1520,
               height: 950,
-              alt: "[Alt text: navigation structure, pages removed]",
+              alt: "The same structure with the Research & Ratings tab and both landing pages struck through in red to show what was removed.",
             },
             {
               src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-3-after.png",
               width: 1520,
               height: 950,
-              alt: "[Alt text: navigation structure after]",
+              alt: "Navigation after the redesign. Every tab leads directly to a level 1 page: Overview now includes analyst ratings and estimate trends, Financials uses a segmented control, and Historical Prices and Options have their own tabs.",
             },
           ],
         },
+        {
+          type: "imagePair",
+          items: [
+            {
+              label: "Before",
+              src: "/work/wsj-quote-pages/cs1-nav-legacy-dropdown-mobile.png",
+              width: 780,
+              height: 1546,
+              alt: "Legacy mobile navigation: a dropdown menu with nested links under Financials and Research & Ratings.",
+            },
+            {
+              type: "video",
+              label: "After",
+              description: "On the redesigned mobile page, the tab bar swipes sideways and the price stays pinned to the top while scrolling.",
+              src: "/work/wsj-quote-pages/cs1-nav-sticky-swipe-mobile.mp4",
+              poster: "/work/wsj-quote-pages/cs1-nav-sticky-swipe-mobile-poster.png",
+              width: 780,
+              height: 1546,
+            },
+          ],
+        },
+
         { type: "subheading", text: "2. A price chart built for comparison" },
         {
-          type: "video",
-          label: "[Video description: comparison chart hover, desktop]",
-          src: "/work/wsj-quote-pages/cs1-compare-chart-hover-desktop.mp4",
-          poster: "/work/wsj-quote-pages/cs1-compare-chart-hover-desktop-poster.png",
-          width: 1920,
-          height: 1200,
-          caption: "[Caption]",
+          type: "list",
+          items: [
+            {
+              lead: "Accessible by default.",
+              text: "With the accessibility team, I chose a colorblind-safe palette for comparison lines and gave each line a differently shaped endpoint, so color isn't the only cue.",
+            },
+            {
+              lead: "A fixed values table.",
+              text: "I replaced the tooltip that followed the cursor with a table beside the chart, so readers can compare prices and changes as they hover.",
+            },
+            {
+              lead: "Comparison on mobile.",
+              text: "Mobile web didn't offer stock comparison before. Now it does. Touching anywhere on the chart brings up the crosshair, so readers don't need to hit a thin line.",
+            },
+          ],
         },
+        {
+          type: "imagePair",
+          items: [
+            {
+              type: "video",
+              label: "Desktop",
+              description: "Compare mode on desktop. Hovering across the chart updates a fixed table of prices and changes for each compared symbol.",
+              src: "/work/wsj-quote-pages/cs1-compare-chart-hover-desktop.mp4",
+              poster: "/work/wsj-quote-pages/cs1-compare-chart-hover-desktop-poster.png",
+              width: 1920,
+              height: 1200,
+            },
+            {
+              label: "Mobile",
+              src: "/work/wsj-quote-pages/cs1-compare-chart-mobile.png",
+              width: 780,
+              height: 1688,
+              alt: "Compare mode on mobile with five symbols, each line marked by a different shape, and a table showing values at 11:45 AM.",
+            },
+          ],
+        },
+
         {
           type: "paragraph",
           text: "Before I left, I also designed the Historical Prices, Profile and Financials subpages.",
