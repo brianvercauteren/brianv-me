@@ -91,7 +91,7 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
   <MediaFrame media={item} sizes={PAIR_SIZES} />
   )
   return hasLabels ? (
-  <div key={index} className="row-span-2 grid grid-rows-subgrid gap-2">
+  <div key={index} className="row-span-2 grid grid-rows-subgrid gap-3">
   {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
   <div className="row-start-2">{media}</div>
   </div>
