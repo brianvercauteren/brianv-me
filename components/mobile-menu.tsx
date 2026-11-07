@@ -50,6 +50,70 @@ const pillClassName =
 const rowClassName =
   "flex w-full items-center justify-between gap-3 rounded-md px-3 py-3 text-left text-base text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
 
+const EDGE_FADE_REM = 1.5
+
+// Scroll only the list (not the page) so the current section's link is visible, like block: "nearest",
+// keeping it clear of the edge fade.
+function scrollCurrentLinkIntoView(list: HTMLElement) {
+  const links = list.querySelectorAll<HTMLElement>("a[href]")
+  const currentLink = list.querySelector<HTMLElement>('[aria-current="location"]')
+  if (!currentLink) return
+  if (currentLink === links[links.length - 1]) {
+    list.scrollTo({ top: list.scrollHeight, behavior: "auto" })
+  } else if (currentLink === links[0]) {
+    list.scrollTo({ top: 0, behavior: "auto" })
+  } else {
+    const fade = EDGE_FADE_REM * parseFloat(getComputedStyle(document.documentElement).fontSize)
+    const listRect = list.getBoundingClientRect()
+    const linkRect = currentLink.getBoundingClientRect()
+    let delta = 0
+    if (linkRect.top < listRect.top + fade) delta = linkRect.top - (listRect.top + fade)
+    else if (linkRect.bottom > listRect.bottom - fade) delta = linkRect.bottom - (listRect.bottom - fade)
+    if (delta !== 0) list.scrollTo({ top: list.scrollTop + delta, behavior: "auto" })
+  }
+}
+
+function useScrollFade(element: HTMLElement | null, onResize?: (element: HTMLElement) => void) {
+  const [fade, setFade] = React.useState({ top: false, bottom: false })
+  const onResizeRef = React.useRef(onResize)
+
+  React.useEffect(() => {
+    onResizeRef.current = onResize
+  })
+
+  React.useEffect(() => {
+    if (!element) return
+    const target = element
+
+    function updateFade() {
+      const top = target.scrollTop > 0
+      const bottom = target.scrollTop + target.clientHeight < target.scrollHeight - 1
+      setFade((previous) => (previous.top === top && previous.bottom === bottom ? previous : { top, bottom }))
+    }
+
+    function handleResize() {
+      onResizeRef.current?.(target)
+      updateFade()
+    }
+
+    handleResize()
+    target.addEventListener("scroll", updateFade, { passive: true })
+    window.addEventListener("resize", updateFade)
+    const resizeObserver = new ResizeObserver(handleResize)
+    resizeObserver.observe(target)
+    return () => {
+      target.removeEventListener("scroll", updateFade)
+      window.removeEventListener("resize", updateFade)
+      resizeObserver.disconnect()
+    }
+  }, [element])
+
+  return fade
+}
+
+const fadeTopClassName = "mask-t-from-[calc(100%_-_1.5rem)]"
+const fadeBottomClassName = "mask-b-from-[calc(100%_-_1.5rem)]"
+
 type ViewTransition = "none" | "forward" | "back"
 
 const viewTransitionClassName: Record<ViewTransition, string> = {
@@ -71,51 +135,29 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const pendingScrollTargetRef = React.useRef<string | null>(null)
   const [currentSectionId, setCurrentSectionId] = React.useState<string | null>(null)
   const [sectionList, setSectionList] = React.useState<HTMLDivElement | null>(null)
-  const [sectionListFade, setSectionListFade] = React.useState({ top: false, bottom: false })
+  const [siteNav, setSiteNav] = React.useState<HTMLElement | null>(null)
+  const readerScrolledSectionListRef = React.useRef(false)
 
+  // The list mounts before the sheet's max height applies, so keep re-centering the current link on
+  // each size change until the reader scrolls the list themselves.
   React.useEffect(() => {
     if (!sectionList) return
     const list = sectionList
-
-    function updateFade() {
-      const top = list.scrollTop > 0
-      const bottom = list.scrollTop + list.clientHeight < list.scrollHeight - 1
-      setSectionListFade((previous) =>
-        previous.top === top && previous.bottom === bottom ? previous : { top, bottom }
-      )
+    readerScrolledSectionListRef.current = false
+    const markReaderScrolled = () => {
+      readerScrolledSectionListRef.current = true
     }
-
-    // Scroll only the list (not the page) so the current section's link is visible, like block: "nearest",
-    // keeping it clear of the edge fade.
-    const links = list.querySelectorAll<HTMLElement>("a[href]")
-    const currentLink = list.querySelector<HTMLElement>('[aria-current="location"]')
-    if (currentLink) {
-      if (currentLink === links[links.length - 1]) {
-        list.scrollTo({ top: list.scrollHeight, behavior: "auto" })
-      } else if (currentLink === links[0]) {
-        list.scrollTo({ top: 0, behavior: "auto" })
-      } else {
-        const fade = 1.5 * parseFloat(getComputedStyle(document.documentElement).fontSize)
-        const listRect = list.getBoundingClientRect()
-        const linkRect = currentLink.getBoundingClientRect()
-        let delta = 0
-        if (linkRect.top < listRect.top + fade) delta = linkRect.top - (listRect.top + fade)
-        else if (linkRect.bottom > listRect.bottom - fade) delta = linkRect.bottom - (listRect.bottom - fade)
-        if (delta !== 0) list.scrollTo({ top: list.scrollTop + delta, behavior: "auto" })
-      }
-    }
-
-    updateFade()
-    list.addEventListener("scroll", updateFade, { passive: true })
-    window.addEventListener("resize", updateFade)
-    const resizeObserver = new ResizeObserver(updateFade)
-    resizeObserver.observe(list)
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const
+    for (const event of events) list.addEventListener(event, markReaderScrolled, { passive: true })
     return () => {
-      list.removeEventListener("scroll", updateFade)
-      window.removeEventListener("resize", updateFade)
-      resizeObserver.disconnect()
+      for (const event of events) list.removeEventListener(event, markReaderScrolled)
     }
   }, [sectionList])
+
+  const sectionListFade = useScrollFade(sectionList, (list) => {
+    if (!readerScrolledSectionListRef.current) scrollCurrentLinkIntoView(list)
+  })
+  const siteNavFade = useScrollFade(siteNav)
 
   const openMenu = React.useCallback(
     (nextView: MobileMenuView = "menu") => {
@@ -160,6 +202,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   }
 
   const twoColumnLandscape = view === "menu" && pageSections.length > 0
+  const menuRowClassName = cn(rowClassName, twoColumnLandscape && "landscape:py-2")
 
   const value = React.useMemo(
     () => ({ open, view, openMenu, closeMenu, pageSections, setPageSections }),
@@ -222,8 +265,8 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       ref={setSectionList}
                       className={cn(
                         "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain p-1",
-                        sectionListFade.top && "mask-t-from-[calc(100%_-_1.5rem)]",
-                        sectionListFade.bottom && "mask-b-from-[calc(100%_-_1.5rem)]"
+                        sectionListFade.top && fadeTopClassName,
+                        sectionListFade.bottom && fadeBottomClassName
                       )}
                     >
                     {pageSections.map((section) => {
@@ -234,7 +277,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                           href={`#${section.id}`}
                           aria-current={isCurrent ? "location" : undefined}
                           onClick={(event) => handleSectionLinkClick(event, section.id)}
-                          className={cn(rowClassName, isCurrent && "bg-muted")}
+                          className={cn(menuRowClassName, isCurrent && "bg-muted")}
                         >
                           {section.label}
                         </a>
@@ -244,7 +287,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                     <a
                       href="#top"
                       onClick={(event) => handleSectionLinkClick(event, "top")}
-                      className={cn(rowClassName, "shrink-0")}
+                      className={cn(menuRowClassName, "shrink-0")}
                     >
                       <span className="flex items-center gap-3">
                         <ArrowUp className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -254,17 +297,23 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                   </nav>
                 ) : null}
                 <nav
+                  ref={setSiteNav}
                   aria-label="Mobile"
-                  className="flex shrink-0 flex-col gap-1 p-3 landscape:col-start-2 landscape:row-start-1"
+                  className={cn(
+                    "flex shrink-0 flex-col gap-1 p-3 landscape:col-start-2 landscape:row-start-1",
+                    twoColumnLandscape && "landscape:min-h-0 landscape:overflow-y-auto landscape:overscroll-contain",
+                    siteNavFade.top && fadeTopClassName,
+                    siteNavFade.bottom && fadeBottomClassName
+                  )}
                 >
-                  <Link href="/" onClick={closeMenu} className={rowClassName}>
+                  <Link href="/" onClick={closeMenu} className={menuRowClassName}>
                     <span className="flex items-center gap-3 text-sm text-muted-foreground">
                       <Seal size={36} decorative />
                       Home
                     </span>
                   </Link>
                   <div className="mt-2 flex flex-col gap-1">
-                    <Link href="/about" onClick={closeMenu} className={rowClassName}>
+                    <Link href="/about" onClick={closeMenu} className={menuRowClassName}>
                       About
                     </Link>
                     <a
@@ -272,7 +321,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={closeMenu}
-                      className={rowClassName}
+                      className={menuRowClassName}
                     >
                       <span>
                         Resume
@@ -284,7 +333,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       ref={contactRowRef}
                       type="button"
                       onClick={() => goToView("contact")}
-                      className={rowClassName}
+                      className={menuRowClassName}
                     >
                       Contact
                       <ChevronRight className="size-4 text-muted-foreground" aria-hidden="true" />

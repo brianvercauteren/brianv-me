@@ -171,7 +171,7 @@
   --seal-rotate:   -7deg;
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
-  --gutter:      1.5rem;
+  --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --section-gap: 4rem;
   --column-gap:  4.5rem;
   --header-clearance: 7rem;

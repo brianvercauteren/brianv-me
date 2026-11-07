@@ -98,7 +98,7 @@
   },
   "layout": {
     "$type": "dimension",
-    "gutter":      { "$value": "1.5rem" },
+    "gutter":      { "$value": "1.5rem", "$description": "CSS: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right)) so content clears the camera cutout in landscape." },
     "section-gap": { "$value": "4rem" },
     "column-gap":  { "$value": "4.5rem" },
     "header-clearance": { "$value": "7rem", "$description": "Space content needs below the fixed header" },
