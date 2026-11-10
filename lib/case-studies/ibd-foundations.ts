@@ -93,8 +93,8 @@ export const ibdFoundations: CaseStudy = {
           type: "list",
           items: [
             {
-              lead: "A year became weeks.",
-              text: "A redesign of IBD's article pages on the old kit ran over a year and stalled. Years later, on IBD's Figma theme, a colleague had a working prototype in weeks.",
+              lead: "A year became two months.",
+              text: "A redesign of IBD's article pages on the old kit ran over a year and stalled. Years later, on IBD's Figma theme, a colleague had a working prototype in about two months.",
             },
             {
               lead: "Evidence over telephone.",
@@ -363,7 +363,7 @@ export const ibdFoundations: CaseStudy = {
         },
         {
           type: "paragraph",
-          text: "Nobody picked it up again until a colleague took it over in 2026. This time, IBD's brand theme was set up in Figma. Her working prototype took weeks.",
+          text: "Nobody picked it up again until a colleague took it over in 2026. This time, IBD's brand theme was set up in Figma. Her working prototype took about two months, much of it spent aligning the team on design direction.",
         },
         {
           type: "image",
