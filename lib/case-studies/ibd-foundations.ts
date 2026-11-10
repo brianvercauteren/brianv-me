@@ -61,11 +61,11 @@ export const ibdFoundations: CaseStudy = {
   ],
   heroImage: {
     src: "/work/ibd-foundations/cs2-hero.png",
-    alt: "Token sheets from Barron's, IBD, WSJ and MarketWatch, with IBD's in front.",
+    alt: "Token sheets from four Dow Jones brands in a tilted collage: Barron's content tokens, IBD's action tokens in front and in focus, WSJ's action tokens in dark mode, and MarketWatch's component tokens.",
   },
   cardImage: {
     src: "/work/ibd-foundations/cs2-card-thumb.png",
-    alt: "Token sheets from Barron's, IBD, WSJ and MarketWatch, with IBD's in front.",
+    alt: "Token sheets from Barron's, IBD, WSJ and MarketWatch in a tilted collage, with IBD's in front.",
   },
   sections: [
     {
@@ -239,7 +239,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-visibility-jira-board.png",
           width: 2048,
           height: 1121,
-          alt: "Jira Kanban board for Design Sprint 10, with design tickets grouped by status.",
+          alt: "Jira board for Design Sprint 10, with Ready for design, In progress, Review and Done columns holding IBD design tickets such as a cancellation UX plan, custom alerts, video page mocks and a checkout flow.",
         },
 
         { type: "subheading", text: "2. Checking the build before release" },
@@ -261,7 +261,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-inspection-wsj-dat-sort.png",
           width: 1341,
           height: 1036,
-          alt: "The WSJ app's Sort by sheet as designed in Figma beside the beta build, with a design acceptance testing note on the differences.",
+          alt: "The WSJ app's \"Sort by\" sheet as the Figma component next to the beta build, with a note: the close button is thicker than in the component, and the padding above the \"Sort by\" header is inconsistent.",
         },
         {
           type: "image",
@@ -269,7 +269,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-inspection-market-hours-banner.png",
           width: 3888,
           height: 1164,
-          alt: "Proposed fix for the WSJ app's market-hours banner.",
+          alt: "Proposed market-hours banner across four times of day: \"U.S. markets open in 2 hrs\" from 7:30 to 9:30 AM EST, no banner during trading, \"U.S. markets close in 2 hrs\" from 2 to 4 PM, and no banner overnight.",
         },
 
         { type: "subheading", text: "3. Fixing design debt at the source" },
@@ -298,7 +298,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-prevention-token-anatomy.png",
           width: 2880,
           height: 795,
-          alt: "Token naming formula: category, subcategory, token kind and degree.",
+          alt: "Token naming formula: category / subcategory / token kind - degree or modifier, with the examples action/primary-low and comp/button/solid/primary-hover.",
         },
         {
           type: "imagePair",
@@ -309,14 +309,14 @@ export const ibdFoundations: CaseStudy = {
               src: "/work/ibd-foundations/cs2-prevention-content-tokens-light.png",
               width: 1920,
               height: 4415,
-              alt: "IBD's content token sheet in light mode, listing text and icon tokens with their values.",
+              alt: "IBD's content token sheet in light mode: neutral tokens from content/contrast to content/inverse, and colorful tokens for primary, alternative, positive and negative in low and high contrast, plus content/attention, each with an \"Aa\" sample.",
             },
             {
               label: "Dark",
               src: "/work/ibd-foundations/cs2-prevention-content-tokens-dark.png",
               width: 1920,
               height: 4414,
-              alt: "IBD's content token sheet in dark mode, listing the same tokens with their dark values.",
+              alt: "The same IBD content token sheet in dark mode, with each token's dark value.",
             },
           ],
         },
@@ -337,7 +337,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-prevention-universal-ticker-themes.png",
           width: 1596,
           height: 1160,
-          alt: "Diagram of one base universal ticker taking on WSJ, Barron's and MarketWatch themes, in dark and light.",
+          alt: "Diagram of one base index ticker branching into WSJ, WSJ+, Barron's and MarketWatch versions, each styled by its brand theme, in dark and light.",
         },
         {
           type: "paragraph",
@@ -358,7 +358,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-payoff-modal-brands.png",
           width: 2880,
           height: 1800,
-          alt: "The Watchlists modal in Base, IBD and WSJ themes, in light and dark: one component, every brand.",
+          alt: "The same Watchlists modal in Dow Jones's base theme (teal), IBD (navy) and WSJ (black), in light and dark, each showing the error \"This name already exists.\"",
         },
 
         { type: "subheading", text: "The rest of the toolkit" },
