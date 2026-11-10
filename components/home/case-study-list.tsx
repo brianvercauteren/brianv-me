@@ -1,4 +1,5 @@
 import { CaseStudyCard, type CaseStudyCardProps } from "@/components/case-study-card"
+import { ibdFoundations } from "@/lib/case-studies/ibd-foundations"
 import { wsjQuotePages } from "@/lib/case-studies/wsj-quote-pages"
 
 const caseStudies: CaseStudyCardProps[] = [
@@ -11,15 +12,12 @@ const caseStudies: CaseStudyCardProps[] = [
     href: `/work/${wsjQuotePages.slug}`,
   },
   {
-    tags: ["[Tag]", "[Tag]", "[Tag]"],
-    title: "Building a design foundation at IBD",
-    description: "[One-line case study description.]",
-    metrics: [
-      { value: "[Value]", label: "[Metric]" },
-      { value: "[Value]", label: "[Metric]" },
-      { value: "[Value]", label: "[Metric]" },
-    ],
-    href: "#",
+    tags: ibdFoundations.tags,
+    title: ibdFoundations.title,
+    description: ibdFoundations.cardDescription,
+    metrics: ibdFoundations.stats,
+    image: ibdFoundations.cardImage,
+    href: `/work/${ibdFoundations.slug}`,
   },
   {
     tags: ["[Tag]", "[Tag]", "[Tag]"],
