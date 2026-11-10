@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react"
+import { ArrowDown } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import { CaseStudyVideo } from "@/components/case-study/case-study-video"
 import type {
@@ -35,7 +37,7 @@ export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySect
   )
 }
 
-function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
+export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
   switch (block.type) {
     case "subheading":
       return <h3 className="pt-4 text-body">{block.text}</h3>
@@ -154,6 +156,39 @@ function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
           <p className="font-heading text-hero leading-tight text-primary">{block.value}</p>
           <p className="max-w-prose text-small text-foreground-soft text-pretty">{block.label}</p>
         </div>
+      )
+    case "steps":
+      return (
+        <figure className="py-4">
+          <ol className="flex flex-col gap-2">
+            {block.steps.map((step, index) => {
+              const isLast = index === block.steps.length - 1
+              const transition = block.transitions?.[index]
+              return (
+                <li key={index} className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-rest">
+                    <p className="bv-eyebrow text-muted-foreground">{step.eyebrow}</p>
+                    <p className="font-heading text-body text-foreground">{step.title}</p>
+                    <p className="text-small text-foreground-soft text-pretty">{step.body}</p>
+                    {step.tag ? (
+                      <div className="mt-auto">
+                        <Badge>{step.tag}</Badge>
+                      </div>
+                    ) : null}
+                  </div>
+                  {isLast ? null : (
+                    <div className="flex flex-col items-center gap-1 text-center">
+                      <ArrowDown aria-hidden="true" className="size-4 text-muted-foreground" />
+                      {transition ? (
+                        <p className="text-tag text-muted-foreground text-pretty">{transition}</p>
+                      ) : null}
+                    </div>
+                  )}
+                </li>
+              )
+            })}
+          </ol>
+        </figure>
       )
   }
 }
