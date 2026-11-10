@@ -159,13 +159,13 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "steps":
       return (
-        <figure className="py-4 md:flex md:flex-col md:gap-4">
+        <figure className="flex flex-col gap-3 py-4 md:gap-4">
           <ol className="flex flex-col gap-2 md:grid md:auto-cols-fr md:grid-flow-col md:gap-8">
             {block.steps.map((step, index) => {
               const isLast = index === block.steps.length - 1
               const transition = block.transitions?.[index]
               return (
-                <li key={index} className="flex flex-col gap-2 md:relative">
+                <li key={index} className="flex flex-col gap-3 md:relative md:gap-2">
                   <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-rest md:flex-1">
                     <p className="bv-eyebrow text-muted-foreground">{step.eyebrow}</p>
                     <p className="font-heading text-body text-foreground">{step.title}</p>
@@ -210,6 +210,11 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
                 )
               })}
             </div>
+          ) : null}
+          {block.goal ? (
+            <p className="rounded-full bg-muted px-4 py-2 text-center text-small text-foreground-soft text-pretty">
+              {block.goal}
+            </p>
           ) : null}
         </figure>
       )
