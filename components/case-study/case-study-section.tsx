@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react"
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import { CaseStudyVideo } from "@/components/case-study/case-study-video"
@@ -159,14 +159,14 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
       )
     case "steps":
       return (
-        <figure className="py-4">
-          <ol className="flex flex-col gap-2">
+        <figure className="py-4 md:flex md:flex-col md:gap-4">
+          <ol className="flex flex-col gap-2 md:grid md:auto-cols-fr md:grid-flow-col md:gap-8">
             {block.steps.map((step, index) => {
               const isLast = index === block.steps.length - 1
               const transition = block.transitions?.[index]
               return (
-                <li key={index} className="flex flex-col gap-2">
-                  <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-rest">
+                <li key={index} className="flex flex-col gap-2 md:relative">
+                  <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-rest md:flex-1">
                     <p className="bv-eyebrow text-muted-foreground">{step.eyebrow}</p>
                     <p className="font-heading text-body text-foreground">{step.title}</p>
                     <p className="text-small text-foreground-soft text-pretty">{step.body}</p>
@@ -177,17 +177,40 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
                     ) : null}
                   </div>
                   {isLast ? null : (
-                    <div className="flex flex-col items-center gap-1 text-center">
+                    <div className="flex flex-col items-center gap-1 text-center md:hidden">
                       <ArrowDown aria-hidden="true" className="size-4 text-muted-foreground" />
                       {transition ? (
                         <p className="text-tag text-muted-foreground text-pretty">{transition}</p>
                       ) : null}
                     </div>
                   )}
+                  {isLast ? null : (
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="absolute top-1/2 -right-4 hidden size-4 translate-x-1/2 -translate-y-1/2 text-muted-foreground md:block"
+                    />
+                  )}
                 </li>
               )
             })}
           </ol>
+          {block.transitions?.length ? (
+            <div className="hidden md:grid md:auto-cols-fr md:grid-flow-col md:gap-8">
+              {block.steps.map((_, index) => {
+                const isLast = index === block.steps.length - 1
+                const transition = isLast ? undefined : block.transitions?.[index]
+                return (
+                  <div key={index}>
+                    {transition ? (
+                      <p className="relative left-4 translate-x-1/2 text-center text-tag text-muted-foreground text-pretty">
+                        {transition}
+                      </p>
+                    ) : null}
+                  </div>
+                )
+              })}
+            </div>
+          ) : null}
         </figure>
       )
   }
