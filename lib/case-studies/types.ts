@@ -39,6 +39,13 @@ export type CaseStudyBlock =
     }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "metric"; value: string; label: string }
+  | {
+      type: "steps"
+      steps: { eyebrow: string; title: string; body: string; tag?: string }[]
+      /** transitions[i] explains why step i led to step i + 1. */
+      transitions?: string[]
+      goal?: string
+    }
 
 export type CaseStudySection = {
   id: string

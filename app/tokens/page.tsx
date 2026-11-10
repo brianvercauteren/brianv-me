@@ -4,6 +4,7 @@ import { ColorSwatches } from "@/components/tokens/color-swatches"
 import { ButtonSamples } from "@/components/tokens/button-samples"
 import { CardSamples } from "@/components/tokens/card-samples"
 import { Seal } from "@/components/seal"
+import { StepsSample } from "@/components/tokens/steps-sample"
 
 export const metadata: Metadata = {
   title: "Tokens · Brian Vercauteren",
@@ -37,6 +38,9 @@ export default function TokensPage() {
       </Section>
       <Section title="Seal">
         <Seal size={104} />
+      </Section>
+      <Section title="Steps">
+        <StepsSample />
       </Section>
     </main>
   )
