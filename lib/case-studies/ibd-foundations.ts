@@ -58,7 +58,6 @@ export const ibdFoundations: CaseStudy = {
     { label: "Team", value: "2–3 designers, 3–4 PMs, 2 business analysts" },
     { label: "Timeline", value: "Late 2020–2026: sprints to 2024, then the token migration" },
     { label: "Scope", value: "Design intake, sprints and QA; IBD's theme in the Dow Jones design system" },
-    { label: "Tools", value: "Jira, Figma, Airtable" },
   ],
   heroImage: {
     src: "/work/ibd-foundations/cs2-hero.png",
