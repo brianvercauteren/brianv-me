@@ -50,7 +50,7 @@ export const ibdFoundations: CaseStudy = {
   ],
   stats: [
     { value: "3+ yrs", label: "design sprints" },
-    { value: "1 yr → weeks", label: "to a prototype" },
+    { value: "85%+", label: "less time to a prototype" },
     { value: "180+", label: "IBD tokens mapped" },
   ],
   facts: [
