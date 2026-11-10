@@ -269,7 +269,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-inspection-market-hours-banner.png",
           width: 3888,
           height: 1164,
-          alt: "Proposed market-hours banner across four times of day: \"U.S. markets open in 2 hrs\" from 7:30 to 9:30 AM EST, no banner during trading, \"U.S. markets close in 2 hrs\" from 2 to 4 PM, and no banner overnight.",
+          alt: "Proposed market-hours banner for the WSJ app's markets section redesign, across four times of day: \"U.S. markets open in 2 hrs\" from 7:30 to 9:30 AM EST, no banner during trading, \"U.S. markets close in 2 hrs\" from 2 to 4 PM, and no banner overnight.",
         },
 
         { type: "subheading", text: "3. Fixing design debt at the source" },
@@ -358,7 +358,7 @@ export const ibdFoundations: CaseStudy = {
           src: "/work/ibd-foundations/cs2-payoff-modal-brands.png",
           width: 2880,
           height: 1800,
-          alt: "The same Watchlists modal in Dow Jones's base theme (teal), IBD (navy) and WSJ (black), in light and dark, each showing the error \"This name already exists.\"",
+          alt: "The same Watchlists modal in the Dow Jones base theme (teal), the default every brand themes on top of, and in the IBD (navy) and WSJ (black) themes, in light and dark, each showing the error \"This name already exists.\"",
         },
 
         { type: "subheading", text: "The rest of the toolkit" },
