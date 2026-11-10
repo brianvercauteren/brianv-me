@@ -127,7 +127,7 @@ export const ibdFoundations: CaseStudy = {
     {
       id: "problem",
       eyebrow: "The problem",
-      heading: "Functional isn't the same as faithful to the design",
+      heading: "Requests by word of mouth, design lost after handoff",
       blocks: [
         { type: "subheading", text: "Print-era processes in a digital product" },
         {
