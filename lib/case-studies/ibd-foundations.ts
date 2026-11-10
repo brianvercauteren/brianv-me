@@ -54,21 +54,10 @@ export const ibdFoundations: CaseStudy = {
     { value: "180+", label: "IBD tokens mapped" },
   ],
   facts: [
-    {
-      label: "Role",
-      value: "Senior UX Designer, then Product Designer, across 3 cross-functional pods; took on design ops alongside",
-    },
-    { label: "Team", value: "2–3 designers at a time, 3–4 PMs and 2 business analysts; the full team never passed 10" },
-    {
-      label: "Timeline",
-      value:
-        "Late 2020–2026, built up gradually: design sprints from late 2020 to 2024, then the token migration into Dow Jones's system through 2026",
-    },
-    {
-      label: "Scope",
-      value:
-        "Design intake, sprints and acceptance testing for IBD's product team; IBD's tokens and theme in the Dow Jones global design system",
-    },
+    { label: "Role", value: "Senior UX Designer, then Product Designer; design ops alongside" },
+    { label: "Team", value: "2–3 designers, 3–4 PMs, 2 business analysts" },
+    { label: "Timeline", value: "Late 2020–2026: sprints to 2024, then the token migration" },
+    { label: "Scope", value: "Design intake, sprints and QA; IBD's theme in the Dow Jones design system" },
     { label: "Tools", value: "Jira, Figma, Airtable" },
   ],
   heroImage: {
