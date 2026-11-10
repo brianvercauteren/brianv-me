@@ -212,7 +212,7 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
             </div>
           ) : null}
           {block.goal ? (
-            <p className="rounded-full bg-muted px-4 py-2 text-center text-small text-foreground-soft text-pretty">
+            <p className="rounded-lg bg-muted px-4 py-3 text-center md:rounded-full md:py-2 text-small text-foreground-soft text-pretty">
               {block.goal}
             </p>
           ) : null}
