@@ -122,9 +122,6 @@ export const ibdFoundations: CaseStudy = {
             },
           ],
         },
-        { type: "metric", value: "3+ yrs", label: "of two-week design sprints in Jira" },
-        { type: "metric", value: "1 yr → weeks", label: "from a stalled redesign to a working prototype" },
-        { type: "metric", value: "180+", label: "IBD tokens mapped into Dow Jones's system" },
       ],
     },
     {
