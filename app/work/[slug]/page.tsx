@@ -4,9 +4,10 @@ import { notFound } from "next/navigation"
 import { Suspense } from "react"
 import { CaseStudySection } from "@/components/case-study/case-study-section"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
+import { NextCaseStudy } from "@/components/case-study/next-case-study"
 import { MobileMenuPageSections } from "@/components/mobile-menu"
 import { Badge } from "@/components/ui/badge"
-import { caseStudies, getCaseStudy } from "@/lib/case-studies"
+import { caseStudies, getCaseStudy, getNextCaseStudy } from "@/lib/case-studies"
 
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>
@@ -39,6 +40,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
   if (!study) notFound()
 
   const tocItems = study.sections.map((section) => ({ id: section.id, label: section.eyebrow }))
+  const next = getNextCaseStudy(study.slug)
 
   return (
       <div className="flex flex-col gap-10">
@@ -110,6 +112,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
             {study.sections.map((section) => (
               <CaseStudySection key={section.id} {...section} />
             ))}
+            {next ? <NextCaseStudy study={next} /> : null}
           </div>
         </div>
       </div>
