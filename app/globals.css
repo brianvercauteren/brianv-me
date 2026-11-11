@@ -48,6 +48,32 @@
   --periwinkle-100: #D1D7EB;   /* periwinkle-400 at ~33% on ivory, as a solid */
   --periwinkle-400: #839BE2;
 
+  /* Nature palette. OKLCH-balanced: the same step has the same lightness in every ramp. Clay is never used for status. */
+  --sky-100: #DFF1FF;
+  --sky-200: #BCDFFF;
+  --sky-400: #7DB7EE;
+  --sky-600: #3F7FB8;
+  --sky-800: #204B70;
+  --sky-900: #0A2842;
+  --leaf-100: #E9F3DE;
+  --leaf-200: #CFE3B9;
+  --leaf-400: #9FBD78;
+  --leaf-600: #67863A;
+  --leaf-800: #3B501C;
+  --leaf-900: #1E2C07;
+  --sun-100: #F8EDD8;
+  --sun-200: #EDD8AE;
+  --sun-400: #CEAC64;
+  --sun-600: #927638;
+  --sun-800: #57451B;
+  --sun-900: #342300;
+  --clay-100: #FFE9DE;
+  --clay-200: #FECFBB;
+  --clay-400: #E79D7B;
+  --clay-600: #AF6340;
+  --clay-800: #6A3820;
+  --clay-900: #3E1B0B;
+
   /* Feedback (new, for form errors) */
   --brick-600: #A3432B;
 

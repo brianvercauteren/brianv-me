@@ -20,6 +20,38 @@
       "100": { "$value": "#D1D7EB", "$description": "periwinkle.400 at ~33% on ivory, as a solid" },
       "400": { "$value": "#839BE2" }
     },
+    "sky": {
+      "100": { "$value": "#DFF1FF" },
+      "200": { "$value": "#BCDFFF" },
+      "400": { "$value": "#7DB7EE" },
+      "600": { "$value": "#3F7FB8" },
+      "800": { "$value": "#204B70" },
+      "900": { "$value": "#0A2842" }
+    },
+    "leaf": {
+      "100": { "$value": "#E9F3DE" },
+      "200": { "$value": "#CFE3B9" },
+      "400": { "$value": "#9FBD78" },
+      "600": { "$value": "#67863A" },
+      "800": { "$value": "#3B501C" },
+      "900": { "$value": "#1E2C07" }
+    },
+    "sun": {
+      "100": { "$value": "#F8EDD8" },
+      "200": { "$value": "#EDD8AE" },
+      "400": { "$value": "#CEAC64" },
+      "600": { "$value": "#927638" },
+      "800": { "$value": "#57451B" },
+      "900": { "$value": "#342300" }
+    },
+    "clay": {
+      "100": { "$value": "#FFE9DE" },
+      "200": { "$value": "#FECFBB" },
+      "400": { "$value": "#E79D7B" },
+      "600": { "$value": "#AF6340" },
+      "800": { "$value": "#6A3820" },
+      "900": { "$value": "#3E1B0B" }
+    },
     "brick": {
       "600": { "$value": "#A3432B", "$description": "New: form errors" }
     }
