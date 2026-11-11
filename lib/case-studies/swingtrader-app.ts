@@ -15,5 +15,9 @@ export const swingtraderApp: CaseStudy = {
     { value: "5", label: "Features cut" },
   ],
   facts: [],
+  cardImage: {
+    src: "/work/swingtrader-app/cs3-card-thumb.png",
+    alt: "SwingTrader app on two iPhones: the Current Trades list in light mode and the Market screen in dark mode.",
+  },
   sections: [],
 }
