@@ -334,11 +334,11 @@
     box-shadow: var(--elevation-rest);
     transition: transform var(--motion-lift), box-shadow var(--motion-lift);
   }
-  .bv-card:hover {
+  a.bv-card:hover {
     transform: translateY(var(--lift-distance));
     box-shadow: var(--elevation-raised);
   }
-  .bv-card:active {
+  a.bv-card:active {
     transform: none;
     box-shadow: var(--elevation-pressed);
   }
