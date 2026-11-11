@@ -6,14 +6,19 @@ export type { CaseStudy } from "./types"
 
 export const caseStudies: CaseStudy[] = [wsjQuotePages, ibdFoundations]
 
+export function isLive(study: CaseStudy): boolean {
+  return (study.status ?? "live") === "live"
+}
+
+export const liveCaseStudies: CaseStudy[] = caseStudies.filter(isLive)
+
 export function getCaseStudy(slug: string): CaseStudy | undefined {
   return caseStudies.find((study) => study.slug === slug)
 }
 
 export function getNextCaseStudy(slug: string): CaseStudy | undefined {
-  // BRI-63: skip coming-soon studies here once status exists.
-  if (caseStudies.length < 2) return undefined
-  const index = caseStudies.findIndex((study) => study.slug === slug)
+  if (liveCaseStudies.length < 2) return undefined
+  const index = liveCaseStudies.findIndex((study) => study.slug === slug)
   if (index === -1) return undefined
-  return caseStudies[(index + 1) % caseStudies.length]
+  return liveCaseStudies[(index + 1) % liveCaseStudies.length]
 }
