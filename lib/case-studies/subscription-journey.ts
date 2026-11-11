@@ -7,12 +7,12 @@ export const subscriptionJourney: CaseStudy = {
   tags: ["Checkout", "Onboarding", "Retention"],
   subhead: "",
   cardDescription:
-    "I cleaned up a buggy legacy checkout, added onboarding after purchase, and moved account settings to Dow Jones' shared system so subscribers can see renewals and cancel on their own.",
+    "I fixed a buggy checkout, added onboarding after purchase, and let subscribers see renewals and cancel on their own.",
   intro: [],
   stats: [
-    { value: "$650K", label: "Recovered revenue" },
-    { value: "+14 pts", label: "30-day retention with onboarding" },
-    { value: "12%", label: "Lower cart abandonment" },
+    { value: "$650K", label: "Revenue recovered" },
+    { value: "+14 pts", label: "Onboarding retention" },
+    { value: "−12%", label: "Cart abandonment" },
   ],
   facts: [],
   sections: [],
