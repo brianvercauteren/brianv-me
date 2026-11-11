@@ -45,8 +45,32 @@
   /* Brand */
   --pine-700: #2F5D4E;
   --pine-800: #234839;
-  --periwinkle-100: #D1D7EB;   /* periwinkle-400 at ~33% on ivory, as a solid */
-  --periwinkle-400: #839BE2;
+
+  /* Nature palette. OKLCH-balanced: the same step has the same lightness in every ramp. Clay is never used for status. */
+  --sky-100: #DFF1FF;
+  --sky-200: #BCDFFF;
+  --sky-400: #7DB7EE;
+  --sky-600: #3F7FB8;
+  --sky-800: #204B70;
+  --sky-900: #0A2842;
+  --leaf-100: #E9F3DE;
+  --leaf-200: #CFE3B9;
+  --leaf-400: #9FBD78;
+  --leaf-600: #67863A;
+  --leaf-800: #3B501C;
+  --leaf-900: #1E2C07;
+  --sun-100: #F8EDD8;
+  --sun-200: #EDD8AE;
+  --sun-400: #CEAC64;
+  --sun-600: #927638;
+  --sun-800: #57451B;
+  --sun-900: #342300;
+  --clay-100: #FFE9DE;
+  --clay-200: #FECFBB;
+  --clay-400: #E79D7B;
+  --clay-600: #AF6340;
+  --clay-800: #6A3820;
+  --clay-900: #3E1B0B;
 
   /* Feedback (new, for form errors) */
   --brick-600: #A3432B;
@@ -103,23 +127,23 @@
   --popover-foreground:   var(--warm-900);
   --primary:              var(--pine-700);
   --primary-foreground:   var(--warm-50);
-  --secondary:            var(--periwinkle-100);
+  --secondary:            var(--sky-100);
   --secondary-foreground: var(--warm-900);
   --muted:                var(--warm-100);
   --muted-foreground:     var(--warm-500);
-  --accent:               var(--periwinkle-100);
+  --accent:               var(--sky-100);
   --accent-foreground:    var(--warm-900);
   --destructive:          var(--brick-600);
   --border:               var(--warm-200);
   --input:                var(--warm-200);
-  --ring:                 var(--pine-700);   /* focus ring: pine passes 3:1; periwinkle does not */
+  --ring:                 var(--pine-700);   /* focus ring: pine passes 3:1 on ivory */
   --radius:               var(--radius-18);
 
   /* Our extra color roles */
   --primary-hover:   var(--pine-800);
   --primary-tint:    color-mix(in srgb, var(--primary) 8%, transparent);
   --foreground-soft: var(--warm-700);
-  --highlight:       var(--periwinkle-400);  /* decoration only: underlines, seal ring. Never text. */
+  --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
   --well:            var(--warm-100);
   --border-media: color-mix(in srgb, var(--foreground) 18%, transparent);
 
