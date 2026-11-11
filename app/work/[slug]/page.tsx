@@ -1,20 +1,20 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
 import { CaseStudySection } from "@/components/case-study/case-study-section"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
 import { NextCaseStudy } from "@/components/case-study/next-case-study"
 import { MobileMenuPageSections } from "@/components/mobile-menu"
 import { Badge } from "@/components/ui/badge"
-import { caseStudies, getCaseStudy, getNextCaseStudy } from "@/lib/case-studies"
+import { getCaseStudy, getNextCaseStudy, isLive, liveCaseStudies } from "@/lib/case-studies"
 
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>
 }
 
 export function generateStaticParams() {
-  return caseStudies.map((study) => ({ slug: study.slug }))
+  return liveCaseStudies.map((study) => ({ slug: study.slug }))
 }
 
 export async function generateMetadata({ params }: CaseStudyPageProps): Promise<Metadata> {
@@ -38,6 +38,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
   const { slug } = await params
   const study = getCaseStudy(slug)
   if (!study) notFound()
+  if (!isLive(study)) redirect("/")
 
   const tocItems = study.sections.map((section) => ({ id: section.id, label: section.eyebrow }))
   const next = getNextCaseStudy(study.slug)

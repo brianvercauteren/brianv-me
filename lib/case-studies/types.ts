@@ -56,6 +56,8 @@ export type CaseStudySection = {
 
 export type CaseStudy = {
   slug: string
+  /** Missing status means the study is live. */
+  status?: "live" | "coming-soon"
   title: string
   tags: string[]
   subhead: string
