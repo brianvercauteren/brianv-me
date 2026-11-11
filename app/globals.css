@@ -143,7 +143,7 @@
   --primary-hover:   var(--pine-800);
   --primary-tint:    color-mix(in srgb, var(--primary) 8%, transparent);
   --foreground-soft: var(--warm-700);
-  --highlight:       var(--sky-400);  /* decoration only: underlines, seal ring. Never text. */
+  --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
   --well:            var(--warm-100);
   --border-media: color-mix(in srgb, var(--foreground) 18%, transparent);
 

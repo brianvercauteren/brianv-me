@@ -23,7 +23,7 @@ export function Seal({ size = 104, className, decorative = false }: SealProps) {
         cy="60"
         r="49"
         strokeWidth="2"
-        style={{ fill: "none", stroke: "var(--highlight)" }}
+        style={{ fill: "none", stroke: "var(--primary-foreground)" }}
       />
       <text
         x="60"
