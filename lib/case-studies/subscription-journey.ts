@@ -3,15 +3,16 @@ import type { CaseStudy } from "./types"
 export const subscriptionJourney: CaseStudy = {
   slug: "subscription-journey",
   status: "coming-soon",
-  title: "[Subscription journey]",
-  tags: ["[Tag]", "[Tag]", "[Tag]"],
+  title: "Rebuilding IBD's subscription journey, from cart to cancellation",
+  tags: ["Checkout", "Onboarding", "Retention"],
   subhead: "",
-  cardDescription: "[One-line summary.]",
+  cardDescription:
+    "I cleaned up a buggy legacy checkout, added onboarding after purchase, and moved account settings to Dow Jones' shared system so subscribers can see renewals and cancel on their own.",
   intro: [],
   stats: [
-    { value: "[Value]", label: "[Metric]" },
-    { value: "[Value]", label: "[Metric]" },
-    { value: "[Value]", label: "[Metric]" },
+    { value: "$650K", label: "Recovered revenue" },
+    { value: "+14 pts", label: "30-day retention with onboarding" },
+    { value: "12%", label: "Lower cart abandonment" },
   ],
   facts: [],
   sections: [],
