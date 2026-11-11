@@ -16,10 +16,6 @@
       "700": { "$value": "#2F5D4E" },
       "800": { "$value": "#234839" }
     },
-    "periwinkle": {
-      "100": { "$value": "#D1D7EB", "$description": "periwinkle.400 at ~33% on ivory, as a solid" },
-      "400": { "$value": "#839BE2" }
-    },
     "sky": {
       "100": { "$value": "#DFF1FF" },
       "200": { "$value": "#BCDFFF" },
