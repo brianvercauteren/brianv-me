@@ -10,11 +10,11 @@ export function NextCaseStudy({ study }: { study: CaseStudy }) {
     <nav aria-label="Next case study">
       <Link
         href={`/work/${study.slug}`}
-        className="bv-card group flex items-center gap-6 p-6 md:p-8"
+        className="bv-card group flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:gap-6 md:p-8"
       >
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <p className="bv-eyebrow text-muted-foreground">Next case study</p>
-          <p className="text-title text-pretty">{study.title}</p>
+          <p className="font-heading text-title text-balance">{study.title}</p>
         </div>
         <span
           aria-hidden="true"
