@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight, Check, Mail, Send, User } from "lucide-react"
+import { ArrowUpRight, Check, FileText, Mail, Send, User } from "lucide-react"
 
 import { site } from "@/lib/site"
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard"
@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils"
 
 /**
  * Footer contact rows. Mirrors ContactOptions (same order, icons and wording)
- * at footer scale, one action per row. The whole row is the control; its
+ * at footer scale, one action per row, then adds a Resume row (the menu
+ * doesn't need one: the nav has its own Resume link). The whole row is the control; its
  * ::after paints the hover fill and the focus ring a little past the column.
  */
 const rowClassName =
@@ -73,6 +74,21 @@ export function FooterContactList() {
           />
         </a>
       </li>
+      {site.resume && (
+        <li className="border-b border-border">
+          <a href={site.resume} target="_blank" rel="noopener noreferrer" className={rowClassName}>
+            <FileText aria-hidden="true" className={iconClassName} />
+            <span className={cn(labelClassName, "flex-1")}>
+              Resume
+              <span className="sr-only"> (opens in new tab)</span>
+            </span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="bv-nudge bv-nudge-up-right size-5 shrink-0 text-muted-foreground"
+            />
+          </a>
+        </li>
+      )}
     </ul>
   )
 }
