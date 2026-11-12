@@ -6,7 +6,10 @@ import { LocalTime } from "@/components/local-time"
 export function SiteFooter() {
   return (
     <footer data-theme="inverse" aria-labelledby="site-footer-heading" className="mt-auto">
-      <div className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-[calc(var(--section-gap)+1rem+env(safe-area-inset-bottom))] min-[1100px]:pb-[calc(var(--section-gap)/2)]">
+      {/* Below 1100px the fixed Menu pill (mobile-menu.tsx: h-11, 1rem above the
+          safe area) covers the bottom of the screen. Bottom padding clears its
+          offset + height + a section gap + the safe-area inset. */}
+      <div className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-[calc(var(--spacing)*4+var(--spacing)*11+var(--section-gap)+env(safe-area-inset-bottom))] min-[1100px]:pb-[calc(var(--section-gap)/2)]">
         <div className="grid grid-cols-1 gap-y-12 min-[1100px]:grid-cols-[minmax(320px,1fr)_minmax(0,760px)] min-[1100px]:gap-x-(--column-gap)">
           <div className="flex flex-col gap-6">
             <h2 id="site-footer-heading" className="text-heading text-balance">

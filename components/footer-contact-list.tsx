@@ -17,6 +17,9 @@ const rowClassName =
 const iconClassName = "size-5 shrink-0 text-primary"
 const labelClassName = "text-body font-medium"
 
+// Shown in full, never truncated: it may wrap only after the "@".
+const [emailUser, emailDomain] = site.email.split("@")
+
 export function FooterContactList() {
   const { copied, copy } = useCopyToClipboard()
 
@@ -30,7 +33,10 @@ export function FooterContactList() {
           className={cn(rowClassName, copied && "after:bg-muted")}
         >
           <Mail aria-hidden="true" className={iconClassName} />
-          <span className={cn(labelClassName, "min-w-0 flex-1 truncate")}>{site.email}</span>
+          <span className={cn(labelClassName, "min-w-0 flex-1")}>
+            {emailUser}@<wbr />
+            {emailDomain}
+          </span>
           <span
             aria-hidden="true"
             className={cn(

@@ -7,6 +7,9 @@ import { site } from "@/lib/site"
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
 
+// Shown in full, never truncated: it may wrap only after the "@".
+const [emailUser, emailDomain] = site.email.split("@")
+
 const rowClassName =
   "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
 
@@ -22,7 +25,10 @@ export function ContactOptions({ emailAppFirst = false }: { emailAppFirst?: bool
         className={cn(rowClassName, copied && "bg-muted")}
       >
         <Mail aria-hidden="true" className="size-4 shrink-0 text-primary" />
-        <span className="min-w-0 flex-1 truncate font-medium">{site.email}</span>
+        <span className="min-w-0 flex-1 font-medium">
+          {emailUser}@<wbr />
+          {emailDomain}
+        </span>
         <span
           aria-hidden="true"
           className={cn(
