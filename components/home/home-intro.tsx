@@ -10,10 +10,11 @@ export function HomeIntro() {
       aria-labelledby="home-intro-heading"
       className="flex flex-col justify-center gap-6 py-(--section-gap) min-[1100px]:sticky min-[1100px]:top-0 min-[1100px]:h-svh min-[1100px]:py-0"
     >
-      {/* Each sentence starts on its own line, so the name and the claim
-          never share a broken line. */}
+      {/* The headline uses the first name only, so the eyebrow carries the
+          full name. Each sentence starts on its own line. */}
+      <p className="bv-eyebrow text-muted-foreground">Brian Vercauteren</p>
       <h1 id="home-intro-heading" className="text-hero text-balance">
-        <span className="block">Welcome, I&apos;m Brian Vercauteren.</span>{" "}
+        <span className="block">Welcome, I&apos;m Brian.</span>{" "}
         <span className="block">I make complicated products clear.</span>
       </h1>
       <p className="text-foreground-soft text-pretty">
