@@ -135,6 +135,31 @@
         "shadow-tint":        { "$value": "{color.pine.800}" },
         "shadow-highlight":   { "$value": "#FFFFFF00", "$description": "transparent: no white top highlight on pine" }
       }
+    },
+    "paper": {
+      "$description": "Scoped theme for printed pages (the resume). CSS: [data-theme=\"paper\"]. Overrides the roles below; anything not listed keeps its light value, so a rebrand reaches the PDF. After a token change, run `npm run resume:pdf`.",
+      "color": {
+        "$type": "color",
+        "background": { "$value": "{color.white}", "$description": "White, not ivory: ivory prints as a grey tint" },
+        "card":       { "$value": "{color.white}" }
+      },
+      "type": {
+        "$type": "dimension",
+        "heading": { "$value": "{fontSize.print-xl}", "$description": "The name" },
+        "title":   { "$value": "{fontSize.print-lg}", "$description": "Employers" },
+        "body":    { "$value": "{fontSize.print-base}" },
+        "small":   { "$value": "{fontSize.print-sm}" },
+        "eyebrow": { "$value": "{fontSize.print-xs}" },
+        "tag":     { "$value": "{fontSize.print-xs}" },
+        "eyebrow-tracking": { "$type": "number", "$value": "{letterSpacing.60}", "$description": "In em. Tighter than on screen: wide tracking makes a PDF's text read as \"S K I L L S\", which resume parsers don't recognize." }
+      },
+      "line-height": { "$type": "number", "$value": "{lineHeight.normal}", "$description": "Body line height inside the paper scope" },
+      "layout": {
+        "$type": "dimension",
+        "paper-width":  { "$value": "8.5in", "$description": "US Letter. The @page rule in components/resume/resume-sheet.tsx repeats these." },
+        "paper-height": { "$value": "11in" },
+        "paper-margin": { "$value": "0.5in" }
+      }
     }
   }
 }
