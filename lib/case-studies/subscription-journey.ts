@@ -15,5 +15,9 @@ export const subscriptionJourney: CaseStudy = {
     { value: "−12%", label: "Cart abandonment" },
   ],
   facts: [],
+  cardImage: {
+    src: "/work/subscription-journey/cs4-card-thumb.png",
+    alt: "IBD's subscription journey: checkout with PayPal, Apple Pay and Amazon Pay on desktop, a watchlist onboarding step and a cancellation save offer on mobile.",
+  },
   sections: [],
 }
