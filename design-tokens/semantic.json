@@ -40,6 +40,7 @@
     "$type": "dimension",
     "display": { "$value": "{fontSize.4xl}", "$description": "Max size. Fluid in CSS: clamp(2.5rem, 5vw, 4.25rem)" },
     "hero":    { "$value": "clamp(2rem, 1rem + 2.2vw, 3rem)", "$description": "32px → 48px, fluid with viewport width. Homepage intro h1, Fraunces" },
+    "heading": { "$value": "{fontSize.2xl}", "$description": "32px. Section headlines, e.g. the footer, Fraunces. CSS: --type-heading, class text-heading" },
     "title":   { "$value": "{fontSize.xl}" },
     "body":    { "$value": "{fontSize.lg}" },
     "small":   { "$value": "{fontSize.base}" },
@@ -94,6 +95,7 @@
     "spring-duration": { "$type": "duration",    "$value": "{duration.240}" },
     "spring-easing":   { "$type": "cubicBezier", "$value": "{easing.spring}" },
     "lift-distance":   { "$type": "dimension",   "$value": "-2px" },
+    "nudge-distance":  { "$type": "dimension",   "$value": "2px", "$description": "Trailing-icon hover nudge, per axis, with motion.lift timing. CSS helper: .bv-nudge (+ -up, -down, -up-right). Off under reduced motion." },
     "seal-rotate":     { "$type": "number",      "$value": -7, "$description": "Degrees. Component-level token for the bv seal." }
   },
   "layout": {
@@ -106,5 +108,33 @@
     "tag-pad-y":   { "$value": "0.25rem",  "$description": "4px. CSS: calc(var(--spacing) * 1)" },
     "button-pad-x": { "$value": "1.5rem",   "$description": "24px. CSS: calc(var(--spacing) * 6)" },
     "button-pad-y": { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" }
+  },
+  "theme": {
+    "inverse": {
+      "$description": "Scoped theme for pine sections (the footer). CSS: [data-theme=\"inverse\"]. Overrides the color roles above; anything not listed keeps its light value. Contrast is measured on color.pine.700. Never use color.primary as a surface; use this scope.",
+      "color": {
+        "$type": "color",
+        "background":         { "$value": "{color.pine.700}" },
+        "foreground":         { "$value": "{color.warm.50}",  "$description": "6.89:1 on pine.700" },
+        "foreground-soft":    { "$value": "{color.warm.100}", "$description": "6.05:1 on pine.700" },
+        "card":               { "$value": "{color.pine.800}" },
+        "card-foreground":    { "$value": "{color.warm.50}" },
+        "muted":              { "$value": "{color.pine.800}" },
+        "muted-foreground":   { "$value": "{color.warm.200}", "$description": "4.78:1 on pine.700 (AA text needs 4.5)" },
+        "accent":             { "$value": "{color.pine.800}" },
+        "accent-foreground":  { "$value": "{color.warm.50}" },
+        "well":               { "$value": "{color.pine.800}" },
+        "border":             { "$value": "#F7F5EF3D", "$description": "color.warm.50 at 24% over transparent. CSS: color-mix(in srgb, var(--warm-50) 24%, transparent). 1.75:1, decorative dividers only." },
+        "input":              { "$value": "#F7F5EF3D", "$description": "Same as theme.inverse.color.border" },
+        "ring":               { "$value": "{color.warm.50}",  "$description": "Focus outline. 6.89:1 on pine.700 (needs 3)." },
+        "primary":            { "$value": "{color.warm.50}",  "$description": "Inverse button fill: ivory on pine" },
+        "primary-foreground": { "$value": "{color.pine.700}", "$description": "Inverse button label. 6.89:1 on warm.50" },
+        "primary-hover":      { "$value": "{color.warm.100}", "$description": "Label stays pine.700: 6.05:1" },
+        "primary-tint":       { "$value": "#F7F5EF14", "$description": "theme.inverse.color.primary at 8% over transparent. Secondary button hover." },
+        "border-media":       { "$value": "#F7F5EF2E", "$description": "theme.inverse.color.foreground at 18% over transparent." },
+        "shadow-tint":        { "$value": "{color.pine.800}" },
+        "shadow-highlight":   { "$value": "#FFFFFF00", "$description": "transparent: no white top highlight on pine" }
+      }
+    }
   }
 }

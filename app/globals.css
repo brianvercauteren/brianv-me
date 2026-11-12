@@ -141,11 +141,9 @@
 
   /* Our extra color roles */
   --primary-hover:   var(--pine-800);
-  --primary-tint:    color-mix(in srgb, var(--primary) 8%, transparent);
   --foreground-soft: var(--warm-700);
   --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
   --well:            var(--warm-100);
-  --border-media: color-mix(in srgb, var(--foreground) 18%, transparent);
 
   /* Type roles */
   --font-heading:          var(--font-family-fraunces);
@@ -156,6 +154,7 @@
 
   --type-display: clamp(2.5rem, 5vw, var(--font-size-4xl));
   --type-hero:    clamp(2rem, 1rem + 2.2vw, 3rem);   /* 32px → 48px */
+  --type-heading: var(--font-size-2xl);              /* 32px: section headlines, e.g. the footer */
   --type-title:   var(--font-size-xl);
   --type-body:    var(--font-size-lg);
   --type-small:   var(--font-size-base);
@@ -170,6 +169,36 @@
   /* Elevation roles: every shadow is built from these two colors */
   --shadow-tint:      var(--warm-900);
   --shadow-highlight: var(--white);
+
+  /* Motion roles */
+  --motion-lift:   var(--duration-180) var(--easing-standard);
+  --motion-spring: var(--duration-240) var(--easing-spring);
+  --lift-distance: -2px;
+  --nudge-distance: 2px;   /* trailing-icon hover nudge, per axis (.bv-nudge) */
+  --seal-rotate:   -7deg;
+
+  /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
+  --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  --section-gap: 4rem;
+  --column-gap:  4.5rem;
+  --header-clearance: 7rem;
+  --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
+  --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
+  --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
+  --button-pad-y: calc(var(--spacing) * 2.5);  /* 10px */
+}
+
+
+/* --------------------------------------------------------------------------
+   2a. DERIVED (light + every scoped theme)
+   These mix other semantic tokens. A custom property resolves var() where it
+   is declared, so they are re-declared in each theme scope to pick up that
+   scope's colors. Add new theme selectors to this list.
+   -------------------------------------------------------------------------- */
+:root,
+[data-theme="inverse"] {
+  --primary-tint: color-mix(in srgb, var(--primary) 8%, transparent);
+  --border-media: color-mix(in srgb, var(--foreground) 18%, transparent);
 
   --elevation-rest:
     0 1px 1px color-mix(in srgb, var(--shadow-tint) 4%, transparent),
@@ -187,27 +216,52 @@
   --elevation-well:
     inset 0 1px 3px color-mix(in srgb, var(--shadow-tint) 10%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--shadow-highlight) 60%, transparent);
-
-  /* Motion roles */
-  --motion-lift:   var(--duration-180) var(--easing-standard);
-  --motion-spring: var(--duration-240) var(--easing-spring);
-  --lift-distance: -2px;
-  --seal-rotate:   -7deg;
-
-  /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
-  --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
-  --section-gap: 4rem;
-  --column-gap:  4.5rem;
-  --header-clearance: 7rem;
-  --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
-  --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
-  --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
-  --button-pad-y: calc(var(--spacing) * 2.5);  /* 10px */
 }
 
 
 /* --------------------------------------------------------------------------
-   2b. SEMANTIC (dark) — placeholder for later.
+   2b. SEMANTIC (inverse) — a scoped theme for pine sections like the footer.
+   Usage: <footer data-theme="inverse">. Everything inside reads the same
+   semantic classes (bg-background, text-muted-foreground, Button) and gets
+   ivory-on-pine. Never use bg-primary as a surface; use this scope instead.
+   Popovers and sheets portal to <body>, so they stay in the light theme.
+
+   Contrast on pine-700 (#2F5D4E), WCAG 2.x:
+     foreground       warm-50   6.89:1  AA text
+     foreground-soft  warm-100  6.05:1  AA text
+     muted-foreground warm-200  4.78:1  AA text (min 4.5)
+     ring             warm-50   6.89:1  focus outline (min 3)
+     button           pine-700 on warm-50 6.89:1, on warm-100 hover 6.05:1
+     border           warm-50 @ 24%  1.75:1  decorative dividers only
+   -------------------------------------------------------------------------- */
+[data-theme="inverse"] {
+  --background:           var(--pine-700);
+  --foreground:           var(--warm-50);
+  --foreground-soft:      var(--warm-100);
+  --card:                 var(--pine-800);
+  --card-foreground:      var(--warm-50);
+  --muted:                var(--pine-800);
+  --muted-foreground:     var(--warm-200);
+  --accent:               var(--pine-800);
+  --accent-foreground:    var(--warm-50);
+  --well:                 var(--pine-800);
+  --border:               color-mix(in srgb, var(--warm-50) 24%, transparent);
+  --input:                var(--border);
+  --ring:                 var(--warm-50);
+
+  /* Inverse button: the default Button renders ivory with pine text here,
+     the secondary Button renders an ivory outline. */
+  --primary:              var(--warm-50);
+  --primary-foreground:   var(--pine-700);
+  --primary-hover:        var(--warm-100);
+
+  --shadow-tint:          var(--pine-800);
+  --shadow-highlight:     transparent;
+}
+
+
+/* --------------------------------------------------------------------------
+   2c. SEMANTIC (dark) — placeholder for later.
    Add dark primitives above (e.g. --pine-950), then repoint roles here.
    Components never change.
    -------------------------------------------------------------------------- */
@@ -265,6 +319,7 @@
 
   --text-display: var(--type-display);
   --text-hero:    var(--type-hero);
+  --text-heading: var(--type-heading);
   --text-title:   var(--type-title);
   --text-body:    var(--type-body);
   --text-small:   var(--type-small);
@@ -290,6 +345,13 @@
     font-family: var(--font-body);
     font-size: var(--type-body);
     line-height: var(--line-height-relaxed);
+  }
+
+  /* A scoped theme paints its own surface. It sits in the base layer, so a
+     bg-* or text-* utility on the same element still overrides it. */
+  [data-theme="inverse"] {
+    background: var(--background);
+    color: var(--foreground);
   }
 
   h1, h2, h3, .font-heading {
@@ -348,6 +410,41 @@
   border: 1px solid var(--border-media);
   border-radius: var(--radius-inner);
     box-shadow: var(--elevation-well);
+  }
+
+  /* Links inside running text are always underlined. Standalone links
+     (nav, rows, "Back to top") don't use this. */
+  .bv-inline-link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--motion-lift), text-decoration-thickness var(--motion-lift);
+  }
+  .bv-inline-link:hover {
+    color: var(--foreground);
+    text-decoration-thickness: 2px;
+  }
+
+  /* Trailing-icon nudge (BRI-83). The icon moves --nudge-distance the way it
+     points when its parent link, button or .group is hovered, or when a link
+     right before it is hovered (an arrow placed after its link). Points right
+     by default; add a direction modifier for other arrows. No movement with
+     reduced motion or without a hover-capable pointer. */
+  .bv-nudge {
+    --bv-nudge-x: 1;
+    --bv-nudge-y: 0;
+    transition: translate var(--motion-lift);
+  }
+  .bv-nudge-up       { --bv-nudge-x: 0; --bv-nudge-y: -1; }
+  .bv-nudge-down     { --bv-nudge-x: 0; --bv-nudge-y: 1; }
+  .bv-nudge-up-right { --bv-nudge-x: 1; --bv-nudge-y: -1; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :where(a, button, .group):hover .bv-nudge,
+    :where(a, button):hover ~ .bv-nudge {
+      translate:
+        calc(var(--nudge-distance) * var(--bv-nudge-x))
+        calc(var(--nudge-distance) * var(--bv-nudge-y));
+    }
   }
 
   .bv-eyebrow {

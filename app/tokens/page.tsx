@@ -5,6 +5,7 @@ import { ButtonSamples } from "@/components/tokens/button-samples"
 import { CardSamples } from "@/components/tokens/card-samples"
 import { Seal } from "@/components/seal"
 import { StepsSample } from "@/components/tokens/steps-sample"
+import { InverseSample } from "@/components/tokens/inverse-sample"
 
 export const metadata: Metadata = {
   title: "Tokens · Brian Vercauteren",
@@ -29,6 +30,9 @@ export default function TokensPage() {
       </Section>
       <Section title="Colors">
         <ColorSwatches />
+      </Section>
+      <Section title="Inverse theme">
+        <InverseSample />
       </Section>
       <Section title="Buttons">
         <ButtonSamples />
