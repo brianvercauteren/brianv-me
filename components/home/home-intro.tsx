@@ -12,7 +12,7 @@ export function HomeIntro() {
     >
       <p className="bv-eyebrow text-muted-foreground">Brian Vercauteren</p>
       <h1 id="home-intro-heading" className="text-hero text-balance">
-        I make complicated products clear.
+        Clear design for products that can&apos;t be simple.
       </h1>
       <p className="text-foreground-soft text-pretty">
         Welcome, I&apos;m Brian. I&apos;m a product designer with eight years in financial media,
