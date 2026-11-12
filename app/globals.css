@@ -368,6 +368,10 @@
   --text-stat:    var(--type-stat);
 
   --ease-spring: var(--easing-spring);
+
+  /* Container sizes (classes: @stats:…). A container query can't read a
+     variable, so the value is written here. */
+  --container-stats: 26rem;   /* card stats go from stacked rows to three columns */
 }
 
 

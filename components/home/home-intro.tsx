@@ -10,12 +10,16 @@ export function HomeIntro() {
       aria-labelledby="home-intro-heading"
       className="flex flex-col justify-center gap-6 py-(--section-gap) min-[1100px]:sticky min-[1100px]:top-0 min-[1100px]:h-svh min-[1100px]:py-0"
     >
-      <p className="bv-eyebrow text-muted-foreground">Brian Vercauteren</p>
+      {/* Each sentence starts on its own line, so the name and the claim
+          never share a broken line. */}
       <h1 id="home-intro-heading" className="text-hero text-balance">
-        A strategic partner with a designer&apos;s eye for detail.
+        <span className="block">Welcome, I&apos;m Brian Vercauteren.</span>{" "}
+        <span className="block">I make complicated products clear.</span>
       </h1>
       <p className="text-foreground-soft text-pretty">
-        Product designer, systems and strategy. [One line on the decade at Dow Jones.]
+        Product designer with eight years in financial media, most recently at Dow Jones,
+        designing market data products for The Wall Street Journal, MarketWatch, Barron&apos;s
+        and Investor&apos;s Business Daily.
       </p>
       <div className="flex flex-wrap gap-4">
         <GetInTouchButton />

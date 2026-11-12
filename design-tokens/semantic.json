@@ -107,7 +107,8 @@
     "tag-pad-x":   { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" },
     "tag-pad-y":   { "$value": "0.25rem",  "$description": "4px. CSS: calc(var(--spacing) * 1)" },
     "button-pad-x": { "$value": "1.5rem",   "$description": "24px. CSS: calc(var(--spacing) * 6)" },
-    "button-pad-y": { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" }
+    "button-pad-y": { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" },
+    "container-stats": { "$value": "26rem", "$description": "416px. The card text width at which stats go from stacked rows to three columns. CSS: --container-stats in @theme, classes @stats:…. Below it, a column is narrower than a long one-word label." }
   },
   "theme": {
     "inverse": {

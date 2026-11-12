@@ -60,16 +60,16 @@ export function CaseStudyCard({
         </div>
 
         {visibleMetrics.length > 0 ? (
-          <dl className="flex flex-col @xs:grid @xs:auto-cols-fr @xs:grid-flow-col @xs:grid-rows-[auto_auto]">
+          <dl className="flex flex-col @stats:grid @stats:auto-cols-fr @stats:grid-flow-col @stats:grid-rows-[auto_auto]">
             {visibleMetrics.map((metric, index) => (
               <div
                 key={`${index}-${metric.label}`}
-                className="flex min-w-0 flex-row-reverse items-baseline justify-end gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0 @xs:row-span-2 @xs:grid @xs:grid-rows-subgrid @xs:justify-start @xs:gap-1 @xs:border-t-0 @xs:border-l @xs:px-3 @xs:py-0 @xs:first:border-l-0 @xs:first:pl-0 @xs:last:pr-0"
+                className="flex min-w-0 flex-row-reverse items-baseline justify-end gap-3 border-t border-border py-3 first:border-t-0 first:pt-0 last:pb-0 @stats:row-span-2 @stats:grid @stats:grid-rows-subgrid @stats:justify-start @stats:gap-1 @stats:border-t-0 @stats:border-l @stats:px-3 @stats:py-0 @stats:first:border-l-0 @stats:first:pl-0 @stats:last:pr-0"
               >
-                <dt className="min-w-0 text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground @xs:row-start-2 @xs:self-start">
+                <dt className="min-w-0 text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground @stats:row-start-2 @stats:self-start">
                   {metric.label}
                 </dt>
-                <dd className="min-w-0 break-words font-heading text-stat leading-tight text-primary @xs:row-start-1 @xs:self-baseline">
+                <dd className="min-w-0 break-words font-heading text-stat leading-tight text-primary @stats:row-start-1 @stats:self-baseline">
                   {metric.value}
                 </dd>
               </div>
