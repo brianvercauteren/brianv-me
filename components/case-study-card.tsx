@@ -42,7 +42,7 @@ export function CaseStudyCard({
       <div className="@container flex min-w-0 flex-col gap-4">
         {comingSoon ? (
           <div className="flex flex-wrap gap-2">
-            <Badge>Coming soon</Badge>
+            <Badge variant="muted">Coming soon</Badge>
           </div>
         ) : visibleTags.length > 0 ? (
           <ul className="flex flex-wrap gap-2" aria-label="Tags">

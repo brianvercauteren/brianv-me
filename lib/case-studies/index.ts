@@ -1,10 +1,12 @@
 import { ibdFoundations } from "./ibd-foundations"
+import { subscriptionJourney } from "./subscription-journey"
+import { swingtraderApp } from "./swingtrader-app"
 import type { CaseStudy } from "./types"
 import { wsjQuotePages } from "./wsj-quote-pages"
 
 export type { CaseStudy } from "./types"
 
-export const caseStudies: CaseStudy[] = [wsjQuotePages, ibdFoundations]
+export const caseStudies: CaseStudy[] = [wsjQuotePages, ibdFoundations, swingtraderApp, subscriptionJourney]
 
 export function isLive(study: CaseStudy): boolean {
   return (study.status ?? "live") === "live"
