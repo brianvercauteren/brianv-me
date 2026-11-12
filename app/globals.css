@@ -94,10 +94,19 @@
   --font-size-3xl:  3rem;       /* 48px */
   --font-size-4xl:  4.25rem;    /* 68px */
 
+  /* Print sizes, in points. Used only by the paper theme (the resume). */
+  --font-size-print-xs:   7.5pt;
+  --font-size-print-sm:   8.5pt;
+  --font-size-print-base: 9.25pt;
+  --font-size-print-lg:   11pt;
+  --font-size-print-xl:   22pt;
+
   --line-height-tight:   1.05;
   --line-height-snug:    1.2;
+  --line-height-normal:  1.4;   /* print body */
   --line-height-relaxed: 1.6;
 
+  --letter-spacing-60:  0.06em;   /* print eyebrows */
   --letter-spacing-140: 0.14em;
 
   /* Radius */
@@ -196,7 +205,8 @@
    scope's colors. Add new theme selectors to this list.
    -------------------------------------------------------------------------- */
 :root,
-[data-theme="inverse"] {
+[data-theme="inverse"],
+[data-theme="paper"] {
   --primary-tint: color-mix(in srgb, var(--primary) 8%, transparent);
   --border-media: color-mix(in srgb, var(--foreground) 18%, transparent);
 
@@ -261,7 +271,37 @@
 
 
 /* --------------------------------------------------------------------------
-   2c. SEMANTIC (dark) — placeholder for later.
+   2c. SEMANTIC (paper) — a scoped theme for printed pages (the resume).
+   Usage: <article data-theme="paper">. Colors, fonts and the seal come from
+   the roles above, so a rebrand reaches the PDF too. Only two things change:
+   the surface is white (ivory prints as a grey tint), and the type roles
+   point at print sizes. After a token change, run `npm run resume:pdf`.
+   -------------------------------------------------------------------------- */
+[data-theme="paper"] {
+  --background: var(--white);
+  --card:       var(--white);
+
+  --type-heading: var(--font-size-print-xl);     /* the name */
+  --type-title:   var(--font-size-print-lg);     /* employers */
+  --type-body:    var(--font-size-print-base);
+  --type-small:   var(--font-size-print-sm);
+  --type-eyebrow: var(--font-size-print-xs);
+  --type-tag:     var(--font-size-print-xs);
+
+  /* Tighter than on screen. Wide tracking makes a PDF's text read as
+     "S K I L L S", which resume parsers don't recognize as a heading. */
+  --eyebrow-tracking: var(--letter-spacing-60);
+
+  /* US Letter. @page can't read variables: keep the @page rule in
+     components/resume/resume-sheet.tsx in step with these. */
+  --paper-width:  8.5in;
+  --paper-height: 11in;
+  --paper-margin: 0.5in;
+}
+
+
+/* --------------------------------------------------------------------------
+   2d. SEMANTIC (dark) — placeholder for later.
    Add dark primitives above (e.g. --pine-950), then repoint roles here.
    Components never change.
    -------------------------------------------------------------------------- */
@@ -349,9 +389,17 @@
 
   /* A scoped theme paints its own surface. It sits in the base layer, so a
      bg-* or text-* utility on the same element still overrides it. */
-  [data-theme="inverse"] {
+  [data-theme="inverse"],
+  [data-theme="paper"] {
     background: var(--background);
     color: var(--foreground);
+  }
+
+  /* Font size is inherited as a computed value, so the paper scope sets it
+     again to pick up its own (print) body size. */
+  [data-theme="paper"] {
+    font-size: var(--type-body);
+    line-height: var(--line-height-normal);
   }
 
   h1, h2, h3, .font-heading {
@@ -369,6 +417,13 @@
   :focus-visible {
     outline: 3px solid var(--ring);
     outline-offset: 3px;
+  }
+
+  /* Paper is white: don't print the page ivory behind any page. */
+  @media print {
+    body {
+      background: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
