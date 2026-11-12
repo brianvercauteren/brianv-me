@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import { MobileMenuProvider } from "@/components/mobile-menu";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MobileMenuProvider>
           <SiteHeader />
           {children}
+          <SiteFooter />
         </MobileMenuProvider>
       </body>
     </html>

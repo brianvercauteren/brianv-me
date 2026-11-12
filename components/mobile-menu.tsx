@@ -8,6 +8,7 @@ import { ContactOptions } from "@/components/contact-options"
 import { Seal } from "@/components/seal"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { getCurrentSectionId } from "@/lib/current-section"
+import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 type MobileMenuView = "menu" | "contact"
@@ -316,19 +317,21 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                     <Link href="/about" onClick={closeMenu} className={menuRowClassName}>
                       About
                     </Link>
-                    <a
-                      href="/resume.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={closeMenu}
-                      className={menuRowClassName}
-                    >
-                      <span>
-                        Resume
-                        <span className="sr-only"> (opens in new tab)</span>
-                      </span>
-                      <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
-                    </a>
+                    {site.resume && (
+                      <a
+                        href={site.resume}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={closeMenu}
+                        className={menuRowClassName}
+                      >
+                        <span>
+                          Resume
+                          <span className="sr-only"> (opens in new tab)</span>
+                        </span>
+                        <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
+                      </a>
+                    )}
                     <button
                       ref={contactRowRef}
                       type="button"

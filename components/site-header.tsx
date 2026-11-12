@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { ContactMenu } from "@/components/contact-menu"
 import { Seal } from "@/components/seal"
+import { site } from "@/lib/site"
 
 const navItemClassName =
   "rounded-full px-4 py-2 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -24,15 +25,17 @@ export function SiteHeader() {
           <Link href="/about" className={navItemClassName}>
             About
           </Link>
-          <a
-            href="/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={navItemClassName}
-          >
-            Resume
-            <span className="sr-only">(opens in new tab)</span>
-          </a>
+          {site.resume && (
+            <a
+              href={site.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={navItemClassName}
+            >
+              Resume
+              <span className="sr-only">(opens in new tab)</span>
+            </a>
+          )}
           <ContactMenu align="end">
             <button type="button" className={navItemClassName}>
               Contact

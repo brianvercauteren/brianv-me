@@ -4,42 +4,30 @@ import * as React from "react"
 import { ArrowUpRight, Check, Mail, Send, User } from "lucide-react"
 
 import { site } from "@/lib/site"
+import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
 
-const COPIED_DURATION_MS = 2000
+// Shown in full, never truncated: it may wrap only after the "@".
+const [emailUser, emailDomain] = site.email.split("@")
 
 const rowClassName =
   "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
 
 export function ContactOptions({ emailAppFirst = false }: { emailAppFirst?: boolean }) {
-  const [copied, setCopied] = React.useState(false)
-  const timeoutRef = React.useRef<ReturnType<typeof setTimeout>>(undefined)
-
-  React.useEffect(() => () => clearTimeout(timeoutRef.current), [])
-
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(site.email)
-    } catch {
-      return
-    }
-    setCopied(true)
-    clearTimeout(timeoutRef.current)
-    timeoutRef.current = setTimeout(() => setCopied(false), COPIED_DURATION_MS)
-  }
+  const { copied, copy } = useCopyToClipboard()
 
   const copyRow = (
     <React.Fragment key="copy">
       <button
         type="button"
-        onClick={copyEmail}
+        onClick={() => copy(site.email)}
         aria-label="Copy email address"
         className={cn(rowClassName, copied && "bg-muted")}
       >
         <Mail aria-hidden="true" className="size-4 shrink-0 text-primary" />
-        <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-medium">{site.email}</span>
-          <span className="text-xs text-muted-foreground">Email</span>
+        <span className="min-w-0 flex-1 font-medium">
+          {emailUser}@<wbr />
+          {emailDomain}
         </span>
         <span
           aria-hidden="true"

@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react"
 
 import { GetInTouchButton } from "@/components/home/get-in-touch-button"
 import { Button } from "@/components/ui/button"
+import { site } from "@/lib/site"
 
 export function HomeIntro() {
   return (
@@ -18,15 +19,17 @@ export function HomeIntro() {
       </p>
       <div className="flex flex-wrap gap-4">
         <GetInTouchButton />
-        <Button
-          variant="secondary"
-          nativeButton={false}
-          render={<a href="/resume.pdf" target="_blank" rel="noopener noreferrer" />}
-        >
-          Resume
-          <ArrowUpRight aria-hidden="true" />
-          <span className="sr-only">(opens in new tab)</span>
-        </Button>
+        {site.resume && (
+          <Button
+            variant="secondary"
+            nativeButton={false}
+            render={<a href={site.resume} target="_blank" rel="noopener noreferrer" />}
+          >
+            Resume
+            <ArrowUpRight aria-hidden="true" />
+            <span className="sr-only">(opens in new tab)</span>
+          </Button>
+        )}
       </div>
     </section>
   )
