@@ -118,7 +118,7 @@ export function AboutBoard() {
       aria-label="Scrapbook"
       className="pb-(--section-gap) min-[1100px]:pt-(--header-clearance)"
     >
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6 sm:gap-y-10">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 max-sm:grid-flow-row-dense sm:grid-cols-6 sm:gap-x-6 sm:gap-y-10">
         {boardItems.map((item) => (
           <li
             key={item.id}
