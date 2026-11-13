@@ -1,3 +1,4 @@
+import Image from "next/image"
 import { boardItems, type BoardAspect, type BoardColumn, type BoardItem } from "@/lib/about"
 import { cn } from "@/lib/utils"
 
@@ -67,6 +68,24 @@ function BoardEntry({ item }: { item: BoardItem }) {
     )
   }
 
+  if (item.kind === "photo" && item.src && item.width && item.height) {
+    return (
+      <figure className="flex flex-col gap-3">
+        <div className="bv-well overflow-hidden">
+          <Image
+            src={item.src}
+            width={item.width}
+            height={item.height}
+            sizes="(min-width: 1100px) 380px, (min-width: 640px) 50vw, 100vw"
+            alt={item.alt}
+            className="h-auto w-full"
+          />
+        </div>
+        <figcaption className={captionClass(item)}>{item.caption}</figcaption>
+      </figure>
+    )
+  }
+
   return (
     <figure className="flex flex-col gap-3">
       <div
@@ -92,7 +111,7 @@ export function AboutBoard() {
       aria-label="Scrapbook"
       className="pb-(--section-gap) min-[1100px]:pt-(--header-clearance)"
     >
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6 sm:gap-y-12">
+      <ul className="grid grid-cols-2 max-sm:grid-flow-row-dense gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6 sm:gap-y-12">
         {boardItems.map((item) => (
           <li
             key={item.id}
