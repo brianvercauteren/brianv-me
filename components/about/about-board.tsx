@@ -34,8 +34,15 @@ const nudgeClass: Record<BoardItem["nudge"], string> = {
 
 function tiltClass(item: BoardItem) {
   if (item.tilt === "none") return ""
-  if (item.lead) return item.tilt === "left" ? "-rotate-(--tilt-lg)" : "rotate-(--tilt-lg)"
+  if (item.lead)
+    return item.tilt === "left"
+      ? "-rotate-(--tilt-sm) sm:-rotate-(--tilt-lg)"
+      : "rotate-(--tilt-sm) sm:rotate-(--tilt-lg)"
   return item.tilt === "left" ? "-rotate-(--tilt-sm)" : "rotate-(--tilt-sm)"
+}
+
+function spansBothMobileColumns(item: BoardItem) {
+  return item.lead || item.kind === "video" || item.kind === "audio" || item.kind === "note"
 }
 
 function captionClass(item: BoardItem) {
@@ -83,14 +90,15 @@ export function AboutBoard() {
   return (
     <section
       aria-label="Scrapbook"
-      className="py-(--section-gap) min-[1100px]:pt-(--header-clearance)"
+      className="pb-(--section-gap) min-[1100px]:pt-(--header-clearance)"
     >
-      <ul className="flex flex-col gap-12 sm:grid sm:grid-cols-6 sm:gap-x-6 sm:gap-y-12">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6 sm:gap-y-12">
         {boardItems.map((item) => (
           <li
             key={item.id}
             className={cn(
-              "sm:self-start",
+              "max-sm:px-3 sm:self-start",
+              spansBothMobileColumns(item) ? "col-span-2" : "col-span-1",
               colStartClass[item.colStart],
               colSpanClass[item.colSpan],
               nudgeClass[item.nudge],
