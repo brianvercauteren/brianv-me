@@ -10,7 +10,12 @@ export function AboutIntro() {
       <h1 id="about-intro-heading" className="text-hero text-balance">
         [About headline]
       </h1>
-      <p className="text-foreground-soft text-pretty">[Bio: two or three sentences.]</p>
+      <p className="text-foreground-soft text-pretty">
+        I&apos;m Brian Vercauteren, a product designer from Charlotte, North Carolina, and a San
+        Franciscan since 2022. Away from the screen I&apos;m usually playing tennis, singing (whether
+        it be at parties, piano bars, or karaoke lounges), or planning the next adventure around the
+        globe with my partner.
+      </p>
       <div className="flex flex-col gap-3">
         <p className="bv-eyebrow text-muted-foreground">Currently</p>
         <dl className="flex flex-col gap-2">
