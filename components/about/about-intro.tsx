@@ -8,7 +8,7 @@ export function AboutIntro() {
     >
       <p className="bv-eyebrow text-muted-foreground">About</p>
       <h1 id="about-intro-heading" className="text-hero text-balance">
-        [About headline]
+        Good fun, good company, and good work.
       </h1>
       <p className="text-foreground-soft text-pretty">
         I&apos;m Brian Vercauteren, a product designer from Charlotte, North Carolina, and a San
