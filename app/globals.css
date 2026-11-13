@@ -183,8 +183,6 @@
   --motion-lift:   var(--duration-180) var(--easing-standard);
   --motion-spring: var(--duration-240) var(--easing-spring);
   --lift-distance: -2px;
-  --tilt-sm:       1.5deg;
-  --tilt-lg:       3deg;
   --nudge-distance: 2px;   /* trailing-icon hover nudge, per axis (.bv-nudge) */
   --seal-rotate:   -7deg;
 

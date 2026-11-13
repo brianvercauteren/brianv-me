@@ -1,4 +1,5 @@
 import Image from "next/image"
+
 import { boardItems, type BoardAspect, type BoardColumn, type BoardItem } from "@/lib/about"
 import { cn } from "@/lib/utils"
 
@@ -20,31 +21,36 @@ const colSpanClass: Record<BoardColumn, string> = {
   6: "sm:col-span-6",
 }
 
+const mobileSpanClass: Record<BoardItem["mobileSpan"], string> = {
+  1: "col-span-1",
+  2: "col-span-2",
+}
+
 const aspectClass: Record<BoardAspect, string> = {
   "3/4": "aspect-3/4",
   "3/2": "aspect-3/2",
   "1/1": "aspect-square",
   "4/3": "aspect-4/3",
   "9/16": "aspect-9/16",
+  "2/1": "aspect-2/1",
 }
 
-const nudgeClass: Record<BoardItem["nudge"], string> = {
-  up: "sm:-translate-y-8",
-  down: "sm:translate-y-8",
-  none: "",
+// The cropped shape applies from sm up; on phones the photo keeps its own shape.
+const cropClass: Record<BoardAspect, string> = {
+  "3/4": "sm:aspect-3/4",
+  "3/2": "sm:aspect-3/2",
+  "1/1": "sm:aspect-square",
+  "4/3": "sm:aspect-4/3",
+  "9/16": "sm:aspect-9/16",
+  "2/1": "sm:aspect-2/1",
 }
 
-function tiltClass(item: BoardItem) {
-  if (item.tilt === "none") return ""
-  if (item.lead)
-    return item.tilt === "left"
-      ? "-rotate-(--tilt-sm) sm:-rotate-(--tilt-lg)"
-      : "rotate-(--tilt-sm) sm:rotate-(--tilt-lg)"
-  return item.tilt === "left" ? "-rotate-(--tilt-sm)" : "rotate-(--tilt-sm)"
-}
-
-function spansBothMobileColumns(item: BoardItem) {
-  return item.lead || item.kind === "video" || item.kind === "audio" || item.kind === "note"
+// Rough rendered width, so the browser picks a suitably sized file.
+function imageSizes(item: BoardItem) {
+  const desktop = item.colSpan >= 5 ? "760px" : item.colSpan >= 3 ? "500px" : "240px"
+  const tablet = item.colSpan >= 5 ? "100vw" : item.colSpan >= 3 ? "66vw" : "33vw"
+  const phone = item.mobileSpan === 2 ? "100vw" : "50vw"
+  return `(min-width: 1100px) ${desktop}, (min-width: 640px) ${tablet}, ${phone}`
 }
 
 function captionClass(item: BoardItem) {
@@ -72,14 +78,14 @@ function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "photo" && item.src && item.width && item.height) {
     return (
       <figure className="flex flex-col gap-3">
-        <div className="bv-well overflow-hidden">
+        <div className={cn("bv-well overflow-hidden", item.crop && cropClass[item.crop])}>
           <Image
             src={item.src}
             width={item.width}
             height={item.height}
-            sizes="(min-width: 1100px) 380px, (min-width: 640px) 50vw, 100vw"
+            sizes={imageSizes(item)}
             alt={item.alt}
-            className="h-auto w-full"
+            className={cn("h-auto w-full", item.crop && "sm:h-full sm:object-cover")}
           />
         </div>
         <figcaption className={captionClass(item)}>{item.caption}</figcaption>
@@ -112,17 +118,16 @@ export function AboutBoard() {
       aria-label="Scrapbook"
       className="pb-(--section-gap) min-[1100px]:pt-(--header-clearance)"
     >
-      <ul className="grid grid-cols-2 max-sm:grid-flow-row-dense gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6 sm:gap-y-12">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-6 sm:gap-x-6 sm:gap-y-10">
         {boardItems.map((item) => (
           <li
             key={item.id}
             className={cn(
-              "max-sm:px-3 sm:self-start",
-              spansBothMobileColumns(item) ? "col-span-2" : "col-span-1",
+              "self-start",
+              mobileSpanClass[item.mobileSpan],
               colStartClass[item.colStart],
               colSpanClass[item.colSpan],
-              nudgeClass[item.nudge],
-              tiltClass(item),
+              item.rowSpan === 2 && "sm:row-span-2",
             )}
           >
             <BoardEntry item={item} />

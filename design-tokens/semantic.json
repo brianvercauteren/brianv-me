@@ -95,8 +95,6 @@
     "spring-duration": { "$type": "duration",    "$value": "{duration.240}" },
     "spring-easing":   { "$type": "cubicBezier", "$value": "{easing.spring}" },
     "lift-distance":   { "$type": "dimension",   "$value": "-2px" },
-    "tilt-sm":         { "$type": "number",      "$value": 1.5, "$description": "Degrees. Rotation for supporting items on the About board." },
-    "tilt-lg":         { "$type": "number",      "$value": 3, "$description": "Degrees. Rotation for lead items on the About board." },
     "nudge-distance":  { "$type": "dimension",   "$value": "2px", "$description": "Trailing-icon hover nudge, per axis, with motion.lift timing. CSS helper: .bv-nudge (+ -up, -down, -up-right). Off under reduced motion." },
     "seal-rotate":     { "$type": "number",      "$value": -7, "$description": "Degrees. Component-level token for the bv seal." }
   },
