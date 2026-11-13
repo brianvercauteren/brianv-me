@@ -20,7 +20,7 @@ export type BoardCluster = "opening" | "singing" | "bridge" | "tennis" | "travel
 export type BoardKind = "photo" | "video" | "audio" | "note"
 export type BoardTilt = "left" | "right" | "none"
 export type BoardNudge = "up" | "down" | "none"
-export type BoardAspect = "3/4" | "3/2" | "1/1" | "4/3"
+export type BoardAspect = "3/4" | "3/2" | "1/1" | "4/3" | "9/16"
 export type BoardColumn = 1 | 2 | 3 | 4 | 5 | 6
 
 export type BoardItem = {
@@ -35,6 +35,8 @@ export type BoardItem = {
   src?: string
   width?: number
   height?: number
+  // Video items only: the still shown before the video plays.
+  poster?: string
   colStart: BoardColumn
   colSpan: BoardColumn
   tilt: BoardTilt
@@ -81,10 +83,42 @@ export const boardItems: BoardItem[] = [
     lead: false,
     caption: "Martuni's, San Francisco, 2023. Singing “Waving Through a Window” from Dear Evan Hansen.",
     alt: "Brian singing into a microphone at a piano bar, eyes closed, holding his phone in one hand.",
-    aspect: "3/4",
+    aspect: "9/16",
+    src: "/about/about-martunis.mp4",
+    poster: "/about/about-martunis-poster.jpg",
+    width: 720,
+    height: 1280,
     colStart: 1,
-    colSpan: 3,
+    colSpan: 2,
     tilt: "right",
+    nudge: "none",
+  },
+  {
+    id: "concert-vests",
+    cluster: "singing",
+    kind: "photo",
+    lead: false,
+    caption: "Spring Concert, 2016.",
+    alt: "Brian singing lead into a microphone, surrounded by group members in vests covered with buttons.",
+    aspect: "3/2",
+    src: "/about/about-concert-vests.jpg",
+    width: 1600,
+    height: 1059,
+    colStart: 3,
+    colSpan: 4,
+    tilt: "right",
+    nudge: "down",
+  },
+  {
+    id: "fixate-track",
+    cluster: "singing",
+    kind: "audio",
+    lead: false,
+    caption: "That's me on the solo, everything but the bridge. “Can't Feel My Face,” from Fixate, 2017.",
+    alt: "",
+    colStart: 1,
+    colSpan: 4,
+    tilt: "none",
     nudge: "none",
   },
   {
@@ -101,34 +135,6 @@ export const boardItems: BoardItem[] = [
     colStart: 5,
     colSpan: 2,
     tilt: "left",
-    nudge: "down",
-  },
-  {
-    id: "fixate-track",
-    cluster: "singing",
-    kind: "audio",
-    lead: false,
-    caption: "That's me on the solo, everything but the bridge. “Can't Feel My Face,” from Fixate, 2017.",
-    alt: "",
-    colStart: 1,
-    colSpan: 3,
-    tilt: "none",
-    nudge: "none",
-  },
-  {
-    id: "concert-vests",
-    cluster: "singing",
-    kind: "photo",
-    lead: false,
-    caption: "Spring Concert, 2016.",
-    alt: "Brian singing lead into a microphone, surrounded by group members in vests covered with buttons.",
-    aspect: "3/2",
-    src: "/about/about-concert-vests.jpg",
-    width: 1600,
-    height: 1059,
-    colStart: 4,
-    colSpan: 3,
-    tilt: "right",
     nudge: "up",
   },
   {
@@ -136,7 +142,7 @@ export const boardItems: BoardItem[] = [
     cluster: "bridge",
     kind: "note",
     lead: false,
-    caption: "A cappella and tennis taught me the same thing: a group gets good when people trust each other enough to try the note they might miss. I bring that to design teams. People share rough ideas sooner when nobody's worried about looking dumb, and the work is better for it.",
+    caption: "A cappella and tennis taught me the same thing: a group gets good when people trust each other enough to try even if they might miss. I bring that to design teams. People share rough ideas sooner when nobody's worried about looking dumb, and the work is better for it.",
     alt: "",
     colStart: 2,
     colSpan: 4,

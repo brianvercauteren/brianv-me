@@ -25,6 +25,7 @@ const aspectClass: Record<BoardAspect, string> = {
   "3/2": "aspect-3/2",
   "1/1": "aspect-square",
   "4/3": "aspect-4/3",
+  "9/16": "aspect-9/16",
 }
 
 const nudgeClass: Record<BoardItem["nudge"], string> = {
