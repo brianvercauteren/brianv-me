@@ -154,6 +154,8 @@
   --foreground-soft: var(--warm-700);
   --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
   --well:            var(--warm-100);
+  --pin:                  var(--clay-600);   /* head of a board pin (About page) */
+  --pin-highlight:        var(--clay-200);   /* the glint on a pin */
 
   /* Type roles */
   --font-heading:          var(--font-family-fraunces);
@@ -345,6 +347,8 @@
   --color-foreground-soft:      var(--foreground-soft);
   --color-highlight:            var(--highlight);
   --color-well:                 var(--well);
+  --color-pin:                  var(--pin);
+  --color-pin-highlight:        var(--pin-highlight);
 
   --font-sans:  var(--font-body);
   --font-serif: var(--font-heading);

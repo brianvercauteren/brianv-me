@@ -57,13 +57,14 @@ function captionClass(item: BoardItem) {
   return cn("text-small text-pretty", item.lead ? "text-foreground-soft" : "text-muted-foreground")
 }
 
+// The pin sits on the print itself, near the top, like a pin pushed through a photo.
 function Pin() {
   return (
     <span
       aria-hidden="true"
-      className="absolute top-0 left-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-rest"
+      className="pointer-events-none absolute top-4 left-1/2 z-10 size-4 -translate-x-1/2 rounded-full bg-pin shadow-rest"
     >
-      <span className="absolute top-0.5 left-0.5 size-1 rounded-full bg-primary-foreground/50" />
+      <span className="absolute top-0.5 left-1 size-1.5 rounded-full bg-pin-highlight" />
     </span>
   )
 }
@@ -73,7 +74,7 @@ const printClass = "relative origin-top rounded-(--radius-print) bg-card p-2 sha
 function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "note") {
     return (
-      <div className="bv-card relative origin-top p-6">
+      <div className="bv-card relative origin-top p-6 pt-12">
         <Pin />
         <p className="text-foreground-soft text-pretty">{item.caption}</p>
       </div>
@@ -82,7 +83,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
 
   if (item.kind === "audio") {
     return (
-      <div className="bv-card relative flex origin-top flex-col gap-3 p-6">
+      <div className="bv-card relative flex origin-top flex-col gap-3 p-6 pt-12">
         <Pin />
         <p className="text-foreground-soft">[Spotify player]</p>
         <p className={captionClass(item)}>{item.caption}</p>
