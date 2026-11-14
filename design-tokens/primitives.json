@@ -95,6 +95,7 @@
   },
   "radius": {
     "$type": "dimension",
+    "2":    { "$value": "0.125rem", "$description": "2px" },
     "12":   { "$value": "0.75rem",  "$description": "12px" },
     "18":   { "$value": "1.125rem", "$description": "18px" },
     "pill": { "$value": "9999px" }

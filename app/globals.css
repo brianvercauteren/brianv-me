@@ -110,6 +110,7 @@
   --letter-spacing-140: 0.14em;
 
   /* Radius */
+  --radius-2:    0.125rem;
   --radius-12:   0.75rem;
   --radius-18:   1.125rem;
   --radius-pill: 9999px;
@@ -153,6 +154,8 @@
   --foreground-soft: var(--warm-700);
   --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
   --well:            var(--warm-100);
+  --pin:                  var(--clay-600);   /* head of a board pin (About page) */
+  --pin-highlight:        var(--clay-200);   /* the glint on a pin */
 
   /* Type roles */
   --font-heading:          var(--font-family-fraunces);
@@ -174,6 +177,7 @@
 
   /* Radius roles */
   --radius-inner: var(--radius-12);   /* images inside cards */
+  --radius-print: var(--radius-2);    /* corners of a printed photo */
 
   /* Elevation roles: every shadow is built from these two colors */
   --shadow-tint:      var(--warm-900);
@@ -226,6 +230,10 @@
   --elevation-well:
     inset 0 1px 3px color-mix(in srgb, var(--shadow-tint) 10%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--shadow-highlight) 60%, transparent);
+  /* A small, tight shadow under a board pin. The light comes from the top left. */
+  --elevation-pin:
+    0 1px 1px color-mix(in srgb, var(--shadow-tint) 30%, transparent),
+    1px 2px 3px color-mix(in srgb, var(--shadow-tint) 35%, transparent);
 }
 
 
@@ -343,6 +351,8 @@
   --color-foreground-soft:      var(--foreground-soft);
   --color-highlight:            var(--highlight);
   --color-well:                 var(--well);
+  --color-pin:                  var(--pin);
+  --color-pin-highlight:        var(--pin-highlight);
 
   --font-sans:  var(--font-body);
   --font-serif: var(--font-heading);
@@ -356,6 +366,7 @@
   --shadow-raised:  var(--elevation-raised);
   --shadow-pressed: var(--elevation-pressed);
   --shadow-well:    var(--elevation-well);
+  --shadow-pin:     var(--elevation-pin);
 
   --text-display: var(--type-display);
   --text-hero:    var(--type-hero);
