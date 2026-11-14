@@ -1,5 +1,6 @@
 import Image from "next/image"
 
+import { BoardVideo, SpotifyPlayer } from "@/components/about/board-media"
 import { boardItems, type BoardAspect, type BoardColumn, type BoardItem } from "@/lib/about"
 import { cn } from "@/lib/utils"
 
@@ -86,17 +87,36 @@ function BoardEntry({ item }: { item: BoardItem }) {
       <div className="bv-card relative flex origin-top flex-col gap-3 p-6 pt-12">
         <Pin />
         {item.embedUrl ? (
-          <iframe
-            src={item.embedUrl}
-            title={item.embedTitle ?? "Audio player"}
-            height={152}
-            loading="lazy"
-            allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"
-            className="w-full rounded-(--radius-inner) border-0"
-          />
+          <SpotifyPlayer embedUrl={item.embedUrl} title={item.embedTitle ?? "Audio player"} />
         ) : null}
         <p className={captionClass(item)}>{item.caption}</p>
       </div>
+    )
+  }
+
+  // An instant-camera print: a wider paper border, with the caption written on the bottom margin.
+  if (item.kind === "photo" && item.polaroid && item.src && item.width && item.height) {
+    return (
+      <figure className={cn(printClass, "p-3 pb-4")}>
+        <Pin />
+        <div className="relative overflow-hidden">
+          <Image
+            src={item.src}
+            width={item.width}
+            height={item.height}
+            sizes={imageSizes(item)}
+            alt={item.alt}
+            className="h-auto w-full"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-linear-to-br from-(--shadow-highlight)/25 to-transparent to-50%"
+          />
+        </div>
+        <figcaption className="px-1 pt-3 text-center text-small text-balance text-foreground-soft">
+          {item.caption}
+        </figcaption>
+      </figure>
     )
   }
 
@@ -125,22 +145,18 @@ function BoardEntry({ item }: { item: BoardItem }) {
     )
   }
 
-  // The video plays in place with the browser's own controls. Nothing plays until the visitor presses play.
+  // The video plays in place with the browser's own controls, and pauses when it scrolls out of view.
   if (item.kind === "video" && item.src && item.poster && item.width && item.height) {
     return (
       <figure className="flex flex-col gap-3">
         <div className={printClass}>
           <Pin />
-          <video
+          <BoardVideo
             src={item.src}
             poster={item.poster}
             width={item.width}
             height={item.height}
-            controls
-            playsInline
-            preload="none"
-            aria-label={item.alt}
-            className="block h-auto w-full"
+            label={item.alt}
           />
         </div>
         <figcaption className={captionClass(item)}>{item.caption}</figcaption>

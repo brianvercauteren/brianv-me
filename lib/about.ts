@@ -31,6 +31,8 @@ export type BoardItem = {
   embedUrl?: string
   // Audio items only: the player's name for screen readers.
   embedTitle?: string
+  // Photo items only: show the photo as an instant-camera print, with the caption on its bottom margin.
+  polaroid?: boolean
   // From sm up, show the photo cropped to this shape instead of its own.
   crop?: BoardAspect
   colStart: BoardColumn
@@ -98,7 +100,7 @@ export const boardItems: BoardItem[] = [
     width: 720,
     height: 1280,
     colStart: 1,
-    colSpan: 2,
+    colSpan: 3,
     rowSpan: 2,
     mobileSpan: 1,
   },
@@ -107,13 +109,12 @@ export const boardItems: BoardItem[] = [
     cluster: "singing",
     kind: "audio",
     lead: false,
-    caption:
-      "That's me on the solo, everything but the bridge. “Can't Feel My Face,” from Fixate, 2017.",
+    caption: "“Cold Water,” with the Clef Hangers, from Fixate, 2017.",
     alt: "",
-    embedUrl: "https://open.spotify.com/embed/track/4kxIoCquR6qa5S37inpPSl",
-    embedTitle: "Spotify player: Can't Feel My Face by The Clef Hangers",
-    colStart: 3,
-    colSpan: 4,
+    embedUrl: "https://open.spotify.com/embed/track/5yFIXCpesEa6ZNDnzsNX8b",
+    embedTitle: "Spotify player: Cold Water by The Clef Hangers",
+    colStart: 4,
+    colSpan: 3,
     mobileSpan: 2,
   },
   {
@@ -126,8 +127,8 @@ export const boardItems: BoardItem[] = [
     src: "/about/about-fixate-stage.jpg",
     width: 640,
     height: 827,
-    colStart: 3,
-    colSpan: 2,
+    colStart: 4,
+    colSpan: 3,
     mobileSpan: 1,
   },
   {
@@ -138,8 +139,8 @@ export const boardItems: BoardItem[] = [
     caption:
       "A cappella and tennis taught me the same thing: a group gets good when people trust each other enough to try even if they might miss. I bring that to design teams. People share rough ideas sooner when nobody's worried about looking dumb, and the work is better for it.",
     alt: "",
-    colStart: 5,
-    colSpan: 2,
+    colStart: 2,
+    colSpan: 4,
     mobileSpan: 2,
   },
   {
@@ -167,6 +168,7 @@ export const boardItems: BoardItem[] = [
     src: "/about/about-tennis-kid.jpg",
     width: 1600,
     height: 1600,
+    polaroid: true,
     colStart: 1,
     colSpan: 3,
     mobileSpan: 1,
