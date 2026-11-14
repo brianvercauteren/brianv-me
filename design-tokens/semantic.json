@@ -90,6 +90,13 @@
         { "color": "#2A27221A", "offsetX": "0px", "offsetY": "1px",  "blur": "3px",  "spread": "0px", "inset": true },
         { "color": "#FFFFFF99", "offsetX": "0px", "offsetY": "-1px", "blur": "0px",  "spread": "0px", "inset": true }
       ]
+    },
+    "pin": {
+      "$description": "A small, tight shadow under a board pin on the About page. Built from color.shadow-tint at 30% and 35%; the light comes from the top left.",
+      "$value": [
+        { "color": "#2A27224D", "offsetX": "0px", "offsetY": "1px", "blur": "1px", "spread": "0px" },
+        { "color": "#2A272259", "offsetX": "1px", "offsetY": "2px", "blur": "3px", "spread": "0px" }
+      ]
     }
   },
   "motion": {

@@ -230,6 +230,10 @@
   --elevation-well:
     inset 0 1px 3px color-mix(in srgb, var(--shadow-tint) 10%, transparent),
     inset 0 -1px 0 color-mix(in srgb, var(--shadow-highlight) 60%, transparent);
+  /* A small, tight shadow under a board pin. The light comes from the top left. */
+  --elevation-pin:
+    0 1px 1px color-mix(in srgb, var(--shadow-tint) 30%, transparent),
+    1px 2px 3px color-mix(in srgb, var(--shadow-tint) 35%, transparent);
 }
 
 
@@ -362,6 +366,7 @@
   --shadow-raised:  var(--elevation-raised);
   --shadow-pressed: var(--elevation-pressed);
   --shadow-well:    var(--elevation-well);
+  --shadow-pin:     var(--elevation-pin);
 
   --text-display: var(--type-display);
   --text-hero:    var(--type-hero);

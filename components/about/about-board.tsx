@@ -63,7 +63,7 @@ function Pin() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute top-4 left-1/2 z-10 size-4 -translate-x-1/2 rounded-full bg-pin shadow-rest"
+      className="pointer-events-none absolute top-4 left-1/2 z-10 size-4 -translate-x-1/2 rounded-full bg-pin shadow-pin"
     >
       <span className="absolute top-0.5 left-1 size-1.5 rounded-full bg-pin-highlight" />
     </span>
