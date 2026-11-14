@@ -57,10 +57,24 @@ function captionClass(item: BoardItem) {
   return cn("text-small text-pretty", item.lead ? "text-foreground-soft" : "text-muted-foreground")
 }
 
+function Pin() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute top-0 left-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-rest"
+    >
+      <span className="absolute top-0.5 left-0.5 size-1 rounded-full bg-primary-foreground/50" />
+    </span>
+  )
+}
+
+const printClass = "relative origin-top rounded-(--radius-print) bg-card p-2 shadow-raised"
+
 function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "note") {
     return (
-      <div className="bv-card p-6">
+      <div className="bv-card relative origin-top p-6">
+        <Pin />
         <p className="text-foreground-soft text-pretty">{item.caption}</p>
       </div>
     )
@@ -68,7 +82,8 @@ function BoardEntry({ item }: { item: BoardItem }) {
 
   if (item.kind === "audio") {
     return (
-      <div className="bv-card flex flex-col gap-3 p-6">
+      <div className="bv-card relative flex origin-top flex-col gap-3 p-6">
+        <Pin />
         <p className="text-foreground-soft">[Spotify player]</p>
         <p className={captionClass(item)}>{item.caption}</p>
       </div>
@@ -78,15 +93,22 @@ function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "photo" && item.src && item.width && item.height) {
     return (
       <figure className="flex flex-col gap-3">
-        <div className={cn("bv-well overflow-hidden", item.crop && cropClass[item.crop])}>
-          <Image
-            src={item.src}
-            width={item.width}
-            height={item.height}
-            sizes={imageSizes(item)}
-            alt={item.alt}
-            className={cn("h-auto w-full", item.crop && "sm:h-full sm:object-cover")}
-          />
+        <div className={printClass}>
+          <Pin />
+          <div className={cn("relative overflow-hidden", item.crop && cropClass[item.crop])}>
+            <Image
+              src={item.src}
+              width={item.width}
+              height={item.height}
+              sizes={imageSizes(item)}
+              alt={item.alt}
+              className={cn("h-auto w-full", item.crop && "sm:h-full sm:object-cover")}
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-linear-to-br from-(--shadow-highlight)/25 to-transparent to-50%"
+            />
+          </div>
         </div>
         <figcaption className={captionClass(item)}>{item.caption}</figcaption>
       </figure>
@@ -95,17 +117,20 @@ function BoardEntry({ item }: { item: BoardItem }) {
 
   return (
     <figure className="flex flex-col gap-3">
-      <div
-        role="img"
-        aria-label={item.alt}
-        className={cn(
-          "bv-well flex items-center justify-center",
-          item.aspect ? aspectClass[item.aspect] : "aspect-3/2",
-        )}
-      >
-        <span aria-hidden="true" className="bv-eyebrow text-muted-foreground">
-          {item.kind}
-        </span>
+      <div className={printClass}>
+        <Pin />
+        <div
+          role="img"
+          aria-label={item.alt}
+          className={cn(
+            "bv-well flex items-center justify-center",
+            item.aspect ? aspectClass[item.aspect] : "aspect-3/2",
+          )}
+        >
+          <span aria-hidden="true" className="bv-eyebrow text-muted-foreground">
+            {item.kind}
+          </span>
+        </div>
       </div>
       <figcaption className={captionClass(item)}>{item.caption}</figcaption>
     </figure>
@@ -118,7 +143,7 @@ export function AboutBoard() {
       aria-label="Scrapbook"
       className="pb-(--section-gap) min-[1100px]:pt-(--header-clearance)"
     >
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 max-sm:grid-flow-row-dense sm:grid-cols-6 sm:gap-x-6 sm:gap-y-10">
+      <ul className="grid grid-cols-2 pt-2 gap-x-4 gap-y-8 max-sm:grid-flow-row-dense sm:grid-cols-6 sm:gap-x-6 sm:gap-y-10">
         {boardItems.map((item) => (
           <li
             key={item.id}

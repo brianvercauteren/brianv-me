@@ -110,6 +110,7 @@
   --letter-spacing-140: 0.14em;
 
   /* Radius */
+  --radius-2:    0.125rem;
   --radius-12:   0.75rem;
   --radius-18:   1.125rem;
   --radius-pill: 9999px;
@@ -174,6 +175,7 @@
 
   /* Radius roles */
   --radius-inner: var(--radius-12);   /* images inside cards */
+  --radius-print: var(--radius-2);    /* corners of a printed photo */
 
   /* Elevation roles: every shadow is built from these two colors */
   --shadow-tint:      var(--warm-900);

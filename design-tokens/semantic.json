@@ -52,7 +52,8 @@
   "radius": {
     "$type": "dimension",
     "card":  { "$value": "{radius.18}", "$description": "CSS: --radius" },
-    "inner": { "$value": "{radius.12}", "$description": "Images inside cards" }
+    "inner": { "$value": "{radius.12}", "$description": "Images inside cards" },
+    "print": { "$value": "{radius.2}",  "$description": "Corners of a printed photo on the About board" }
   },
   "elevation": {
     "$type": "shadow",
