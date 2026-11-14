@@ -27,6 +27,10 @@ export type BoardItem = {
   height?: number
   // Video items only: the still shown before the video plays.
   poster?: string
+  // Audio items only: the address of an embedded player.
+  embedUrl?: string
+  // Audio items only: the player's name for screen readers.
+  embedTitle?: string
   // From sm up, show the photo cropped to this shape instead of its own.
   crop?: BoardAspect
   colStart: BoardColumn
@@ -106,6 +110,8 @@ export const boardItems: BoardItem[] = [
     caption:
       "That's me on the solo, everything but the bridge. “Can't Feel My Face,” from Fixate, 2017.",
     alt: "",
+    embedUrl: "https://open.spotify.com/embed/track/4kxIoCquR6qa5S37inpPSl",
+    embedTitle: "Spotify player: Can't Feel My Face by The Clef Hangers",
     colStart: 3,
     colSpan: 4,
     mobileSpan: 2,

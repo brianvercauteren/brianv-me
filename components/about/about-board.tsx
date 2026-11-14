@@ -85,7 +85,16 @@ function BoardEntry({ item }: { item: BoardItem }) {
     return (
       <div className="bv-card relative flex origin-top flex-col gap-3 p-6 pt-12">
         <Pin />
-        <p className="text-foreground-soft">[Spotify player]</p>
+        {item.embedUrl ? (
+          <iframe
+            src={item.embedUrl}
+            title={item.embedTitle ?? "Audio player"}
+            height={152}
+            loading="lazy"
+            allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture"
+            className="w-full rounded-(--radius-inner) border-0"
+          />
+        ) : null}
         <p className={captionClass(item)}>{item.caption}</p>
       </div>
     )
@@ -110,6 +119,29 @@ function BoardEntry({ item }: { item: BoardItem }) {
               className="pointer-events-none absolute inset-0 bg-linear-to-br from-(--shadow-highlight)/25 to-transparent to-50%"
             />
           </div>
+        </div>
+        <figcaption className={captionClass(item)}>{item.caption}</figcaption>
+      </figure>
+    )
+  }
+
+  // The video plays in place with the browser's own controls. Nothing plays until the visitor presses play.
+  if (item.kind === "video" && item.src && item.poster && item.width && item.height) {
+    return (
+      <figure className="flex flex-col gap-3">
+        <div className={printClass}>
+          <Pin />
+          <video
+            src={item.src}
+            poster={item.poster}
+            width={item.width}
+            height={item.height}
+            controls
+            playsInline
+            preload="none"
+            aria-label={item.alt}
+            className="block h-auto w-full"
+          />
         </div>
         <figcaption className={captionClass(item)}>{item.caption}</figcaption>
       </figure>
