@@ -35,6 +35,8 @@
     "backdrop-sun-shade":   { "$value": "{color.sun.400}",  "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "backdrop-clay-lit":    { "$value": "{color.clay.200}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "backdrop-clay-shade":  { "$value": "{color.clay.400}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-rose-lit":    { "$value": "{color.rose.200}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-rose-shade":  { "$value": "{color.rose.400}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "border-media":         { "$value": "#2A27222E", "$description": "color.foreground at 18% over transparent. CSS: color-mix(in srgb, var(--foreground) 18%, transparent). 1px frame on images and video (.bv-well)." },
     "shadow-tint":          { "$value": "{color.warm.900}", "$description": "The color every shadow is mixed from" },
     "shadow-highlight":     { "$value": "{color.white}" }

@@ -171,6 +171,8 @@
   --backdrop-sun-shade: var(--sun-400);
   --backdrop-clay-lit:   var(--clay-200);
   --backdrop-clay-shade: var(--clay-400);
+  --backdrop-rose-lit:   var(--rose-200);
+  --backdrop-rose-shade: var(--rose-400);
   --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
@@ -526,6 +528,7 @@
   .bv-backdrop[data-backdrop="leaf"] { --backdrop-lit: var(--backdrop-leaf-lit); --backdrop-shade: var(--backdrop-leaf-shade); }
   .bv-backdrop[data-backdrop="sun"]  { --backdrop-lit: var(--backdrop-sun-lit);  --backdrop-shade: var(--backdrop-sun-shade); }
   .bv-backdrop[data-backdrop="clay"] { --backdrop-lit: var(--backdrop-clay-lit); --backdrop-shade: var(--backdrop-clay-shade); }
+  .bv-backdrop[data-backdrop="rose"] { --backdrop-lit: var(--backdrop-rose-lit); --backdrop-shade: var(--backdrop-rose-shade); }
 
   /* Links inside running text are always underlined. Standalone links
      (nav, rows, "Back to top") don't use this. */

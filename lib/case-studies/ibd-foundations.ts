@@ -39,7 +39,7 @@ export const ibdApproachSteps: Extract<CaseStudyBlock, { type: "steps" }> = {
 
 export const ibdFoundations: CaseStudy = {
   slug: "ibd-foundations",
-  backdrop: { palette: "sweep", color: "sun" },
+  backdrop: { palette: "sweep", color: "rose" },
   title: "Building a design foundation at Investor's Business Daily",
   tags: ["Design ops", "Design QA", "Design tokens"],
   subhead:
