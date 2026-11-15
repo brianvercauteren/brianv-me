@@ -162,6 +162,16 @@
   --well:            var(--warm-100);
   --pin:                  var(--clay-600);   /* head of a board pin (About page) */
   --pin-highlight:        var(--clay-200);   /* the glint on a pin */
+  /* Sweep backdrops behind case study images. Decoration only: never text or numbers. */
+  --backdrop-sky-lit:   var(--sky-200);
+  --backdrop-sky-shade: var(--sky-400);
+  --backdrop-leaf-lit:   var(--leaf-200);
+  --backdrop-leaf-shade: var(--leaf-400);
+  --backdrop-sun-lit:   var(--sun-200);
+  --backdrop-sun-shade: var(--sun-400);
+  --backdrop-clay-lit:   var(--clay-200);
+  --backdrop-clay-shade: var(--clay-400);
+  --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
   --font-heading:          var(--font-family-fraunces);
@@ -487,6 +497,35 @@
   border-radius: var(--radius-inner);
     box-shadow: var(--elevation-well);
   }
+
+  /* Studio sweep behind case study images (BRI-57). Decoration only. The light
+     sits just above the frame, top center, and falls off to the edges. Pick a
+     color with data-backdrop="sky|leaf|sun|clay". */
+  .bv-backdrop {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--border-media);
+    border-radius: var(--radius-inner);
+    box-shadow: var(--elevation-well);
+    background: radial-gradient(ellipse 130% 100% at 50% -15%, var(--backdrop-lit) 0%, var(--backdrop-shade) 80%);
+  }
+  /* Paper grain. z-index -1 inside the isolated box keeps it above the
+     gradient but under the image. */
+  .bv-backdrop::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+    opacity: var(--backdrop-grain-opacity);
+  }
+  .bv-backdrop[data-backdrop="sky"]  { --backdrop-lit: var(--backdrop-sky-lit);  --backdrop-shade: var(--backdrop-sky-shade); }
+  .bv-backdrop[data-backdrop="leaf"] { --backdrop-lit: var(--backdrop-leaf-lit); --backdrop-shade: var(--backdrop-leaf-shade); }
+  .bv-backdrop[data-backdrop="sun"]  { --backdrop-lit: var(--backdrop-sun-lit);  --backdrop-shade: var(--backdrop-sun-shade); }
+  .bv-backdrop[data-backdrop="clay"] { --backdrop-lit: var(--backdrop-clay-lit); --backdrop-shade: var(--backdrop-clay-shade); }
 
   /* Links inside running text are always underlined. Standalone links
      (nav, rows, "Back to top") don't use this. */

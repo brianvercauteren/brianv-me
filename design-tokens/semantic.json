@@ -27,6 +27,14 @@
     "well":                 { "$value": "{color.warm.100}" },
     "pin":                  { "$value": "{color.clay.600}", "$description": "Head of a board pin on the About page. Decorative only." },
     "pin-highlight":        { "$value": "{color.clay.200}", "$description": "The glint on a pin." },
+    "backdrop-sky-lit":     { "$value": "{color.sky.200}",  "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-sky-shade":   { "$value": "{color.sky.400}",  "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-leaf-lit":    { "$value": "{color.leaf.200}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-leaf-shade":  { "$value": "{color.leaf.400}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-sun-lit":     { "$value": "{color.sun.200}",  "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-sun-shade":   { "$value": "{color.sun.400}",  "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-clay-lit":    { "$value": "{color.clay.200}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "backdrop-clay-shade":  { "$value": "{color.clay.400}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "border-media":         { "$value": "#2A27222E", "$description": "color.foreground at 18% over transparent. CSS: color-mix(in srgb, var(--foreground) 18%, transparent). 1px frame on images and video (.bv-well)." },
     "shadow-tint":          { "$value": "{color.warm.900}", "$description": "The color every shadow is mixed from" },
     "shadow-highlight":     { "$value": "{color.white}" }
@@ -57,6 +65,7 @@
     "inner": { "$value": "{radius.12}", "$description": "Images inside cards" },
     "print": { "$value": "{radius.2}",  "$description": "Corners of a printed photo on the About board" }
   },
+  "backdrop-grain-opacity": { "$type": "number", "$value": 0.05, "$description": "Opacity of the paper grain on .bv-backdrop. CSS: --backdrop-grain-opacity" },
   "elevation": {
     "$type": "shadow",
     "rest": {
