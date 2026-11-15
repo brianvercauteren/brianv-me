@@ -46,7 +46,7 @@
   --pine-700: #2F5D4E;
   --pine-800: #234839;
 
-  /* Nature palette. OKLCH-balanced: the same step has the same lightness in every ramp. Clay is never used for status. */
+  /* Nature palette. OKLCH-balanced: the same step has the same lightness in every ramp. Clay and rose are never used for status. */
   --sky-100: #DFF1FF;
   --sky-200: #BCDFFF;
   --sky-400: #7DB7EE;
@@ -65,6 +65,12 @@
   --sun-600: #977500;
   --sun-800: #5B4400;
   --sun-900: #362300;
+  --rose-100: #FFE7EC;
+  --rose-200: #FECBD8;
+  --rose-400: #E796AC;
+  --rose-600: #AE5C75;
+  --rose-800: #6A3344;
+  --rose-900: #3E1824;
   --clay-100: #FFE9D9;
   --clay-200: #FED0AE;
   --clay-400: #E89E64;
