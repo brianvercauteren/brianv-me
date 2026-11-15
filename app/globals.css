@@ -46,7 +46,7 @@
   --pine-700: #2F5D4E;
   --pine-800: #234839;
 
-  /* Nature palette. OKLCH-balanced: the same step has the same lightness in every ramp. Clay is never used for status. */
+  /* Nature palette. OKLCH-balanced: the same step has the same lightness in every ramp. Clay and rose are never used for status. */
   --sky-100: #DFF1FF;
   --sky-200: #BCDFFF;
   --sky-400: #7DB7EE;
@@ -59,18 +59,24 @@
   --leaf-600: #67863A;
   --leaf-800: #3B501C;
   --leaf-900: #1E2C07;
-  --sun-100: #F8EDD8;
-  --sun-200: #EDD8AE;
-  --sun-400: #CEAC64;
-  --sun-600: #927638;
-  --sun-800: #57451B;
-  --sun-900: #342300;
-  --clay-100: #FFE9DE;
-  --clay-200: #FECFBB;
-  --clay-400: #E79D7B;
-  --clay-600: #AF6340;
-  --clay-800: #6A3820;
-  --clay-900: #3E1B0B;
+  --sun-100: #FAEDD0;
+  --sun-200: #F1D89D;
+  --sun-400: #D4AB3B;
+  --sun-600: #977500;
+  --sun-800: #5B4400;
+  --sun-900: #362300;
+  --rose-100: #FFE7EC;
+  --rose-200: #FECBD8;
+  --rose-400: #E796AC;
+  --rose-600: #AE5C75;
+  --rose-800: #6A3344;
+  --rose-900: #3E1824;
+  --clay-100: #FFE9D9;
+  --clay-200: #FED0AE;
+  --clay-400: #E89E64;
+  --clay-600: #B0641D;
+  --clay-800: #6B3906;
+  --clay-900: #3E1C00;
 
   /* Feedback (new, for form errors) */
   --brick-600: #A3432B;
