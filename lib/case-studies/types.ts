@@ -2,6 +2,8 @@ import type { CaseStudyMetric } from "@/components/case-study-card"
 
 export type CaseStudyMedia = { alt: string; src?: string; width?: number; height?: number }
 
+export type CaseStudyBackdrop = { palette: "sweep"; color: "sky" | "leaf" | "sun" | "clay" | "rose" }
+
 export type CaseStudyPairItem =
   | (CaseStudyMedia & { label?: string })
   | {
@@ -67,5 +69,6 @@ export type CaseStudy = {
   facts: { label: string; value: string }[]
   heroImage?: { src: string; alt: string }
   cardImage?: { src: string; alt: string }
+  backdrop?: CaseStudyBackdrop
   sections: CaseStudySection[]
 }

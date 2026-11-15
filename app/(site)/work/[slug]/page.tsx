@@ -70,7 +70,10 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
           </dl>
         </header>
 
-        <div className="bv-well relative aspect-16/10 overflow-hidden">
+        <div
+          className={`${study.backdrop ? "bv-backdrop" : "bv-well"} relative aspect-16/10 overflow-hidden`}
+          data-backdrop={study.backdrop?.color}
+        >
           {study.heroImage ? (
             <Image
               src={study.heroImage.src}
