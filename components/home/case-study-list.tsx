@@ -16,6 +16,7 @@ export function CaseStudyList() {
             image={study.cardImage}
             href={live ? `/work/${study.slug}` : undefined}
             comingSoon={!live}
+            backdrop={study.backdrop}
           />
         )
       })}

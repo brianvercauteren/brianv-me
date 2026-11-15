@@ -2,6 +2,7 @@ import type { CaseStudy } from "./types"
 
 export const subscriptionJourney: CaseStudy = {
   slug: "subscription-journey",
+  backdrop: { palette: "sweep", color: "clay" },
   status: "coming-soon",
   title: "Rebuilding IBD's subscription journey, from cart to cancellation",
   tags: ["Checkout", "Onboarding", "Retention"],

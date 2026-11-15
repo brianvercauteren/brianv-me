@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
+import type { CaseStudyBackdrop } from "@/lib/case-studies/types"
 
 export type CaseStudyMetric = {
   value: string
@@ -15,6 +16,7 @@ export type CaseStudyCardProps = {
   image?: { src: string; alt: string }
   href?: string
   comingSoon?: boolean
+  backdrop?: CaseStudyBackdrop
 }
 
 const cardClassName = "bv-card @container/card block p-4"
@@ -27,13 +29,17 @@ export function CaseStudyCard({
   image,
   href,
   comingSoon = false,
+  backdrop,
 }: CaseStudyCardProps) {
   const visibleTags = tags.slice(0, 3)
   const visibleMetrics = metrics.slice(0, 3)
 
   const content = (
     <div className="flex flex-col gap-4 @2xl/card:grid @2xl/card:grid-cols-[3fr_2fr]">
-      <div className="bv-well relative aspect-4/3 overflow-hidden @2xl/card:order-last @2xl/card:self-start">
+      <div
+        className={`${backdrop ? "bv-backdrop" : "bv-well"} relative aspect-4/3 overflow-hidden @2xl/card:order-last @2xl/card:self-start`}
+        data-backdrop={backdrop?.color}
+      >
         {image ? (
           <Image src={image.src} alt={image.alt} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
         ) : null}
