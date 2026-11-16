@@ -213,6 +213,7 @@
   --motion-focus-text: var(--duration-1200) var(--easing-breeze); /* headline words */
   --focus-rise:    0.75rem;  /* entrance: distance content rises from */
   --focus-blur:    8px;      /* entrance: starting blur */
+  --focus-drop:    2rem;     /* entrance: distance cards drop from */
   --stagger-step:  100ms;    /* delay between words in a sequence */
   --stagger-sequence: 200ms; /* delay between cards in a sequence */
   --lift-distance: -2px;
@@ -477,9 +478,10 @@
     }
     /* Outranks the reset above so the sheet's view change and entrances still cross-fade. */
     .bv-view-forward,
-    .bv-view-back,
-    .bv-focus-in {
-      animation-duration: var(--duration-180) !important;
+  .bv-view-back,
+  .bv-focus-in,
+  .bv-fade-in {
+    animation-duration: var(--duration-180) !important;
     }
   }
 }
@@ -613,17 +615,26 @@
     animation: bv-focus-in var(--bv-motion, var(--motion-focus)) backwards;
     animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
   }
+  /* Supporting content: opacity only, no rise or blur. Same stagger as .bv-focus-in. */
+  .bv-fade-in {
+    animation: bv-view-fade var(--motion-focus-text) backwards;
+    animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+  }
   /* Headline words: slower, softer drift. */
   .bv-focus-text {
     --bv-motion: var(--motion-focus-text);
   }
   /* Cards: drop down into place, spaced on the sequence step. */
   .bv-focus-drop {
-    --bv-rise: calc(-1 * var(--focus-rise));
+    --bv-rise: calc(-1 * var(--focus-drop));
     --bv-step: var(--stagger-sequence);
   }
   @media (prefers-reduced-motion: reduce) {
     .bv-focus-in {
+      animation: bv-view-fade var(--motion-lift) backwards;
+      animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+    }
+    .bv-fade-in {
       animation: bv-view-fade var(--motion-lift) backwards;
       animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
     }
