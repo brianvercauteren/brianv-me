@@ -470,9 +470,10 @@
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
     }
-    /* Outranks the reset above so the sheet's view change still cross-fades. */
+    /* Outranks the reset above so the sheet's view change and entrances still cross-fade. */
     .bv-view-forward,
-    .bv-view-back {
+    .bv-view-back,
+    .bv-focus-in {
       animation-duration: var(--duration-180) !important;
     }
   }
@@ -598,6 +599,28 @@
     .bv-view-back {
       animation: bv-view-fade var(--motion-lift) both;
     }
+  }
+
+  /* Entrance: rises and sharpens into place. Set --bv-index to stagger a
+     sequence. Uses translate (not transform) so it can't clash with the
+     .bv-card hover lift, and fill mode backwards so nothing lingers after. */
+  .bv-focus-in {
+    animation: bv-focus-in var(--motion-focus) backwards;
+    animation-delay: calc(var(--bv-index, 0) * var(--stagger-step));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bv-focus-in {
+      animation: bv-view-fade var(--motion-lift) backwards;
+      animation-delay: calc(var(--bv-index, 0) * var(--stagger-step));
+    }
+  }
+}
+
+@keyframes bv-focus-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--focus-rise);
+    filter: blur(var(--focus-blur));
   }
 }
 
