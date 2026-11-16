@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
 
 export default function CaseStudyPage({ params }: CaseStudyPageProps) {
   return (
-    <main id="top" className="mx-auto w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-(--section-gap) min-[1100px]:pt-[calc(var(--header-clearance)+var(--section-gap))]">
+    <main id="top" className="mx-auto min-h-svh w-full max-w-[80rem] px-(--gutter) pt-(--section-gap) pb-(--section-gap) min-[1100px]:pt-[calc(var(--header-clearance)+var(--section-gap))]">
       <Suspense fallback={null}>
         <CaseStudyContent params={params} />
       </Suspense>
