@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound, redirect } from "next/navigation"
-import { Suspense } from "react"
+import { Suspense, type CSSProperties } from "react"
 import { CaseStudySection } from "@/components/case-study/case-study-section"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
 import { NextCaseStudy } from "@/components/case-study/next-case-study"
+import { FocusHeadline } from "@/components/focus-headline"
 import { MobileMenuPageSections } from "@/components/mobile-menu"
 import { Badge } from "@/components/ui/badge"
 import { getCaseStudy, getNextCaseStudy, isLive, liveCaseStudies } from "@/lib/case-studies"
@@ -57,10 +58,17 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
                 ))}
               </ul>
             ) : null}
-            <h1 className="text-hero text-balance">{study.title}</h1>
-            <p className="max-w-prose text-foreground-soft text-pretty">{study.subhead}</p>
+            <h1 className="text-hero text-balance">
+              <FocusHeadline text={study.title} />
+            </h1>
+            <p
+              className="bv-fade-in max-w-prose text-foreground-soft text-pretty"
+              style={{ "--bv-index": 3 } as CSSProperties}
+            >
+              {study.subhead}
+            </p>
           </div>
-          <dl className="flex flex-col gap-4">
+          <dl className="bv-fade-in flex flex-col gap-4" style={{ "--bv-index": 3 } as CSSProperties}>
             {study.facts.map((fact, index) => (
               <div key={`${index}-${fact.label}`}>
                 <dt className="bv-eyebrow text-muted-foreground">{fact.label}</dt>
@@ -71,7 +79,8 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
         </header>
 
         <div
-          className={`${study.backdrop ? "bv-backdrop" : "bv-well"} relative aspect-16/10 overflow-hidden`}
+          className={`${study.backdrop ? "bv-backdrop" : "bv-well"} bv-focus-in bv-focus-sequence relative aspect-16/10 overflow-hidden`}
+          style={{ "--bv-index": 2 } as CSSProperties}
           data-backdrop={study.backdrop?.color}
         >
           {study.heroImage ? (
