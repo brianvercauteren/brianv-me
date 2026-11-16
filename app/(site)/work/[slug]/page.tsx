@@ -53,7 +53,11 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
             {study.tags.length > 0 ? (
               <ul className="flex flex-wrap gap-2" aria-label="Tags">
                 {study.tags.map((tag, index) => (
-                  <li key={`${index}-${tag}`}>
+                  <li
+                    key={`${index}-${tag}`}
+                    className="bv-focus-in bv-focus-slide"
+                    style={{ "--bv-index": index } as CSSProperties}
+                  >
                     <Badge>{tag}</Badge>
                   </li>
                 ))}

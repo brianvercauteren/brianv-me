@@ -633,6 +633,11 @@
   .bv-focus-plain {
     --bv-blur: 0px;
   }
+  /* Slides right into place instead of rising. */
+  .bv-focus-slide {
+    --bv-shift: calc(-1 * var(--focus-rise));
+    --bv-rise: 0px;
+  }
   @media (prefers-reduced-motion: reduce) {
     .bv-focus-in {
       animation: bv-view-fade var(--motion-lift) backwards;
@@ -678,7 +683,7 @@
 @keyframes bv-focus-in {
   from {
     opacity: 0;
-    translate: 0 var(--bv-rise, var(--focus-rise));
+    translate: var(--bv-shift, 0) var(--bv-rise, var(--focus-rise));
     filter: blur(var(--bv-blur, var(--focus-blur)));
   }
 }
