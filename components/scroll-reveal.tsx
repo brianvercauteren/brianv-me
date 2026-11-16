@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react"
 
 type ScrollRevealProps = {
-  as?: "div" | "dl"
+  as?: "div" | "dl" | "li"
   className?: string
   style?: CSSProperties
   children: ReactNode
@@ -38,7 +38,7 @@ export function ScrollReveal({ as: Tag = "div", className, style, children }: Sc
   }, [])
 
   return (
-    <Tag ref={ref as RefObject<HTMLDivElement & HTMLDListElement>} className={className} style={style}>
+    <Tag ref={ref as RefObject<HTMLDivElement & HTMLDListElement & HTMLLIElement>} className={className} style={style}>
       {children}
     </Tag>
   )

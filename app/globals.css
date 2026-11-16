@@ -659,17 +659,17 @@
   .bv-reveal:not([data-inview]) {
     animation-play-state: paused;
   }
-.bv-reveal {
-  animation-delay: 0s;
+  .bv-reveal {
+    animation-delay: 0s;
   }
   /* Items inside a revealed container wait for it, then keep their own --bv-index stagger. */
-.bv-reveal:not([data-inview]) .bv-reveal-item {
-  animation-play-state: paused;
+  .bv-reveal:not([data-inview]) .bv-reveal-item {
+    animation-play-state: paused;
   }
-@media (scripting: none) {
- .bv-reveal-narrow,
-.bv-reveal,
-.bv-reveal-item {
+  @media (scripting: none) {
+    .bv-reveal-narrow,
+    .bv-reveal,
+    .bv-reveal-item {
       animation: none;
     }
   }

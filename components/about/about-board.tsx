@@ -1,6 +1,7 @@
 import Image from "next/image"
 
 import { BoardVideo, SpotifyPlayer } from "@/components/about/board-media"
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { boardItems, type BoardAspect, type BoardColumn, type BoardItem } from "@/lib/about"
 import { cn } from "@/lib/utils"
 
@@ -194,10 +195,11 @@ export function AboutBoard() {
     >
       <ul className="grid grid-cols-2 pt-2 gap-x-4 gap-y-8 max-sm:grid-flow-row-dense sm:grid-cols-6 sm:gap-x-6 sm:gap-y-10">
         {boardItems.map((item) => (
-          <li
+          <ScrollReveal
+            as="li"
             key={item.id}
             className={cn(
-              "self-start",
+              "bv-reveal bv-focus-in bv-focus-sequence self-start",
               mobileSpanClass[item.mobileSpan],
               colStartClass[item.colStart],
               colSpanClass[item.colSpan],
@@ -205,7 +207,7 @@ export function AboutBoard() {
             )}
           >
             <BoardEntry item={item} />
-          </li>
+          </ScrollReveal>
         ))}
       </ul>
     </section>
