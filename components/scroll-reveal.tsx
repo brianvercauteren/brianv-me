@@ -1,15 +1,16 @@
 "use client"
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react"
 
 type ScrollRevealProps = {
+  as?: "div" | "dl"
   className?: string
   style?: CSSProperties
   children: ReactNode
 }
 
-export function ScrollReveal({ className, style, children }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
+export function ScrollReveal({ as: Tag = "div", className, style, children }: ScrollRevealProps) {
+  const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const node = ref.current
@@ -34,8 +35,8 @@ export function ScrollReveal({ className, style, children }: ScrollRevealProps) 
   }, [])
 
   return (
-    <div ref={ref} className={className} style={style}>
+    <Tag ref={ref as RefObject<HTMLDivElement & HTMLDListElement>} className={className} style={style}>
       {children}
-    </div>
+    </Tag>
   )
 }
