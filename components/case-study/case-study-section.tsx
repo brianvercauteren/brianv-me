@@ -3,11 +3,14 @@ import { ArrowDown, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import { CaseStudyVideo } from "@/components/case-study/case-study-video"
+import { ScrollReveal } from "@/components/scroll-reveal"
 import type {
   CaseStudyBlock,
   CaseStudyPairItem,
   CaseStudySection as CaseStudySectionData,
 } from "@/lib/case-studies/types"
+
+const REVEAL = "bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain"
 
 const PAIR_SIZES = "(min-width: 1100px) 35vw, (min-width: 640px) 50vw, 100vw"
 
@@ -22,15 +25,17 @@ function isPortrait(item: CaseStudyPairItem) {
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="flex scroll-mt-(--section-gap) flex-col min-[1100px]:scroll-mt-(--header-clearance) gap-6">
-      <div className="flex flex-col gap-2">
+      <ScrollReveal className={`flex flex-col gap-2 ${REVEAL}`}>
         <p className="bv-eyebrow text-muted-foreground">{eyebrow}</p>
         <h2 id={`${id}-heading`} className="text-title text-balance">
           {heading}
         </h2>
-      </div>
+      </ScrollReveal>
       <div className="flex flex-col gap-4">
         {blocks.map((block, index) => (
-          <CaseStudyBlockContent key={index} block={block} />
+          <ScrollReveal key={index} className={REVEAL}>
+            <CaseStudyBlockContent block={block} />
+          </ScrollReveal>
         ))}
       </div>
     </section>

@@ -629,6 +629,10 @@
     --bv-rise: var(--focus-rise-lg);
     --bv-step: var(--stagger-sequence);
   }
+  /* Large blocks: rise and fade only, no blur. */
+  .bv-focus-plain {
+    --bv-blur: 0px;
+  }
   @media (prefers-reduced-motion: reduce) {
     .bv-focus-in {
       animation: bv-view-fade var(--motion-lift) backwards;
@@ -651,8 +655,16 @@
       animation-delay: 0s;
     }
   }
+  /* Scroll-triggered entrance at every width. Pair with <ScrollReveal>. */
+  .bv-reveal:not([data-inview]) {
+    animation-play-state: paused;
+  }
+  .bv-reveal {
+    animation-delay: 0s;
+  }
   @media (scripting: none) {
-    .bv-reveal-narrow {
+    .bv-reveal-narrow,
+    .bv-reveal {
       animation: none;
     }
   }
@@ -662,7 +674,7 @@
   from {
     opacity: 0;
     translate: 0 var(--bv-rise, var(--focus-rise));
-    filter: blur(var(--focus-blur));
+    filter: blur(var(--bv-blur, var(--focus-blur)));
   }
 }
 
