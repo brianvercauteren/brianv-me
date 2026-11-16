@@ -3,11 +3,19 @@ import { ArrowDown, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import { CaseStudyVideo } from "@/components/case-study/case-study-video"
+import { ScrollReveal } from "@/components/scroll-reveal"
 import type {
   CaseStudyBlock,
   CaseStudyPairItem,
   CaseStudySection as CaseStudySectionData,
 } from "@/lib/case-studies/types"
+
+const REVEAL = "bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain"
+const REVEAL_ITEM = "bv-focus-in bv-reveal-item"
+
+function itemIndex(index: number) {
+  return { "--bv-index": index + 1 } as CSSProperties
+}
 
 const PAIR_SIZES = "(min-width: 1100px) 35vw, (min-width: 640px) 50vw, 100vw"
 
@@ -22,15 +30,17 @@ function isPortrait(item: CaseStudyPairItem) {
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="flex scroll-mt-(--section-gap) flex-col min-[1100px]:scroll-mt-(--header-clearance) gap-6">
-      <div className="flex flex-col gap-2">
+      <ScrollReveal className={`flex flex-col gap-2 ${REVEAL}`}>
         <p className="bv-eyebrow text-muted-foreground">{eyebrow}</p>
         <h2 id={`${id}-heading`} className="text-title text-balance">
           {heading}
         </h2>
-      </div>
+      </ScrollReveal>
       <div className="flex flex-col gap-4">
         {blocks.map((block, index) => (
-          <CaseStudyBlockContent key={index} block={block} />
+          <ScrollReveal key={index} className={REVEAL}>
+            <CaseStudyBlockContent block={block} />
+          </ScrollReveal>
         ))}
       </div>
     </section>
@@ -93,12 +103,12 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
   <MediaFrame media={item} sizes={PAIR_SIZES} />
   )
   return hasLabels ? (
-  <div key={index} className="row-span-2 grid grid-rows-subgrid gap-3">
+  <div key={index} className={`row-span-2 grid grid-rows-subgrid gap-3 ${REVEAL_ITEM}`} style={itemIndex(index)}>
   {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
   <div className="row-start-2">{media}</div>
   </div>
   ) : (
-  <div key={index} className="flex flex-col gap-2">
+  <div key={index} className={`flex flex-col gap-2 ${REVEAL_ITEM}`} style={itemIndex(index)}>
   {media}
   </div>
   )
@@ -118,7 +128,11 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
             className="-mx-(--gutter) flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:mx-0 sm:grid sm:auto-cols-fr sm:grid-flow-col sm:overflow-visible sm:px-0 sm:pb-0"
           >
             {block.items.map((item, index) => (
-              <div key={index} className="flex shrink-0 basis-3/4 snap-start flex-col gap-2 sm:basis-auto">
+              <div
+                key={index}
+                className={`flex shrink-0 basis-3/4 snap-start flex-col gap-2 sm:basis-auto ${REVEAL_ITEM}`}
+                style={itemIndex(index)}
+              >
                 <MediaFrame media={item} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 33vw, 75vw" />
                 {item.caption ? <p className="text-small text-muted-foreground text-pretty">{item.caption}</p> : null}
               </div>
@@ -165,7 +179,7 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
               const isLast = index === block.steps.length - 1
               const transition = block.transitions?.[index]
               return (
-                <li key={index} className="flex flex-col gap-3 md:relative md:gap-2">
+                <li key={index} className={`flex flex-col gap-3 md:relative md:gap-2 ${REVEAL_ITEM}`} style={itemIndex(index)}>
                   <div className="flex flex-col gap-2 rounded-lg border border-border bg-card p-4 shadow-rest md:flex-1">
                     <p className="bv-eyebrow text-muted-foreground">{step.eyebrow}</p>
                     <p className="font-heading text-body text-foreground">{step.title}</p>

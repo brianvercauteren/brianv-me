@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react"
 import { ArrowUpRight } from "lucide-react"
 
+import { FocusHeadline } from "@/components/focus-headline"
 import { GetInTouchButton } from "@/components/home/get-in-touch-button"
 import { Button } from "@/components/ui/button"
 import { site } from "@/lib/site"
@@ -12,14 +14,20 @@ export function HomeIntro() {
     >
       <p className="bv-eyebrow text-muted-foreground">Brian Vercauteren</p>
       <h1 id="home-intro-heading" className="text-hero text-balance">
-        Clear design for products that can&apos;t be simple.
+        <FocusHeadline text="Clear design for products that can't be simple." />
       </h1>
-      <p className="text-foreground-soft text-pretty">
+      <p
+        className="bv-fade-in text-foreground-soft text-pretty"
+        style={{ "--bv-index": 3 } as CSSProperties}
+      >
         Welcome, I&apos;m Brian. I&apos;m a product designer with eight years in financial media,
         most recently at Dow Jones, designing market data products for The Wall Street Journal,
         MarketWatch, Barron&apos;s and Investor&apos;s Business Daily.
       </p>
-      <div className="flex flex-wrap gap-4">
+      <div
+        className="bv-fade-in flex flex-wrap gap-4"
+        style={{ "--bv-index": 3 } as CSSProperties}
+      >
         <GetInTouchButton />
         {site.resume && (
           <Button

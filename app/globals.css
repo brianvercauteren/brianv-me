@@ -125,9 +125,12 @@
   --duration-180: 180ms;
   --duration-240: 240ms;
   --duration-600: 600ms;
+  --duration-900: 900ms;
+  --duration-1200: 1200ms;
   --easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --easing-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
   --easing-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-breeze:   cubic-bezier(0.33, 0, 0.2, 1);
 }
 
 
@@ -206,10 +209,13 @@
   /* Motion roles */
   --motion-lift:   var(--duration-180) var(--easing-standard);
   --motion-spring: var(--duration-240) var(--easing-spring);
-  --motion-focus:  var(--duration-600) var(--easing-out);
+  --motion-focus:  var(--duration-900) var(--easing-breeze);
+  --motion-focus-text: var(--duration-1200) var(--easing-breeze); /* headline words */
   --focus-rise:    0.75rem;  /* entrance: distance content rises from */
   --focus-blur:    8px;      /* entrance: starting blur */
-  --stagger-step:  80ms;     /* delay between items in a sequence */
+  --focus-rise-lg: 2rem;     /* entrance rise for cards */
+  --stagger-step:  100ms;    /* delay between words in a sequence */
+  --stagger-sequence: 200ms; /* delay between cards in a sequence */
   --lift-distance: -2px;
   --nudge-distance: 2px;   /* trailing-icon hover nudge, per axis (.bv-nudge) */
   --seal-rotate:   -7deg;
@@ -470,10 +476,12 @@
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
     }
-    /* Outranks the reset above so the sheet's view change still cross-fades. */
+    /* Outranks the reset above so the sheet's view change and entrances still cross-fade. */
     .bv-view-forward,
-    .bv-view-back {
-      animation-duration: var(--duration-180) !important;
+  .bv-view-back,
+  .bv-focus-in,
+  .bv-fade-in {
+    animation-duration: var(--duration-180) !important;
     }
   }
 }
@@ -598,6 +606,85 @@
     .bv-view-back {
       animation: bv-view-fade var(--motion-lift) both;
     }
+  }
+
+  /* Entrance: rises and sharpens into place. Set --bv-index to stagger a
+     sequence. Uses translate (not transform) so it can't clash with the
+     .bv-card hover lift, and fill mode backwards so nothing lingers after. */
+  .bv-focus-in {
+    animation: bv-focus-in var(--bv-motion, var(--motion-focus)) backwards;
+    animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+  }
+  /* Supporting content: opacity only, no rise or blur. Same stagger as .bv-focus-in. */
+  .bv-fade-in {
+    animation: bv-view-fade var(--motion-focus-text) backwards;
+    animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+  }
+  /* Headline words: slower, softer drift. */
+  .bv-focus-text {
+    --bv-motion: var(--motion-focus-text);
+  }
+  /* Cards: rise into place, spaced on the sequence step. */
+  .bv-focus-sequence {
+    --bv-rise: var(--focus-rise-lg);
+    --bv-step: var(--stagger-sequence);
+  }
+  /* Large blocks: rise and fade only, no blur. */
+  .bv-focus-plain {
+    --bv-blur: 0px;
+  }
+  /* Slides right into place instead of rising. */
+  .bv-focus-slide {
+    --bv-shift: calc(-1 * var(--focus-rise));
+    --bv-rise: 0px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bv-focus-in {
+      animation: bv-view-fade var(--motion-lift) backwards;
+      animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+    }
+    .bv-fade-in {
+      animation: bv-view-fade var(--motion-lift) backwards;
+      animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+    }
+  }
+
+  /* Scroll-triggered entrance on narrow screens. Pair with <ScrollReveal>. */
+  /* Matches the homepage's min-[1100px] two-column split. */
+  @media (width < 1100px) {
+    .bv-reveal-narrow:not([data-inview]) {
+      animation-play-state: paused;
+    }
+    /* Scrolling sets the order, so no timed stagger. */
+    .bv-reveal-narrow {
+      animation-delay: 0s;
+    }
+  }
+  /* Scroll-triggered entrance at every width. Pair with <ScrollReveal>. */
+  .bv-reveal:not([data-inview]) {
+    animation-play-state: paused;
+  }
+  .bv-reveal {
+    animation-delay: 0s;
+  }
+  /* Items inside a revealed container wait for it, then keep their own --bv-index stagger. */
+  .bv-reveal:not([data-inview]) .bv-reveal-item {
+    animation-play-state: paused;
+  }
+  @media (scripting: none) {
+    .bv-reveal-narrow,
+    .bv-reveal,
+    .bv-reveal-item {
+      animation: none;
+    }
+  }
+}
+
+@keyframes bv-focus-in {
+  from {
+    opacity: 0;
+    translate: var(--bv-shift, 0) var(--bv-rise, var(--focus-rise));
+    filter: blur(var(--bv-blur, var(--focus-blur)));
   }
 }
 
