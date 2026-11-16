@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react"
+import { useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from "react"
 
 type ScrollRevealProps = {
   as?: "div" | "dl"
@@ -12,7 +12,7 @@ type ScrollRevealProps = {
 export function ScrollReveal({ as: Tag = "div", className, style, children }: ScrollRevealProps) {
   const ref = useRef<HTMLElement>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current
     if (!node) return
 
@@ -31,7 +31,10 @@ export function ScrollReveal({ as: Tag = "div", className, style, children }: Sc
       { rootMargin: "0px 0px -10% 0px" },
     )
     observer.observe(node)
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      delete node.dataset.inview
+    }
   }, [])
 
   return (
