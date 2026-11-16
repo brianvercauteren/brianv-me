@@ -125,9 +125,12 @@
   --duration-180: 180ms;
   --duration-240: 240ms;
   --duration-600: 600ms;
+  --duration-900: 900ms;
+  --duration-1200: 1200ms;
   --easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --easing-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
   --easing-out:      cubic-bezier(0.22, 1, 0.36, 1);
+  --easing-breeze:   cubic-bezier(0.33, 0, 0.2, 1);
 }
 
 
@@ -206,10 +209,12 @@
   /* Motion roles */
   --motion-lift:   var(--duration-180) var(--easing-standard);
   --motion-spring: var(--duration-240) var(--easing-spring);
-  --motion-focus:  var(--duration-600) var(--easing-out);
+  --motion-focus:  var(--duration-900) var(--easing-breeze);
+  --motion-focus-text: var(--duration-1200) var(--easing-breeze); /* headline words */
   --focus-rise:    0.75rem;  /* entrance: distance content rises from */
   --focus-blur:    8px;      /* entrance: starting blur */
-  --stagger-step:  80ms;     /* delay between items in a sequence */
+  --stagger-step:  100ms;    /* delay between words in a sequence */
+  --stagger-sequence: 200ms; /* delay between cards in a sequence */
   --lift-distance: -2px;
   --nudge-distance: 2px;   /* trailing-icon hover nudge, per axis (.bv-nudge) */
   --seal-rotate:   -7deg;
@@ -605,13 +610,22 @@
      sequence. Uses translate (not transform) so it can't clash with the
      .bv-card hover lift, and fill mode backwards so nothing lingers after. */
   .bv-focus-in {
-    animation: bv-focus-in var(--motion-focus) backwards;
-    animation-delay: calc(var(--bv-index, 0) * var(--stagger-step));
+    animation: bv-focus-in var(--bv-motion, var(--motion-focus)) backwards;
+    animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+  }
+  /* Headline words: slower, softer drift. */
+  .bv-focus-text {
+    --bv-motion: var(--motion-focus-text);
+  }
+  /* Cards: drop down into place, spaced on the sequence step. */
+  .bv-focus-drop {
+    --bv-rise: calc(-1 * var(--focus-rise));
+    --bv-step: var(--stagger-sequence);
   }
   @media (prefers-reduced-motion: reduce) {
     .bv-focus-in {
       animation: bv-view-fade var(--motion-lift) backwards;
-      animation-delay: calc(var(--bv-index, 0) * var(--stagger-step));
+      animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
     }
   }
 }
@@ -619,7 +633,7 @@
 @keyframes bv-focus-in {
   from {
     opacity: 0;
-    translate: 0 var(--focus-rise);
+    translate: 0 var(--bv-rise, var(--focus-rise));
     filter: blur(var(--focus-blur));
   }
 }

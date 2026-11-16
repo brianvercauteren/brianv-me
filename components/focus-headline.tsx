@@ -10,7 +10,7 @@ export function FocusHeadline({ text }: { text: string }) {
           <span key={index}>
             {index > 0 && " "}
             <span
-              className="bv-focus-in inline-block"
+              className="bv-focus-in bv-focus-text inline-block"
               style={{ "--bv-index": index } as CSSProperties}
             >
               {word}

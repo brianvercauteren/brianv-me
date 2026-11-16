@@ -9,7 +9,7 @@ export function CaseStudyList() {
       {caseStudies.map((study, index) => {
         const live = isLive(study)
         return (
-          <div key={study.slug} className="bv-focus-in" style={{ "--bv-index": index } as CSSProperties}>
+          <div key={study.slug} className="bv-focus-in bv-focus-drop" style={{ "--bv-index": index + 1 } as CSSProperties}>
             <CaseStudyCard
               tags={study.tags}
               title={study.title}
