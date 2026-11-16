@@ -124,8 +124,10 @@
   /* Motion */
   --duration-180: 180ms;
   --duration-240: 240ms;
+  --duration-600: 600ms;
   --easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
   --easing-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+  --easing-out:      cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 
@@ -204,6 +206,10 @@
   /* Motion roles */
   --motion-lift:   var(--duration-180) var(--easing-standard);
   --motion-spring: var(--duration-240) var(--easing-spring);
+  --motion-focus:  var(--duration-600) var(--easing-out);
+  --focus-rise:    0.75rem;  /* entrance: distance content rises from */
+  --focus-blur:    8px;      /* entrance: starting blur */
+  --stagger-step:  80ms;     /* delay between items in a sequence */
   --lift-distance: -2px;
   --nudge-distance: 2px;   /* trailing-icon hover nudge, per axis (.bv-nudge) */
   --seal-rotate:   -7deg;
