@@ -213,7 +213,7 @@
   --motion-focus-text: var(--duration-1200) var(--easing-breeze); /* headline words */
   --focus-rise:    0.75rem;  /* entrance: distance content rises from */
   --focus-blur:    8px;      /* entrance: starting blur */
-  --focus-drop:    2rem;     /* entrance: distance cards drop from */
+  --focus-rise-lg: 2rem;     /* entrance rise for cards */
   --stagger-step:  100ms;    /* delay between words in a sequence */
   --stagger-sequence: 200ms; /* delay between cards in a sequence */
   --lift-distance: -2px;
@@ -624,9 +624,9 @@
   .bv-focus-text {
     --bv-motion: var(--motion-focus-text);
   }
-  /* Cards: drop down into place, spaced on the sequence step. */
-  .bv-focus-drop {
-    --bv-rise: calc(-1 * var(--focus-drop));
+  /* Cards: rise into place, spaced on the sequence step. */
+  .bv-focus-sequence {
+    --bv-rise: var(--focus-rise-lg);
     --bv-step: var(--stagger-sequence);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -637,6 +637,23 @@
     .bv-fade-in {
       animation: bv-view-fade var(--motion-lift) backwards;
       animation-delay: calc(var(--bv-index, 0) * var(--bv-step, var(--stagger-step)));
+    }
+  }
+
+  /* Scroll-triggered entrance on narrow screens. Pair with <ScrollReveal>. */
+  /* Matches the homepage's min-[1100px] two-column split. */
+  @media (width < 1100px) {
+    .bv-reveal-narrow:not([data-inview]) {
+      animation-play-state: paused;
+    }
+    /* Scrolling sets the order, so no timed stagger. */
+    .bv-reveal-narrow {
+      animation-delay: 0s;
+    }
+  }
+  @media (scripting: none) {
+    .bv-reveal-narrow {
+      animation: none;
     }
   }
 }

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react"
 
 import { CaseStudyCard } from "@/components/case-study-card"
+import { ScrollReveal } from "@/components/scroll-reveal"
 import { caseStudies, isLive } from "@/lib/case-studies"
 
 export function CaseStudyList() {
@@ -9,7 +10,11 @@ export function CaseStudyList() {
       {caseStudies.map((study, index) => {
         const live = isLive(study)
         return (
-          <div key={study.slug} className="bv-focus-in bv-focus-drop" style={{ "--bv-index": index + 1 } as CSSProperties}>
+          <ScrollReveal
+            key={study.slug}
+            className="bv-focus-in bv-focus-sequence bv-reveal-narrow"
+            style={{ "--bv-index": index + 1 } as CSSProperties}
+          >
             <CaseStudyCard
               tags={study.tags}
               title={study.title}
@@ -20,7 +25,7 @@ export function CaseStudyList() {
               comingSoon={!live}
               backdrop={study.backdrop}
             />
-          </div>
+          </ScrollReveal>
         )
       })}
     </section>
