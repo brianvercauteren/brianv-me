@@ -47,7 +47,7 @@ export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySect
   )
 }
 
-export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
+export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStudyBlock; wide?: boolean }) {
   switch (block.type) {
     case "subheading":
       return <h3 className="pt-4 text-body">{block.text}</h3>
@@ -68,15 +68,31 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
           ))}
         </ul>
       )
+    case "outcomes":
+      return (
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-8 pt-2 min-[640px]:grid-cols-[repeat(2,minmax(0,1fr))]">
+          {block.items.map((item, index) => (
+            <li
+              key={index}
+              className={`flex flex-col gap-1.5 border-t border-border pt-4 ${REVEAL_ITEM}`}
+              style={itemIndex(index)}
+            >
+              <h3 className="font-sans text-body font-semibold text-foreground text-balance">{item.title}</h3>
+              <p className="text-small text-foreground-soft text-pretty">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      )
     case "image":
       return (
         <figure className="flex flex-col gap-3 py-4">
-          <MediaFrame media={block} sizes="(min-width: 1100px) 70vw, 100vw" />
+          <MediaFrame media={block} sizes={wide ? "(min-width: 80rem) 77rem, 100vw" : "(min-width: 1100px) 70vw, 100vw"} />
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )
     case "imagePair": {
       const [first, second] = block.items
+      const pairSizes = wide ? "(min-width: 80rem) 38rem, (min-width: 640px) 50vw, 100vw" : PAIR_SIZES
   const bothPortrait = isPortrait(first) && isPortrait(second)
   const hasLabels = Boolean(first.label || second.label)
   const pairStyle = {
@@ -97,10 +113,10 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
   poster={item.poster}
   width={item.width}
   height={item.height}
-  sizes={PAIR_SIZES}
+  sizes={pairSizes}
   />
   ) : (
-  <MediaFrame media={item} sizes={PAIR_SIZES} />
+  <MediaFrame media={item} sizes={pairSizes} />
   )
   return hasLabels ? (
   <div key={index} className={`row-span-2 grid grid-rows-subgrid gap-3 ${REVEAL_ITEM}`} style={itemIndex(index)}>
@@ -133,7 +149,12 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
                 className={`flex shrink-0 basis-3/4 snap-start flex-col gap-2 sm:basis-auto ${REVEAL_ITEM}`}
                 style={itemIndex(index)}
               >
-                <MediaFrame media={item} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 33vw, 75vw" />
+                <MediaFrame media={item} sizes={
+                    wide
+                      ? "(min-width: 80rem) 26rem, (min-width: 640px) 33vw, 75vw"
+                      : "(min-width: 1100px) 25vw, (min-width: 640px) 33vw, 75vw"
+                  }
+                />
                 {item.caption ? <p className="text-small text-muted-foreground text-pretty">{item.caption}</p> : null}
               </div>
             ))}
@@ -151,6 +172,7 @@ export function CaseStudyBlockContent({ block }: { block: CaseStudyBlock }) {
             width={block.width}
             height={block.height}
             stills={block.stills}
+            {...(wide ? { sizes: "(min-width: 80rem) 77rem, 100vw" } : {})}
           />
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>

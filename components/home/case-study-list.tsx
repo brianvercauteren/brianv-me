@@ -19,7 +19,7 @@ export function CaseStudyList() {
               tags={study.tags}
               title={study.title}
               description={study.cardDescription}
-              metrics={study.stats}
+              metrics={study.cardStats ?? study.stats}
               image={study.cardImage}
               href={live ? `/work/${study.slug}` : undefined}
               comingSoon={!live}

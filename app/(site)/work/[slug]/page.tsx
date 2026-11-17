@@ -2,7 +2,8 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound, redirect } from "next/navigation"
 import { Suspense, type CSSProperties } from "react"
-import { CaseStudySection } from "@/components/case-study/case-study-section"
+import { CaseStudyBlockContent, CaseStudySection } from "@/components/case-study/case-study-section"
+import { CaseStudySummary } from "@/components/case-study/case-study-summary"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
 import { NextCaseStudy } from "@/components/case-study/next-case-study"
 import { FocusHeadline } from "@/components/focus-headline"
@@ -101,27 +102,27 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
         </div>
 
         {study.stats.length > 0 ? (
-          <ScrollReveal as="dl" className="bv-reveal @container grid grid-cols-3">
+          <ScrollReveal as="dl" className="bv-reveal mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 min-[640px]:grid-cols-[repeat(2,minmax(0,1fr))] min-[1100px]:grid-cols-[repeat(4,minmax(0,1fr))]">
             {study.stats.map((stat, index) => (
               <div
                 key={`${index}-${stat.label}`}
-                className="bv-focus-in bv-reveal-item flex min-w-0 flex-col-reverse justify-end gap-1 border-l border-border px-3 first:border-l-0 first:pl-0"
+                className="bv-focus-in bv-reveal-item flex min-w-0 flex-col-reverse justify-end gap-2 border-t border-border pt-5"
                 style={{ "--bv-index": index + 1 } as CSSProperties}
               >
-                <dt className="text-tag uppercase tracking-(--eyebrow-tracking) text-muted-foreground">{stat.label}</dt>
-                <dd className="font-heading text-stat leading-tight text-primary">{stat.value}</dd>
+                <dt className="text-small text-foreground-soft text-pretty">{stat.label}</dt>
+                <dd className="font-heading text-heading leading-tight text-primary">{stat.value}</dd>
               </div>
             ))}
           </ScrollReveal>
         ) : null}
 
-        <ScrollReveal className="bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain flex flex-col gap-4">
-          {study.intro.map((paragraph, index) => (
-            <p key={index} className="max-w-prose text-foreground-soft text-pretty">
-              {paragraph}
-            </p>
-          ))}
-        </ScrollReveal>
+        {study.summary ? <CaseStudySummary summary={study.summary} /> : null}
+
+        {study.featured ? (
+          <ScrollReveal className="bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain mt-6">
+            <CaseStudyBlockContent block={study.featured} wide />
+          </ScrollReveal>
+        ) : null}
 
         <div className="grid grid-cols-[minmax(0,1fr)] gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[1100px]:gap-x-(--column-gap)">
           <aside className="hidden min-[1100px]:block">

@@ -8,14 +8,46 @@ export const wsjQuotePages: CaseStudy = {
   subhead:
     "I redesigned the stock pages nearly a million WSJ readers a month use to make money decisions, and built them from components every Dow Jones brand can share.",
   cardDescription: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
-  intro: [
-    "Most of the job was juggling: two brands, a design system migration still underway, a six-week MVP, an app redesign to stay in step with, and engineers building while I was still designing.",
-  ],
-  stats: [
+  cardStats: [
     { value: "10,000+", label: "pages live" },
-    { value: "6 wks", label: "MVP sprint" },
+    { value: "~1M", label: "monthly readers" },
     { value: "4", label: "Dow Jones brands" },
   ],
+  stats: [
+    { value: "~1M", label: "WSJ readers a month use these pages to make money decisions." },
+    { value: "10,000+", label: "Pages now run the redesigned overview, covering every US-traded stock." },
+    { value: "1 day", label: "To a clickable first prototype with Figma Make, down from about a month." },
+    { value: "4", label: "Dow Jones brands can pull the new charts and modules from one shared library." },
+  ],
+  summary: {
+    context:
+      "WSJ's quote pages serve **nearly a million readers a month** making money decisions. As **Lead Product Designer for Market Data**, I owned the component library every Dow Jones brand would pull from.",
+    problem:
+      "Data was **buried and breaking**: charts that looked broken, 404s straight from search, key stats hidden behind a mobile accordion. WSJ also trailed our other brands in search, and the MVP had **six weeks**.",
+    whatIDid:
+      "Instead of one template, I designed **a library of components each brand can theme**. AI got us moving: a **one-day Figma Make prototype** replaced wireframes, and chart prototypes I built with **Claude and Gemini** shaped the final charts.",
+    impact:
+      "The redesigned overview went live on **10,000+ pages**, every US-traded stock, **on the milestones I set**. **AI sped up the hand-off:** engineers built from my Figma Make prototype instead of waiting on final specs. The components are **ready for all four Dow Jones brands**.",
+  },
+  featured: {
+    type: "imagePair",
+    items: [
+      {
+        label: "Before",
+        src: "/work/wsj-quote-pages/cs1-problem-wsj-before-desktop.png",
+        width: 2880,
+        height: 1800,
+        alt: "Legacy WSJ quote page for Toyota's Tokyo listing, with a dark quote module and blue area chart above stacked news and data tables.",
+      },
+      {
+        label: "After",
+        src: "/work/wsj-quote-pages/cs1-outcomes-wsj-after-desktop.png",
+        width: 2880,
+        height: 1800,
+        alt: "Redesigned WSJ quote page for Toyota's U.S. listing, with price, tabs, a one-day chart and sidebar on one screen.",
+      },
+    ],
+  },
   facts: [
     { label: "Role", value: "Lead Product Designer, Market Data" },
     { label: "Team", value: "PM partner, WSJ design and engineering, Dow Jones accessibility" },
@@ -38,45 +70,26 @@ export const wsjQuotePages: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "WSJ's Market Data center is one of the most heavily trafficked data hubs in financial media. WSJ trusted me with its quote pages, where institutional investors, day traders and everyday readers make high-stakes financial decisions every day. By mid-October, after I'd left, the redesigned overview tab was live for every US-traded stock, more than 10,000 pages including over-the-counter listings, following the milestones I set: overview first, then subpages, then indices, ETFs, bonds, forex and crypto.",
+          text: "By mid-October, after I'd left, the redesigned overview was live for every US-traded stock.",
         },
         {
-          type: "list",
+          type: "outcomes",
           items: [
             {
-              lead: "Shipped on plan.",
-              text: "WSJ's design team, engineers and leadership said the rollout stayed on the milestones I'd set.",
+              title: "Shipped on plan",
+              text: "WSJ's design team, engineers and leadership said the rollout stayed on the milestones I set.",
             },
             {
-  lead: "AI sped up the hand-off.",
-  text: "Developers built the page's scaffolding from my Figma Make prototype instead of waiting on final specs, and many final chart decisions came from interactive chart prototypes I built with Claude and Gemini.",
+              title: "AI sped up the hand-off",
+              text: "Engineers built from my Figma Make prototype. Chart prototypes I built with Claude and Gemini shaped the final charts.",
             },
             {
-              lead: "Ready for every brand.",
-              text: "The new charts and modules live in the Market Data library. No other brand has used them yet, but any of them can pull a component and apply its own theme without a redesign.",
+              title: "Ready for every brand",
+              text: "The charts and modules live in the Market Data library. Any brand can apply its theme without a redesign.",
             },
             {
-              lead: "Built for the business goal.",
-              text: "Stable pages, a flatter structure and a mobile-first layout were designed to win back the search traffic WSJ was losing to our other brands. I left before results came in.",
-            },
-          ],
-        },
-        {
-          type: "imagePair",
-          items: [
-            {
-              label: "Before",
-              src: "/work/wsj-quote-pages/cs1-problem-wsj-before-desktop.png",
-              width: 2880,
-              height: 1800,
-              alt: "Legacy WSJ quote page for Toyota's Tokyo listing, with a dark quote module and blue area chart above stacked news and data tables.",
-            },
-            {
-              label: "After",
-              src: "/work/wsj-quote-pages/cs1-outcomes-wsj-after-desktop.png",
-              width: 2880,
-              height: 1800,
-              alt: "Redesigned WSJ quote page for Toyota's U.S. listing, with price, tabs, a one-day chart and sidebar on one screen.",
+              title: "Built to win back search",
+              text: "Stable, flatter, mobile-first pages, aimed at the search traffic WSJ was losing. I left before results came in.",
             },
           ],
         },
@@ -227,7 +240,7 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
       { type: "subheading", text: "A working prototype instead of wireframes" },
       {
         type: "paragraph",
-        text: "We had a few ideas for WSJ, so I used Figma Make to get a mobile-web-first v0 in front of the team fast. It got us past the blank canvas and straight into talking about scope.",
+        text: "We had a few ideas for WSJ, so I used Figma Make to get a mobile-web-first v0 in front of the team fast. It got us past the blank canvas and straight into talking about scope. It was rough, but real visuals and behavior let us scope the page much better.",
       },
       {
         type: "paragraph",

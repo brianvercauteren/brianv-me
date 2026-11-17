@@ -9,7 +9,6 @@ export const swingtraderApp: CaseStudy = {
   subhead: "",
   cardDescription:
     "Two designers left two hard-coded files. I redesigned the app, cut it to an MVP, and rebuilt it on one library.",
-  intro: [],
   stats: [
     { value: "3 mos", label: "MVP prototype" },
     { value: "2 → 1", label: "Files unified" },

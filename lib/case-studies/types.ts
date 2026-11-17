@@ -20,6 +20,8 @@ export type CaseStudyBlock =
   | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { lead?: string; text: string }[] }
+  /** Outcomes grid: best with 2 or 4 items. An odd last item sits alone in the left column. */
+  | { type: "outcomes"; items: { title: string; text: string }[] }
   | ({ type: "image"; caption?: string; tag?: string } & CaseStudyMedia)
   | {
       type: "imagePair"
@@ -49,6 +51,8 @@ export type CaseStudyBlock =
       goal?: string
     }
 
+export type CaseStudyFeaturedBlock = Extract<CaseStudyBlock, { type: "image" | "imagePair" | "imageRow" | "video" }>
+
 export type CaseStudySection = {
   id: string
   eyebrow: string
@@ -64,8 +68,13 @@ export type CaseStudy = {
   tags: string[]
   subhead: string
   cardDescription: string
-  intro: string[]
   stats: CaseStudyMetric[]
+  /** Short stats for the homepage card. Falls back to `stats` when missing. */
+  cardStats?: CaseStudyMetric[]
+  /** The short version: four cards under the stats. Wrap key phrases in **double asterisks** to bold them. */
+  summary?: { context: string; problem: string; whatIDid: string; impact: string }
+  /** Optional full-width visual under the short version. Use it only for what the hero can't show: a contrast (before/after), the system across brands, a sequence, or a working prototype. Leave it out if it would repeat the hero. */
+  featured?: CaseStudyFeaturedBlock
   facts: { label: string; value: string }[]
   heroImage?: { src: string; alt: string }
   cardImage?: { src: string; alt: string }
