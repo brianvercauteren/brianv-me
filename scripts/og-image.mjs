@@ -56,7 +56,7 @@ const html = `<!doctype html>
     font-family: "Instrument Sans", "Instrument Sans Variable", sans-serif;
   }
   .eyebrow {
-    font-size: 22px; font-weight: ${weight("semibold")};
+    font-size: 30px; font-weight: ${weight("semibold")};
     letter-spacing: 0.14em; text-transform: uppercase;
     color: ${color("muted-foreground")};
   }
@@ -67,7 +67,7 @@ const html = `<!doctype html>
     font-size: 88px; line-height: 1.04; letter-spacing: -0.01em;
     max-width: 960px; text-wrap: balance;
   }
-  .url { font-size: 24px; font-weight: ${weight("semibold")}; color: ${color("primary")}; }
+  .url { font-size: 32px; font-weight: ${weight("semibold")}; color: ${color("primary")}; }
 </style></head>
 <body>
   <div class="eyebrow">Brian Vercauteren</div>
