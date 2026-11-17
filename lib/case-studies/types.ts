@@ -49,6 +49,8 @@ export type CaseStudyBlock =
       goal?: string
     }
 
+export type CaseStudyFeaturedBlock = Extract<CaseStudyBlock, { type: "image" | "imagePair" | "imageRow" | "video" }>
+
 export type CaseStudySection = {
   id: string
   eyebrow: string
@@ -70,6 +72,8 @@ export type CaseStudy = {
   cardStats?: CaseStudyMetric[]
   /** The short version: four cards under the stats. Wrap key phrases in **double asterisks** to bold them. */
   summary?: { context: string; problem: string; whatIDid: string; impact: string }
+  /** Optional full-width visual under the short version. Use it only for what the hero can't show: a contrast (before/after), the system across brands, a sequence, or a working prototype. Leave it out if it would repeat the hero. */
+  featured?: CaseStudyFeaturedBlock
   facts: { label: string; value: string }[]
   heroImage?: { src: string; alt: string }
   cardImage?: { src: string; alt: string }

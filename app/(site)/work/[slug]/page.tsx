@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import { notFound, redirect } from "next/navigation"
 import { Suspense, type CSSProperties } from "react"
-import { CaseStudySection } from "@/components/case-study/case-study-section"
+import { CaseStudyBlockContent, CaseStudySection } from "@/components/case-study/case-study-section"
 import { CaseStudySummary } from "@/components/case-study/case-study-summary"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
 import { NextCaseStudy } from "@/components/case-study/next-case-study"
@@ -117,6 +117,12 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
         ) : null}
 
         {study.summary ? <CaseStudySummary summary={study.summary} /> : null}
+
+        {study.featured ? (
+          <ScrollReveal className="bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain mt-6">
+            <CaseStudyBlockContent block={study.featured} wide />
+          </ScrollReveal>
+        ) : null}
 
         <ScrollReveal className="bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain flex flex-col gap-4">
           {study.intro.map((paragraph, index) => (

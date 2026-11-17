@@ -32,6 +32,25 @@ export const wsjQuotePages: CaseStudy = {
     impact:
       "The redesigned overview went live on **10,000+ pages**, every US-traded stock, **on the milestones I set**. **AI sped up the hand-off:** engineers built from my Figma Make prototype instead of waiting on final specs. The components are **ready for all four Dow Jones brands**.",
   },
+  featured: {
+    type: "imagePair",
+    items: [
+      {
+        label: "Before",
+        src: "/work/wsj-quote-pages/cs1-problem-wsj-before-desktop.png",
+        width: 2880,
+        height: 1800,
+        alt: "Legacy WSJ quote page for Toyota's Tokyo listing, with a dark quote module and blue area chart above stacked news and data tables.",
+      },
+      {
+        label: "After",
+        src: "/work/wsj-quote-pages/cs1-outcomes-wsj-after-desktop.png",
+        width: 2880,
+        height: 1800,
+        alt: "Redesigned WSJ quote page for Toyota's U.S. listing, with price, tabs, a one-day chart and sidebar on one screen.",
+      },
+    ],
+  },
   facts: [
     { label: "Role", value: "Lead Product Designer, Market Data" },
     { label: "Team", value: "PM partner, WSJ design and engineering, Dow Jones accessibility" },
@@ -74,25 +93,6 @@ export const wsjQuotePages: CaseStudy = {
             {
               lead: "Built for the business goal.",
               text: "Stable pages, a flatter structure and a mobile-first layout were designed to win back the search traffic WSJ was losing to our other brands. I left before results came in.",
-            },
-          ],
-        },
-        {
-          type: "imagePair",
-          items: [
-            {
-              label: "Before",
-              src: "/work/wsj-quote-pages/cs1-problem-wsj-before-desktop.png",
-              width: 2880,
-              height: 1800,
-              alt: "Legacy WSJ quote page for Toyota's Tokyo listing, with a dark quote module and blue area chart above stacked news and data tables.",
-            },
-            {
-              label: "After",
-              src: "/work/wsj-quote-pages/cs1-outcomes-wsj-after-desktop.png",
-              width: 2880,
-              height: 1800,
-              alt: "Redesigned WSJ quote page for Toyota's U.S. listing, with price, tabs, a one-day chart and sidebar on one screen.",
             },
           ],
         },
