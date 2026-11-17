@@ -26,10 +26,12 @@ export const lightboxMediaClass =
 // The space media can fill. Below 1100px the close button sits above the
 // media, so it takes height; from 1100px it sits beside it, so it takes width.
 // On phones the close button goes at the top because mobile Safari's floating
-// toolbar covers the bottom of the screen, and no viewport unit leaves room
-// for it. Touch screens below 1100px also keep a band clear above that toolbar.
+// toolbar covers the bottom of the screen. iOS 26 Safari reports the whole
+// screen as the viewport (100svh), yet starts fixed layers below the status
+// bar and draws its toolbar on top, hiding about 150px at the bottom. Touch
+// screens below 1100px keep that band clear so the media is always in full view.
 const lightboxSpace =
-  "[--lightbox-toolbar:0px] max-[1099px]:pointer-coarse:[--lightbox-toolbar:calc(var(--spacing)*16)] [--lightbox-width:calc(100vw-var(--gutter)*2)] [--lightbox-height:calc(100svh-var(--gutter)*2-var(--spacing)*14-var(--lightbox-toolbar))] min-[1100px]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] min-[1100px]:[--lightbox-height:calc(100svh-var(--gutter)*2)]"
+  "[--lightbox-toolbar:0px] max-[1099px]:pointer-coarse:[--lightbox-toolbar:calc(var(--spacing)*36)] [--lightbox-width:calc(100vw-var(--gutter)*2)] [--lightbox-height:calc(100svh-var(--gutter)*2-var(--spacing)*14-var(--lightbox-toolbar))] min-[1100px]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] min-[1100px]:[--lightbox-height:calc(100svh-var(--gutter)*2)]"
 
 export function LightboxContent({
   title,
