@@ -48,8 +48,8 @@ export const wsjQuotePages: CaseStudy = {
               text: "WSJ's design team, engineers and leadership said the rollout stayed on the milestones I'd set.",
             },
             {
-              lead: "A faster start for engineering.",
-              text: "Developers built the page's scaffolding from my prototype instead of waiting on final specs.",
+  lead: "AI sped up the hand-off.",
+  text: "Developers built the page's scaffolding from my Figma Make prototype instead of waiting on final specs, and many final chart decisions came from interactive chart prototypes I built with Claude and Gemini.",
             },
             {
               lead: "Ready for every brand.",
