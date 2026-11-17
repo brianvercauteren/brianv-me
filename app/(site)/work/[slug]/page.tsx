@@ -101,7 +101,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
         </div>
 
         {study.stats.length > 0 ? (
-          <ScrollReveal as="dl" className="bv-reveal mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 sm:grid-cols-[repeat(2,minmax(0,1fr))] min-[1100px]:grid-cols-[repeat(4,minmax(0,1fr))]">
+          <ScrollReveal as="dl" className="bv-reveal mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 min-[640px]:grid-cols-[repeat(2,minmax(0,1fr))] min-[1100px]:grid-cols-[repeat(4,minmax(0,1fr))]">
             {study.stats.map((stat, index) => (
               <div
                 key={`${index}-${stat.label}`}
