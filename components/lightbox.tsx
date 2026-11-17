@@ -23,10 +23,13 @@ export function lightboxMediaStyle(width: number, height: number) {
 export const lightboxMediaClass =
   "aspect-(--media-ratio) h-auto w-[min(var(--lightbox-width),var(--lightbox-height)*var(--media-ratio),var(--media-width))]"
 
-// The space media can fill. Below 1100px the close button sits under the
+// The space media can fill. Below 1100px the close button sits above the
 // media, so it takes height; from 1100px it sits beside it, so it takes width.
+// On phones the close button goes at the top because mobile Safari's floating
+// toolbar covers the bottom of the screen, and no viewport unit leaves room
+// for it. Touch screens below 1100px also keep a band clear above that toolbar.
 const lightboxSpace =
-  "[--lightbox-width:calc(100vw-var(--gutter)*2)] [--lightbox-height:calc(100svh-var(--gutter)*2-var(--spacing)*14)] min-[1100px]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] min-[1100px]:[--lightbox-height:calc(100svh-var(--gutter)*2)]"
+  "[--lightbox-toolbar:0px] max-[1099px]:pointer-coarse:[--lightbox-toolbar:calc(var(--spacing)*16)] [--lightbox-width:calc(100vw-var(--gutter)*2)] [--lightbox-height:calc(100svh-var(--gutter)*2-var(--spacing)*14-var(--lightbox-toolbar))] min-[1100px]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] min-[1100px]:[--lightbox-height:calc(100svh-var(--gutter)*2)]"
 
 export function LightboxContent({
   title,
@@ -41,19 +44,21 @@ export function LightboxContent({
   return (
     <Dialog.Portal>
       <Dialog.Backdrop className="fixed inset-0 z-50 bg-foreground/10 transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs" />
-      <Dialog.Viewport className="fixed inset-0 z-50 flex items-center justify-center p-(--gutter)">
+      <Dialog.Viewport
+        className={`${lightboxSpace} fixed inset-0 z-50 flex items-center justify-center p-(--gutter) pb-[calc(var(--gutter)+var(--lightbox-toolbar))]`}
+      >
         <Dialog.Popup
-          className={`${lightboxSpace} flex max-h-full max-w-full flex-col items-end gap-3 outline-none transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0 min-[1100px]:flex-row min-[1100px]:items-start`}
+          className="flex max-h-full max-w-full flex-col items-end gap-3 outline-none transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0 min-[1100px]:flex-row min-[1100px]:items-start"
         >
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
-          {children}
           <Dialog.Close
             data-hidden={closeHidden || undefined}
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground outline-none transition-opacity duration-(--duration-180) focus-visible:ring-3 focus-visible:ring-ring/50 data-hidden:pointer-events-none data-hidden:opacity-0"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground outline-none transition-opacity duration-(--duration-180) focus-visible:ring-3 focus-visible:ring-ring/50 data-hidden:pointer-events-none data-hidden:opacity-0 min-[1100px]:order-last"
           >
             <X className="size-4" aria-hidden="true" />
             Close
           </Dialog.Close>
+          {children}
         </Dialog.Popup>
       </Dialog.Viewport>
     </Dialog.Portal>
