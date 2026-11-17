@@ -47,10 +47,37 @@ export const ibdFoundations: CaseStudy = {
   cardDescription:
     "Sprints, design QA and tokens that brought IBD into Dow Jones's shared system, so the next designer starts ahead.",
   stats: [
+    { value: "3+ yrs", label: "Of two-week design sprints in Jira, with a groomed backlog and a pace we could sustain." },
+    {
+      value: "85%+",
+      label: "Less time to a working prototype on IBD's new theme: about two months, after a redesign on the old kit ran over a year.",
+    },
+    { value: "180+", label: "IBD tokens mapped into the Dow Jones system, each color with a light and a dark value." },
+    { value: "10–20", label: "Design requests groomed each week in one backlog, not passed along by word of mouth." },
+  ],
+  cardStats: [
     { value: "3+ yrs", label: "design sprints" },
     { value: "85%+", label: "less time to a prototype" },
     { value: "180+", label: "IBD tokens mapped" },
   ],
+  summary: {
+    context:
+      "IBD began as a newspaper, and **its design processes were still print-era**. On a team of **2–\u20603 designers**, I took on **design ops** alongside my product design role: how requests came in, how builds got checked, and what components were made of.",
+    problem:
+      "Requests arrived **by word of mouth**, files lived wherever their designer left them, and QA checked whether pages worked, **not whether they matched the design**. With **no design system**, a change never cascaded, and every designer started from scratch.",
+    whatIDid:
+      "I made design work **visible in Jira sprints**, added **design acceptance testing (DAT)** before each release, then fixed the drift at its source: with Dow Jones's design ops team, I **defined IBD's tokens from scratch** and mapped them into the global design system.",
+    impact:
+      "IBD became **a theme in the Dow Jones design system** alongside WSJ, MarketWatch and Barron's, with **a light and a dark value for every color**. A stalled redesign that ran over a year became **a working prototype in about two months**. DAT's track record got me **trusted with the WSJ app's release**.",
+  },
+  featured: {
+    type: "image",
+    caption: "One Watchlists modal in three brand themes, light and dark: the Dow Jones base theme, IBD and WSJ.",
+    src: "/work/ibd-foundations/cs2-payoff-modal-brands.png",
+    width: 2880,
+    height: 1800,
+    alt: "The same Watchlists modal in the Dow Jones base theme (teal), the default every brand themes on top of, and in the IBD (navy) and WSJ (black) themes, in light and dark, each showing the error \"This name already exists.\"",
+  },
   facts: [
     { label: "Role", value: "Senior UX Designer, then Product Designer; design ops alongside" },
     { label: "Team", value: "2–3 designers, 3–4 PMs, 2 business analysts" },
@@ -73,38 +100,26 @@ export const ibdFoundations: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "From late 2020 to 2024, I ran my design work in two-week sprints in Jira, until the Dow Jones integration changed how we worked. Design stopped being a game of telephone. It became work with a backlog, a pace and a quality gate.",
+          text: "Design stopped being a game of telephone and became work with a backlog, a pace and a quality gate.",
         },
         {
-          type: "list",
+          type: "outcomes",
           items: [
             {
-              lead: "A year became two months.",
-              text: "A redesign of IBD's article pages on the old kit ran over a year and stalled. Years later, on IBD's Figma theme, a colleague had a working prototype in about two months.",
+              title: "A year became two months",
+              text: "A redesign on the old kit ran over a year and stalled. On IBD's Figma theme, a colleague had a working prototype in about two months.",
             },
             {
-              lead: "Evidence over telephone.",
-              text: "When PMs or leadership asked about my bandwidth, I pointed them to the board: my capacity and current priorities, in one place.",
+              title: "A design gate before release",
+              text: "DAT caught font, value and interaction drift before it shipped. Its track record is why leadership had me run it on the WSJ app.",
             },
             {
-              lead: "A design gate before release.",
-              text: "The other designers and I made design acceptance testing (DAT) part of QA, and it caught font, value and interaction drift before it shipped.",
-            },
-            {
-              lead: "Trusted beyond IBD.",
-              text: "That track record is why leadership had me run DAT on the WSJ app before its market data redesign shipped.",
-            },
-            {
-              lead: "A seat at the table.",
+              title: "A seat at the table",
               text: "IBD became a theme in the Dow Jones global design system, alongside WSJ, MarketWatch and Barron's.",
             },
             {
-              lead: "Ready for agents.",
+              title: "Ready for agents",
               text: "Tokens made IBD's design values machine-readable, so I could point Claude Code at the library and switch on the IBD theme.",
-            },
-            {
-              lead: "Shared language.",
-              text: "I led the product team's first design principles, chosen by the team's own vote.",
             },
           ],
         },
@@ -350,13 +365,6 @@ export const ibdFoundations: CaseStudy = {
         {
           type: "paragraph",
           text: "Nobody picked it up again until a colleague took it over in 2026. This time, IBD's brand theme was set up in Figma. Her working prototype took about two months, much of it spent aligning the team on design direction.",
-        },
-        {
-          type: "image",
-          src: "/work/ibd-foundations/cs2-payoff-modal-brands.png",
-          width: 2880,
-          height: 1800,
-          alt: "The same Watchlists modal in the Dow Jones base theme (teal), the default every brand themes on top of, and in the IBD (navy) and WSJ (black) themes, in light and dark, each showing the error \"This name already exists.\"",
         },
 
         { type: "subheading", text: "The rest of the toolkit" },
