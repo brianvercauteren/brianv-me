@@ -32,7 +32,7 @@ type Swing = {
 
 type Sample = { x: number; y: number; t: number }
 
-type Physics = { stiffness: number; damping: number; maxAngle: number; push: number }
+type Physics = { stiffness: number; damping: number; maxAngle: number; push: number; sway: number }
 
 function readPhysics(element: Element): Physics {
   const style = getComputedStyle(element)
@@ -42,6 +42,7 @@ function readPhysics(element: Element): Physics {
     damping: read("--pendulum-damping"),
     maxAngle: (read("--pendulum-max-angle") * Math.PI) / 180,
     push: read("--pendulum-push"),
+    sway: read("--pin-in-sway"),
   }
 }
 
@@ -51,10 +52,11 @@ type PendulumBoardProps = React.ComponentPropsWithoutRef<"section">
  * The About board's section. Every .bv-pendulum inside it hangs from its pin
  * as a damped pendulum: a cursor passing over it, or a finger tapping or
  * swiping it, pushes it by the pointer's real speed and direction, and harder
- * the further from the pin it lands. One animation loop serves the whole
- * board. It runs only while something swings, and stops when everything
- * settles or the board leaves the screen. Under reduced motion every print
- * hangs still. Listeners are passive and never stop a click.
+ * the further from the pin it lands. As each pin pops in during the pin-in
+ * entrance, its print gets a small landing sway. One animation loop serves
+ * the whole board. It runs only while something swings, and stops when
+ * everything settles or the board leaves the screen. Under reduced motion
+ * every print hangs still. Listeners are passive and never stop a click.
  */
 export function PendulumBoard({ children, ...props }: PendulumBoardProps) {
   const ref = React.useRef<HTMLElement>(null)
@@ -270,6 +272,17 @@ export function PendulumBoard({ children, ...props }: PendulumBoardProps) {
       kick(print, swing, side * physics.push * TAP_NUDGE * depth)
     }
 
+    // Landing sway: when a pin's pop (CSS, so the timing stays in CSS) ends,
+    // its print gets a small push, alternating direction in board order. The
+    // pendulum settles it like any other swing.
+    const onPinLanded = (event: AnimationEvent) => {
+      if (event.animationName !== "bv-pin-pop" || !(event.target instanceof Element)) return
+      const print = event.target.parentElement?.querySelector<HTMLElement>(":scope > .bv-pendulum")
+      if (!print) return
+      const order = Array.prototype.indexOf.call(board.querySelectorAll(".bv-pendulum"), print)
+      kick(print, swingFor(print), (order % 2 === 0 ? 1 : -1) * physics.sway)
+    }
+
     const forget = (event: PointerEvent) => {
       samples.delete(event.pointerId)
       taps.delete(event.pointerId)
@@ -287,6 +300,7 @@ export function PendulumBoard({ children, ...props }: PendulumBoardProps) {
     board.addEventListener("pointerup", onUp, passive)
     board.addEventListener("pointercancel", forget, passive)
     board.addEventListener("pointerleave", forget, passive)
+    board.addEventListener("animationend", onPinLanded)
 
     return () => {
       observer.disconnect()
@@ -295,6 +309,7 @@ export function PendulumBoard({ children, ...props }: PendulumBoardProps) {
       board.removeEventListener("pointerup", onUp)
       board.removeEventListener("pointercancel", forget)
       board.removeEventListener("pointerleave", forget)
+      board.removeEventListener("animationend", onPinLanded)
       stop()
     }
   }, [reducedMotion])
