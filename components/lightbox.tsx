@@ -23,10 +23,11 @@ export function lightboxMediaStyle(width: number, height: number) {
 export const lightboxMediaClass =
   "aspect-(--media-ratio) h-auto w-[min(var(--lightbox-width),var(--lightbox-height)*var(--media-ratio),var(--media-width))]"
 
-// The space media can fill. Below 1100px the close button sits above the
-// media, so it takes height; from 1100px it sits beside it, so it takes width.
-// On phones the close button goes at the top because mobile Safari's floating
-// toolbar covers the bottom of the screen. iOS 26 Safari reports the whole
+// The space media can fill. Below 1100px the close button sits below the
+// media, centered, so it takes height; from 1100px it sits beside it, so it
+// takes width. On phones the toolbar band below keeps the close button clear
+// of mobile Safari's floating toolbar, which covers the bottom of the screen.
+// iOS 26 Safari reports the whole
 // screen as the viewport (100svh), yet starts fixed layers below the status
 // bar and draws its toolbar on top, hiding about 150px at the bottom. Touch
 // screens below 1100px keep that band clear so the media is always in full view.
@@ -54,12 +55,12 @@ export function LightboxContent({
         className={`${lightboxSpace} fixed inset-0 z-50 flex items-center justify-center p-(--gutter) pb-[calc(var(--gutter)+var(--lightbox-toolbar))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:pt-[calc(var(--spacing)*6+env(safe-area-inset-top))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:pb-[calc(var(--spacing)*6+env(safe-area-inset-bottom))]`}
       >
         <Dialog.Popup
-          className="flex max-h-full max-w-full flex-col items-end gap-3 outline-none transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0 min-[1100px]:flex-row min-[1100px]:items-start [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:flex-row [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:items-start"
+          className="flex max-h-full max-w-full flex-col items-center gap-3 outline-none transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0 min-[1100px]:flex-row min-[1100px]:items-start [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:flex-row [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:items-start"
         >
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
           <Dialog.Close
             data-hidden={closeHidden || undefined}
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground outline-none transition-opacity duration-(--duration-180) focus-visible:ring-3 focus-visible:ring-ring/50 data-hidden:pointer-events-none data-hidden:opacity-0 min-[1100px]:order-last [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:order-last"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground outline-none transition-opacity duration-(--duration-180) focus-visible:ring-3 focus-visible:ring-ring/50 data-hidden:pointer-events-none data-hidden:opacity-0 order-last"
           >
             <X className="size-4" aria-hidden="true" />
             Close
