@@ -1,5 +1,13 @@
 import { AboutBoard } from "@/components/about/about-board"
 import { AboutIntro } from "@/components/about/about-intro"
+import { pageMetadata } from "@/lib/metadata"
+
+export const metadata = pageMetadata({
+  title: "About",
+  description:
+    "Brian Vercauteren is a product designer from Charlotte, North Carolina, living in San Francisco. Away from the screen: tennis, singing and travel.",
+  path: "/about",
+})
 
 export default function AboutPage() {
   return (

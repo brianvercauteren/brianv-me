@@ -1,5 +1,13 @@
+import { pageMetadata, siteName } from "@/lib/metadata"
+import { homeDescription } from "@/lib/site"
 import { HomeIntro } from "@/components/home/home-intro"
 import { CaseStudyList } from "@/components/home/case-study-list"
+
+export const metadata = pageMetadata({
+  title: { absolute: `${siteName} · Product Designer` },
+  description: homeDescription,
+  path: "/",
+})
 
 export default function Home() {
   return (

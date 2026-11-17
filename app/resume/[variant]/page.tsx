@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: ResumePageProps): Promise<Met
   const resume = getResume(variant)
   if (!resume) return {}
   // Becomes the PDF's title.
-  return { title: `${resume.name} · Resume`, robots: { index: false } }
+  return { title: { absolute: `${resume.name} · Resume` }, robots: { index: false } }
 }
 
 export default function ResumePage({ params }: ResumePageProps) {

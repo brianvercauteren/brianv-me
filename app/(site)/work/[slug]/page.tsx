@@ -10,6 +10,7 @@ import { FocusHeadline } from "@/components/focus-headline"
 import { MobileMenuPageSections } from "@/components/mobile-menu"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { Badge } from "@/components/ui/badge"
+import { pageMetadata } from "@/lib/metadata"
 import { getCaseStudy, getNextCaseStudy, isLive, liveCaseStudies } from "@/lib/case-studies"
 
 type CaseStudyPageProps = {
@@ -24,7 +25,11 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   const { slug } = await params
   const study = getCaseStudy(slug)
   if (!study) return {}
-  return { title: `${study.title} · Brian Vercauteren` }
+  return pageMetadata({
+    title: study.title,
+    description: study.cardDescription,
+    path: `/work/${study.slug}`,
+  })
 }
 
 export default function CaseStudyPage({ params }: CaseStudyPageProps) {

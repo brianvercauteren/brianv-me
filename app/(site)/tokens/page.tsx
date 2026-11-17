@@ -8,7 +8,7 @@ import { StepsSample } from "@/components/tokens/steps-sample"
 import { InverseSample } from "@/components/tokens/inverse-sample"
 
 export const metadata: Metadata = {
-  title: "Tokens · Brian Vercauteren",
+  title: "Tokens",
   description: "Render check for the design token system.",
   robots: { index: false },
 }
