@@ -26,9 +26,6 @@ const extraCss = option("--css")
 
 const root = resolve(import.meta.dirname, "..")
 const output = resolve(root, "public/og-image.png")
-// Real work, not mockups: the WSJ quote page on mobile and desktop. The case
-// study card image is cropped to bleed off the right and bottom edges.
-const screens = resolve(root, "public/work/wsj-quote-pages/cs1-card-thumb.png")
 
 const fail = (message) => {
   console.error(`\n${message}\n`)
@@ -43,8 +40,7 @@ const token = (value) => value.replace(/^\{(.+)\}$/, (_, path) => lookup(path))
 const color = (name) => token(semantic.color[name].$value)
 const weight = (name) => primitives.fontWeight[name].$value
 
-const headline = "Clear design for products that can’t be simple."
-const subline = "Product designer for The Wall Street Journal, MarketWatch, Barron’s and Investor’s Business Daily"
+const headline = "Clear design for products that can’t always be simple."
 
 const html = `<!doctype html>
 <html><head>
@@ -53,17 +49,14 @@ const html = `<!doctype html>
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    position: relative;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 80px 96px;
     background: ${color("background")};
     color: ${color("foreground")};
     font-family: "Instrument Sans", "Instrument Sans Variable", sans-serif;
   }
-  .text {
-    position: absolute; left: 64px; top: 0; bottom: 0; width: 430px;
-    display: flex; flex-direction: column; justify-content: center; gap: 28px;
-  }
   .eyebrow {
-    font-size: 20px; font-weight: ${weight("semibold")};
+    font-size: 22px; font-weight: ${weight("semibold")};
     letter-spacing: 0.14em; text-transform: uppercase;
     color: ${color("muted-foreground")};
   }
@@ -71,21 +64,15 @@ const html = `<!doctype html>
     font-family: "Fraunces", "Fraunces Variable", serif;
     font-variation-settings: "SOFT" 100, "WONK" 1;
     font-weight: ${weight("medium")};
-    font-size: 56px; line-height: 1.05; letter-spacing: -0.01em;
-    text-wrap: balance;
+    font-size: 88px; line-height: 1.04; letter-spacing: -0.01em;
+    max-width: 960px; text-wrap: balance;
   }
-  p { font-size: 21px; line-height: 1.4; color: ${color("foreground-soft")}; text-wrap: pretty; }
-  .url { font-size: 20px; font-weight: ${weight("semibold")}; color: ${color("primary")}; }
-  img { position: absolute; right: 0; bottom: 0; height: 540px; width: auto; }
+  .url { font-size: 24px; font-weight: ${weight("semibold")}; color: ${color("primary")}; }
 </style></head>
 <body>
-  <div class="text">
-    <div class="eyebrow">Brian Vercauteren</div>
-    <h1>${headline}</h1>
-    <p>${subline}</p>
-    <div class="url">brianv.me</div>
-  </div>
-  <img src="data:image/png;base64,${(await readFile(screens)).toString("base64")}" alt="">
+  <div class="eyebrow">Brian Vercauteren</div>
+  <h1>${headline}</h1>
+  <div class="url">brianv.me</div>
 </body></html>`
 
 const browser = await chromium

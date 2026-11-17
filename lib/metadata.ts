@@ -7,7 +7,7 @@ export const shareImage = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "Brian Vercauteren, product designer: \u201cClear design for products that can\u2019t be simple.\u201d Shown with his redesigned Wall Street Journal stock quote page on mobile and desktop.",
+  alt: "Brian Vercauteren: \u201cClear design for products that can\u2019t always be simple.\u201d",
 }
 
 type PageMetadata = {
