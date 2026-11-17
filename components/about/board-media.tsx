@@ -20,38 +20,6 @@ function useLeftView(ref: React.RefObject<Element | null>, onLeave: () => void) 
   }, [ref])
 }
 
-type BoardVideoProps = {
-  src: string
-  poster: string
-  width: number
-  height: number
-  label: string
-}
-
-/**
- * A video that plays in place with the browser's own controls. Nothing plays
- * until the visitor presses play, and it pauses when it scrolls out of view.
- */
-export function BoardVideo({ src, poster, width, height, label }: BoardVideoProps) {
-  const ref = React.useRef<HTMLVideoElement>(null)
-  useLeftView(ref, () => ref.current?.pause())
-
-  return (
-    <video
-      ref={ref}
-      src={src}
-      poster={poster}
-      width={width}
-      height={height}
-      controls
-      playsInline
-      preload="none"
-      aria-label={label}
-      className="block h-auto w-full"
-    />
-  )
-}
-
 // The parts of Spotify's iFrame API this page uses.
 // https://developer.spotify.com/documentation/embeds/references/iframe-api
 type SpotifyController = { pause: () => void; destroy: () => void }

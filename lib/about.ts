@@ -27,6 +27,8 @@ export type BoardItem = {
   height?: number
   // Video items only: the still shown before the video plays.
   poster?: string
+  // Video items only: a short name for the play button, e.g. "Play video: Brian singing at Martuni's".
+  label?: string
   // Audio items only: the address of an embedded player.
   embedUrl?: string
   // Audio items only: the player's name for screen readers.
@@ -97,6 +99,7 @@ export const boardItems: BoardItem[] = [
     aspect: "9/16",
     src: "/about/about-martunis.mp4",
     poster: "/about/about-martunis-poster.jpg",
+    label: "Brian singing at Martuni's",
     width: 720,
     height: 1280,
     colStart: 1,

@@ -1,8 +1,11 @@
 import Image from "next/image"
 import type { ReactNode } from "react"
+import { Play } from "lucide-react"
 
-import { BoardVideo, SpotifyPlayer } from "@/components/about/board-media"
+import { SpotifyPlayer } from "@/components/about/board-media"
 import { PendulumBoard } from "@/components/about/pendulum-board"
+import { MediaLightbox } from "@/components/case-study/media-lightbox"
+import { Lightbox, LightboxContent, LightboxTrigger, LightboxVideo } from "@/components/lightbox"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { boardItems, type BoardAspect, type BoardColumn, type BoardItem } from "@/lib/about"
 import { cn } from "@/lib/utils"
@@ -87,6 +90,20 @@ function Pinned({ children }: { children: ReactNode }) {
 
 const printClass = "bv-pendulum relative rounded-(--radius-print) bg-card p-2 shadow-raised"
 
+// The photo inside a print opens the lightbox. A tap opens it; a cursor
+// passing over still swings the print (taps on buttons never nudge it).
+const printTriggerClass =
+  "relative block w-full overflow-hidden outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+
+function Gloss() {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 bg-linear-to-br from-(--shadow-highlight)/25 to-transparent to-50%"
+    />
+  )
+}
+
 function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "note") {
     return (
@@ -116,20 +133,24 @@ function BoardEntry({ item }: { item: BoardItem }) {
     return (
       <Pinned>
         <figure className={cn(printClass, "p-3 pb-4")}>
-          <div className="relative overflow-hidden">
+          <MediaLightbox
+            src={item.src}
+            width={item.width}
+            height={item.height}
+            alt={item.alt}
+            sizes={imageSizes(item)}
+            triggerClassName={cn(printTriggerClass, "cursor-zoom-in")}
+          >
             <Image
               src={item.src}
               width={item.width}
               height={item.height}
               sizes={imageSizes(item)}
-              alt={item.alt}
+              alt=""
               className="h-auto w-full"
             />
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-linear-to-br from-(--shadow-highlight)/25 to-transparent to-50%"
-            />
-          </div>
+            <Gloss />
+          </MediaLightbox>
           <figcaption className="px-1 pt-3 text-center text-small text-balance text-foreground-soft">
             {item.caption}
           </figcaption>
@@ -143,20 +164,24 @@ function BoardEntry({ item }: { item: BoardItem }) {
       <figure className="flex flex-col gap-3">
         <Pinned>
           <div className={printClass}>
-            <div className={cn("relative overflow-hidden", item.crop && cropClass[item.crop])}>
+            <MediaLightbox
+              src={item.src}
+              width={item.width}
+              height={item.height}
+              alt={item.alt}
+              sizes={imageSizes(item)}
+              triggerClassName={cn(printTriggerClass, "cursor-zoom-in", item.crop && cropClass[item.crop])}
+            >
               <Image
                 src={item.src}
                 width={item.width}
                 height={item.height}
                 sizes={imageSizes(item)}
-                alt={item.alt}
+                alt=""
                 className={cn("h-auto w-full", item.crop && "sm:h-full sm:object-cover")}
               />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-linear-to-br from-(--shadow-highlight)/25 to-transparent to-50%"
-              />
-            </div>
+              <Gloss />
+            </MediaLightbox>
           </div>
         </Pinned>
         <figcaption className={captionClass(item)}>{item.caption}</figcaption>
@@ -164,19 +189,43 @@ function BoardEntry({ item }: { item: BoardItem }) {
     )
   }
 
-  // The video plays in place with the browser's own controls, and pauses when it scrolls out of view.
+  // The poster shows on the board with a play button. Pressing it opens the
+  // video in the lightbox, where it plays with sound and the browser's own
+  // controls. Closing the lightbox stops it.
   if (item.kind === "video" && item.src && item.poster && item.width && item.height) {
     return (
       <figure className="flex flex-col gap-3">
         <Pinned>
           <div className={printClass}>
-            <BoardVideo
-              src={item.src}
-              poster={item.poster}
-              width={item.width}
-              height={item.height}
-              label={item.alt}
-            />
+            <Lightbox>
+              <LightboxTrigger
+                aria-label={`Play video: ${item.label ?? item.alt}`}
+                className={cn(printTriggerClass, "group cursor-pointer")}
+              >
+                <Image
+                  src={item.poster}
+                  width={item.width}
+                  height={item.height}
+                  sizes={imageSizes(item)}
+                  alt=""
+                  className="h-auto w-full"
+                />
+                <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+                  <span className="inline-flex size-14 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-rest backdrop-blur-md transition-colors duration-(--duration-180) group-hover:bg-muted">
+                    <Play className="size-5 fill-current" />
+                  </span>
+                </span>
+              </LightboxTrigger>
+              <LightboxContent title={item.alt}>
+                <LightboxVideo
+                  src={item.src}
+                  poster={item.poster}
+                  width={item.width}
+                  height={item.height}
+                  label={item.alt}
+                />
+              </LightboxContent>
+            </Lightbox>
           </div>
         </Pinned>
         <figcaption className={captionClass(item)}>{item.caption}</figcaption>
