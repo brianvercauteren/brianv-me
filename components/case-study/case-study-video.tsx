@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Pause, Play } from "lucide-react"
 import { MediaFrame } from "@/components/case-study/case-study-media"
+import { Lightbox, LightboxContent, LightboxTrigger, LightboxVideo } from "@/components/lightbox"
 import type { CaseStudyMedia } from "@/lib/case-studies/types"
 import { useReducedMotion } from "@/lib/use-reduced-motion"
 
@@ -23,6 +24,7 @@ export function CaseStudyVideo({ label, src, poster, width, height, stills, size
   const videoRef = useRef<HTMLVideoElement>(null)
   const pausedByReaderRef = useRef(false)
   const [playing, setPlaying] = useState(false)
+  const [startAt, setStartAt] = useState(0)
 
   useEffect(() => {
     const video = videoRef.current
@@ -73,32 +75,60 @@ export function CaseStudyVideo({ label, src, poster, width, height, stills, size
     }
   }
 
+  // Opening the lightbox pauses the loop on the page and carries on from the
+  // same frame in the lightbox. Closing it resumes the loop, unless the reader
+  // had paused it.
+  function handleOpenChange(open: boolean) {
+    const video = videoRef.current
+    if (!video) return
+    if (open) {
+      setStartAt(video.currentTime)
+      video.pause()
+    } else if (!pausedByReaderRef.current) {
+      video.play().catch(() => {})
+    }
+  }
+
   return (
-    <div className="bv-well relative overflow-hidden">
-      <video
-        ref={videoRef}
-        muted
-        loop
-        playsInline
-        preload="none"
-        poster={poster}
-        width={width}
-        height={height}
-        aria-label={label}
-        className="h-auto w-full"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
-      <button
-        type="button"
-        onClick={togglePlayback}
-        aria-label={playing ? "Pause video" : "Play video"}
-        className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-rest backdrop-blur-md outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-      >
-        {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
-      </button>
-    </div>
+    <Lightbox onOpenChange={handleOpenChange}>
+      <div className="bv-well relative overflow-hidden transition-[translate,box-shadow] duration-(--duration-180) ease-(--easing-standard) has-[[data-lightbox-trigger]:focus-visible]:ring-3 has-[[data-lightbox-trigger]:focus-visible]:ring-ring/50 [@media(hover:hover)]:hover:translate-y-(--lift-distance) [@media(hover:hover)]:hover:shadow-raised">
+        <video
+          ref={videoRef}
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={poster}
+          width={width}
+          height={height}
+          aria-label={label}
+          className="h-auto w-full"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+        {width && height ? (
+          <LightboxTrigger
+            data-lightbox-trigger
+            aria-label={`View larger video: ${label}`}
+            className="absolute inset-0 cursor-zoom-in outline-none"
+          />
+        ) : null}
+        <button
+          type="button"
+          onClick={togglePlayback}
+          aria-label={playing ? "Pause video" : "Play video"}
+          className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-rest backdrop-blur-md outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
+        </button>
+      </div>
+      {width && height ? (
+        <LightboxContent title={label}>
+          <LightboxVideo src={src} poster={poster} width={width} height={height} label={label} muted loop startAt={startAt} />
+        </LightboxContent>
+      ) : null}
+    </Lightbox>
   )
 }
