@@ -5,3 +5,7 @@ export const site = {
   // Built by `npm run resume:pdf` from lib/resume/design.ts. Set to null to hide every Resume link.
   resume: "/resume.pdf" as string | null,
 } as const
+
+// Homepage meta description, also the fallback for pages without their own.
+export const homeDescription =
+  "Portfolio of Brian Vercauteren, a product designer with eight years in financial media, most recently designing market data products at Dow Jones."

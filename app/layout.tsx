@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { shareImage, siteName } from "@/lib/metadata";
+import { homeDescription, site } from "@/lib/site";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -15,8 +17,16 @@ const instrument = Instrument_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Brian Vercauteren",
-  description: "Personal portfolio of Brian Vercauteren.",
+  metadataBase: new URL(site.url),
+  title: {
+    template: `%s · ${siteName}`,
+    default: `${siteName} · Product Designer`,
+  },
+  description: homeDescription,
+  applicationName: siteName,
+  authors: [{ name: siteName, url: site.url }],
+  openGraph: { siteName, type: "website", locale: "en_US", images: [shareImage] },
+  twitter: { card: "summary_large_image", images: [shareImage] },
 };
 
 export const viewport: Viewport = {
