@@ -67,7 +67,7 @@ function Pin() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute top-(--pin-pivot) left-1/2 z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pin shadow-pin"
+      className="bv-pin pointer-events-none absolute top-(--pin-pivot) left-1/2 z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pin shadow-pin"
     >
       <span className="absolute top-0.5 left-1 size-1.5 rounded-full bg-pin-highlight" />
     </span>
@@ -78,7 +78,7 @@ function Pin() {
 // stays fixed while the print swings beneath it.
 function Pinned({ children }: { children: ReactNode }) {
   return (
-    <div className="relative">
+    <div className="bv-pin-press relative">
       {children}
       <Pin />
     </div>
@@ -219,7 +219,7 @@ export function AboutBoard() {
             as="li"
             key={item.id}
             className={cn(
-              "bv-reveal bv-focus-in bv-focus-sequence self-start",
+              "bv-pin-in self-start",
               mobileSpanClass[item.mobileSpan],
               colStartClass[item.colStart],
               colSpanClass[item.colSpan],

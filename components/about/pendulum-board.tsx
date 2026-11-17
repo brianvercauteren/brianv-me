@@ -60,6 +60,50 @@ export function PendulumBoard({ children, ...props }: PendulumBoardProps) {
   const ref = React.useRef<HTMLElement>(null)
   const reducedMotion = useReducedMotion()
 
+  // Pin-in stagger. Each item's <ScrollReveal> marks it data-inview as it
+  // scrolls into view. Items marked between two frames arrived together, so
+  // they get --bv-index 0, 1, 2… in board order and land --stagger-sequence
+  // apart; an item that scrolls in alone starts at once. This runs as a
+  // layout effect so it is watching before the first reveal. Mutation records
+  // arrive before the next frame, so every index is final before any
+  // entrance starts, even though reveals can be reported out of board order.
+  React.useLayoutEffect(() => {
+    const board = ref.current
+    if (!board) return
+
+    let batch: HTMLElement[] = []
+    let frame = 0
+    const observer = new MutationObserver((records) => {
+      const before = batch.length
+      for (const record of records) {
+        const item = record.target
+        if (!(item instanceof HTMLElement) || !item.classList.contains("bv-pin-in")) continue
+        if (!item.hasAttribute("data-inview") || record.oldValue !== null) continue
+        batch.push(item)
+      }
+      if (batch.length === before) return
+
+      batch.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      batch.forEach((item, index) => item.style.setProperty("--bv-index", String(index)))
+      if (!frame) {
+        frame = requestAnimationFrame(() => {
+          batch = []
+          frame = 0
+        })
+      }
+    })
+    observer.observe(board, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-inview"],
+      attributeOldValue: true,
+    })
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [])
+
   React.useEffect(() => {
     const board = ref.current
     if (!board || reducedMotion) return

@@ -131,7 +131,11 @@
     "pendulum-stiffness": { "$type": "number",    "$value": 50,  "$description": "About board: pull back to rest, in 1/s². Higher swings faster. CSS: --pendulum-stiffness." },
     "pendulum-damping":   { "$type": "number",    "$value": 2.5, "$description": "About board: how quickly a swing dies away, in 1/s. Higher settles sooner. CSS: --pendulum-damping." },
     "pendulum-max-angle": { "$type": "number",    "$value": 6,   "$description": "Degrees. About board: furthest a print can swing either way. CSS: --pendulum-max-angle (6deg)." },
-    "pendulum-push":      { "$type": "number",    "$value": 0.3, "$description": "About board: how hard a passing cursor or finger pushes a print. Unitless. CSS: --pendulum-push. Prints hang still under reduced motion." }
+    "pendulum-push":      { "$type": "number",    "$value": 0.3, "$description": "About board: how hard a passing cursor or finger pushes a print. Unitless. CSS: --pendulum-push. Prints hang still under reduced motion." },
+    "pin-in-duration":    { "$type": "duration",    "$value": "{duration.600}", "$description": "About board pin-in entrance: the print fades in, is pressed flat and its lift shadow settles. CSS: --motion-pin-in (with pin-in-easing)." },
+    "pin-in-easing":      { "$type": "cubicBezier", "$value": "{easing.out}" },
+    "pin-pop-delay":      { "$type": "duration",    "$value": "700ms", "$description": "About board pin-in: the pin pops in this long after the print starts, a beat after it lands. CSS: calc(var(--duration-600) + var(--stagger-step)). The pop uses motion.spring." },
+    "pin-in-scale":       { "$type": "number",      "$value": 1.04, "$description": "About board pin-in: the print's starting scale, pressed down to 1 from its centre. CSS: --pin-in-scale. Under reduced motion: a plain fade, no scale and no pin pop." }
   },
   "layout": {
     "$type": "dimension",

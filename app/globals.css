@@ -225,6 +225,10 @@
   --pendulum-damping:   2.5;     /* in 1/s. Higher settles sooner */
   --pendulum-max-angle: 6deg;    /* furthest a print can swing either way */
   --pendulum-push:      0.3;     /* how hard a passing cursor or finger pushes */
+  /* Pin-in entrance (BRI-86): each print is pressed flat onto the board, then its pin pops in. */
+  --motion-pin-in: var(--duration-600) var(--easing-out);            /* fade, press and shadow settle */
+  --pin-pop-delay: calc(var(--duration-600) + var(--stagger-step));  /* a beat after the print lands */
+  --pin-in-scale:  1.04;                                             /* the print's size as it arrives */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -486,7 +490,8 @@
     .bv-view-forward,
   .bv-view-back,
   .bv-focus-in,
-  .bv-fade-in {
+  .bv-fade-in,
+  .bv-pin-in {
     animation-duration: var(--duration-180) !important;
     }
   }
@@ -691,6 +696,67 @@
       animation: none;
     }
   }
+
+  /* Pin-in entrance for About board items (BRI-86). Put .bv-pin-in on a
+     <ScrollReveal> item holding a <Pinned> print. As it scrolls into view the
+     item fades in, the print is pressed flat from --pin-in-scale, its lift
+     shadow fades away to leave its resting shadow, and its pin pops in a beat
+     later. Each part sits on its own element so the press (scale, from the
+     centre) never fights the swing (rotate, from the pin) or the pin's
+     centring (translate). Items revealed together are staggered by
+     --stagger-sequence: components/about/pendulum-board.tsx sets --bv-index. */
+  .bv-pin-in {
+    --bv-delay: calc(var(--bv-index, 0) * var(--stagger-sequence));
+    animation: bv-view-fade var(--motion-pin-in) backwards;
+    animation-delay: var(--bv-delay);
+  }
+  .bv-pin-in .bv-pin-press {
+    animation: bv-pin-press var(--motion-pin-in) backwards;
+    animation-delay: var(--bv-delay);
+  }
+  /* The lift shadow sits behind the print and only fades out; the print's
+     own resting shadow is never animated. Invisible once the entrance ends. */
+  .bv-pin-in .bv-pendulum::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow: var(--elevation-raised);
+    opacity: 0;
+    pointer-events: none;
+    animation: bv-pin-lift var(--motion-pin-in) backwards;
+    animation-delay: var(--bv-delay);
+  }
+  .bv-pin-in .bv-pin {
+    animation: bv-pin-pop var(--motion-spring) backwards;
+    animation-delay: calc(var(--bv-delay) + var(--pin-pop-delay));
+  }
+  .bv-pin-in:not([data-inview]),
+  .bv-pin-in:not([data-inview]) .bv-pin-press,
+  .bv-pin-in:not([data-inview]) .bv-pin,
+  .bv-pin-in:not([data-inview]) .bv-pendulum::after {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bv-pin-in {
+      animation: bv-view-fade var(--motion-lift) backwards;
+      animation-delay: var(--bv-delay);
+    }
+    .bv-pin-in .bv-pin-press,
+    .bv-pin-in .bv-pin,
+    .bv-pin-in .bv-pendulum::after {
+      animation: none;
+    }
+  }
+  @media (scripting: none) {
+    .bv-pin-in,
+    .bv-pin-in .bv-pin-press,
+    .bv-pin-in .bv-pin,
+    .bv-pin-in .bv-pendulum::after {
+      animation: none;
+    }
+  }
 }
 
 @keyframes bv-focus-in {
@@ -709,4 +775,13 @@
 }
 @keyframes bv-view-fade {
   from { opacity: 0; }
+}
+@keyframes bv-pin-press {
+  from { scale: var(--pin-in-scale); }
+}
+@keyframes bv-pin-lift {
+  from { opacity: 1; }
+}
+@keyframes bv-pin-pop {
+  from { scale: 0; }
 }
