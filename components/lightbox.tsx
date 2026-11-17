@@ -31,15 +31,17 @@ export const lightboxMediaClass =
 // screen as the viewport (100svh), yet starts fixed layers below the status
 // bar and draws its toolbar on top, hiding about 150px at the bottom. Touch
 // screens below 1100px keep that band clear so the media is always in full view.
-// In portrait on those screens the top inset counts as space too, and the same
-// room the close row takes below the media is reserved above it, so the media
-// itself is centered, not the media plus the close button.
+// In portrait on those screens the band is smaller (24 units), and the height
+// limit starts from 100lvh, the room the Viewport really has, then subtracts
+// exactly what the Viewport's padding takes (top: --gutter plus the top inset;
+// bottom: --gutter plus the band) plus the close row, so the band is not
+// counted twice. The media and close button are centered together as a group.
 // A phone turned sideways (the landscape query below: narrow, touch, short)
 // uses the 1100px layout with no toolbar band. There --gutter grows to the side
 // safe-area inset, so top and bottom space come from --spacing plus the top and
 // bottom insets instead, and the media is sized by height.
 const lightboxSpace =
-  "[--lightbox-toolbar:0px] max-[1099px]:pointer-coarse:[--lightbox-toolbar:calc(var(--spacing)*36)] [--lightbox-width:calc(100vw-var(--gutter)*2)] [--lightbox-height:calc(100svh-var(--gutter)*2-var(--spacing)*14-var(--lightbox-toolbar))] min-[1100px]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] min-[1100px]:[--lightbox-height:calc(100svh-var(--gutter)*2)] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:portrait)]:[--lightbox-height:calc(100svh-var(--gutter)*2-env(safe-area-inset-top)-var(--spacing)*28-var(--lightbox-toolbar))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:[--lightbox-toolbar:0px] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:[--lightbox-height:calc(100svh-var(--spacing)*12-env(safe-area-inset-top)-env(safe-area-inset-bottom))]"
+  "[--lightbox-toolbar:0px] max-[1099px]:pointer-coarse:[--lightbox-toolbar:calc(var(--spacing)*36)] [--lightbox-width:calc(100vw-var(--gutter)*2)] [--lightbox-height:calc(100svh-var(--gutter)*2-var(--spacing)*14-var(--lightbox-toolbar))] min-[1100px]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] min-[1100px]:[--lightbox-height:calc(100svh-var(--gutter)*2)] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:portrait)]:[--lightbox-toolbar:calc(var(--spacing)*24)] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:portrait)]:[--lightbox-height:calc(100lvh-var(--gutter)*2-env(safe-area-inset-top)-var(--lightbox-toolbar)-var(--spacing)*14)] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:[--lightbox-toolbar:0px] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:[--lightbox-width:calc(100vw-var(--gutter)*2-var(--spacing)*28)] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:[--lightbox-height:calc(100svh-var(--spacing)*12-env(safe-area-inset-top)-env(safe-area-inset-bottom))]"
 
 export function LightboxContent({
   title,
@@ -55,7 +57,7 @@ export function LightboxContent({
     <Dialog.Portal>
       <Dialog.Backdrop className="fixed inset-0 z-50 bg-foreground/10 transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs" />
       <Dialog.Viewport
-        className={`${lightboxSpace} fixed inset-0 z-50 flex items-center justify-center p-(--gutter) pb-[calc(var(--gutter)+var(--lightbox-toolbar))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:portrait)]:pt-[calc(var(--gutter)+env(safe-area-inset-top)+var(--spacing)*14)] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:pt-[calc(var(--spacing)*6+env(safe-area-inset-top))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:pb-[calc(var(--spacing)*6+env(safe-area-inset-bottom))]`}
+        className={`${lightboxSpace} fixed inset-0 z-50 flex items-center justify-center p-(--gutter) pb-[calc(var(--gutter)+var(--lightbox-toolbar))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:portrait)]:pt-[calc(var(--gutter)+env(safe-area-inset-top))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:pt-[calc(var(--spacing)*6+env(safe-area-inset-top))] [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:pb-[calc(var(--spacing)*6+env(safe-area-inset-bottom))]`}
       >
         <Dialog.Popup
           className="flex max-h-full max-w-full flex-col items-center gap-3 outline-none transition-opacity duration-(--duration-180) data-ending-style:opacity-0 data-starting-style:opacity-0 min-[1100px]:flex-row min-[1100px]:items-start [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:flex-row [@media(max-width:1099px)_and_(pointer:coarse)_and_(orientation:landscape)_and_(max-height:500px)]:items-start"
