@@ -8,9 +8,6 @@ export const wsjQuotePages: CaseStudy = {
   subhead:
     "I redesigned the stock pages nearly a million WSJ readers a month use to make money decisions, and built them from components every Dow Jones brand can share.",
   cardDescription: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
-  intro: [
-    "Most of the job was juggling: two brands, a design system migration still underway, a six-week MVP, an app redesign to stay in step with, and engineers building while I was still designing.",
-  ],
   cardStats: [
     { value: "10,000+", label: "pages live" },
     { value: "~1M", label: "monthly readers" },
@@ -243,7 +240,7 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
       { type: "subheading", text: "A working prototype instead of wireframes" },
       {
         type: "paragraph",
-        text: "We had a few ideas for WSJ, so I used Figma Make to get a mobile-web-first v0 in front of the team fast. It got us past the blank canvas and straight into talking about scope.",
+        text: "We had a few ideas for WSJ, so I used Figma Make to get a mobile-web-first v0 in front of the team fast. It got us past the blank canvas and straight into talking about scope. It was rough, but real visuals and behavior let us scope the page much better.",
       },
       {
         type: "paragraph",

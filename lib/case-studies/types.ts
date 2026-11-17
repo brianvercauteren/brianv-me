@@ -68,7 +68,6 @@ export type CaseStudy = {
   tags: string[]
   subhead: string
   cardDescription: string
-  intro: string[]
   stats: CaseStudyMetric[]
   /** Short stats for the homepage card. Falls back to `stats` when missing. */
   cardStats?: CaseStudyMetric[]

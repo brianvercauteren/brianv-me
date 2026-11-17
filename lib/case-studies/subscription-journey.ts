@@ -9,7 +9,6 @@ export const subscriptionJourney: CaseStudy = {
   subhead: "",
   cardDescription:
     "I fixed a buggy checkout, added onboarding after purchase, and let subscribers see renewals and cancel on their own.",
-  intro: [],
   stats: [
     { value: "$650K", label: "Revenue recovered" },
     { value: "+14 pts", label: "Onboarding retention" },

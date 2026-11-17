@@ -124,14 +124,6 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
           </ScrollReveal>
         ) : null}
 
-        <ScrollReveal className="bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain flex flex-col gap-4">
-          {study.intro.map((paragraph, index) => (
-            <p key={index} className="max-w-prose text-foreground-soft text-pretty">
-              {paragraph}
-            </p>
-          ))}
-        </ScrollReveal>
-
         <div className="grid grid-cols-[minmax(0,1fr)] gap-(--section-gap) pt-(--section-gap) min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] min-[1100px]:gap-x-(--column-gap)">
           <aside className="hidden min-[1100px]:block">
             <CaseStudyToc items={tocItems} />

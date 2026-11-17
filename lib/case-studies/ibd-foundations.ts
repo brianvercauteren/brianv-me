@@ -46,9 +46,6 @@ export const ibdFoundations: CaseStudy = {
     "I brought order to design at a 200+ person fintech company still running on newspaper-era processes, so the designers after me wouldn't start from scratch the way I did.",
   cardDescription:
     "Sprints, design QA and tokens that brought IBD into Dow Jones's shared system, so the next designer starts ahead.",
-  intro: [
-    "This wasn't a redesign. It was the groundwork behind every future redesign: how requests came in, how builds got checked, and what the components were made of. I built it so the next designer wouldn't have to start from nothing, or fix scattered files by hand every time something changed, the way I did when I began.",
-  ],
   stats: [
     { value: "3+ yrs", label: "design sprints" },
     { value: "85%+", label: "less time to a prototype" },
