@@ -219,6 +219,12 @@
   --lift-distance: -2px;
   --nudge-distance: 2px;   /* trailing-icon hover nudge, per axis (.bv-nudge) */
   --seal-rotate:   -7deg;
+  /* Board pins (About page). Every print hangs from its pin as a damped pendulum (BRI-86). */
+  --pin-pivot:          1.5rem;  /* swing point: the centre of the pin, below the print's top edge */
+  --pendulum-stiffness: 50;      /* pull back to rest, in 1/s². Higher swings faster */
+  --pendulum-damping:   2.5;     /* in 1/s. Higher settles sooner */
+  --pendulum-max-angle: 6deg;    /* furthest a print can swing either way */
+  --pendulum-push:      0.3;     /* how hard a passing cursor or finger pushes */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -584,6 +590,13 @@
     font-weight: var(--font-weight-semibold);
     letter-spacing: var(--eyebrow-tracking);
     text-transform: uppercase;
+  }
+
+  /* A print that swings on its pin. components/about/pendulum-board.tsx sets
+     the rotate property; nothing here animates. Rotate, not transform, so the
+     .bv-card transform transition can't smear the motion. */
+  .bv-pendulum {
+    transform-origin: 50% var(--pin-pivot);
   }
 
   .bv-seal {

@@ -1,6 +1,7 @@
 import Image from "next/image"
 
 import { BoardVideo, SpotifyPlayer } from "@/components/about/board-media"
+import { PendulumBoard } from "@/components/about/pendulum-board"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { boardItems, type BoardAspect, type BoardColumn, type BoardItem } from "@/lib/about"
 import { cn } from "@/lib/utils"
@@ -71,12 +72,12 @@ function Pin() {
   )
 }
 
-const printClass = "relative origin-top rounded-(--radius-print) bg-card p-2 shadow-raised"
+const printClass = "bv-pendulum relative rounded-(--radius-print) bg-card p-2 shadow-raised"
 
 function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "note") {
     return (
-      <div className="bv-card relative origin-top p-6 pt-12">
+      <div className="bv-card bv-pendulum relative p-6 pt-12">
         <Pin />
         <p className="text-foreground-soft text-pretty">{item.caption}</p>
       </div>
@@ -85,7 +86,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
 
   if (item.kind === "audio") {
     return (
-      <div className="bv-card relative flex origin-top flex-col gap-3 p-6 pt-12">
+      <div className="bv-card bv-pendulum relative flex flex-col gap-3 p-6 pt-12">
         <Pin />
         {item.embedUrl ? (
           <SpotifyPlayer embedUrl={item.embedUrl} title={item.embedTitle ?? "Audio player"} />
@@ -189,7 +190,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
 
 export function AboutBoard() {
   return (
-    <section
+    <PendulumBoard
       aria-label="Scrapbook"
       className="pb-(--section-gap) min-[1100px]:pt-(--header-clearance)"
     >
@@ -210,6 +211,6 @@ export function AboutBoard() {
           </ScrollReveal>
         ))}
       </ul>
-    </section>
+    </PendulumBoard>
   )
 }
