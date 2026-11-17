@@ -73,26 +73,26 @@ export const wsjQuotePages: CaseStudy = {
       blocks: [
         {
           type: "paragraph",
-          text: "WSJ's Market Data center is one of the most heavily trafficked data hubs in financial media. WSJ trusted me with its quote pages, where institutional investors, day traders and everyday readers make high-stakes financial decisions every day. By mid-October, after I'd left, the redesigned overview tab was live for every US-traded stock, more than 10,000 pages including over-the-counter listings, following the milestones I set: overview first, then subpages, then indices, ETFs, bonds, forex and crypto.",
+          text: "By mid-October, after I'd left, the redesigned overview was live for every US-traded stock.",
         },
         {
-          type: "list",
+          type: "outcomes",
           items: [
             {
-              lead: "Shipped on plan.",
-              text: "WSJ's design team, engineers and leadership said the rollout stayed on the milestones I'd set.",
+              title: "Shipped on plan",
+              text: "WSJ's design team, engineers and leadership said the rollout stayed on the milestones I set.",
             },
             {
-  lead: "AI sped up the hand-off.",
-  text: "Developers built the page's scaffolding from my Figma Make prototype instead of waiting on final specs, and many final chart decisions came from interactive chart prototypes I built with Claude and Gemini.",
+              title: "AI sped up the hand-off",
+              text: "Engineers built from my Figma Make prototype. Chart prototypes I built with Claude and Gemini shaped the final charts.",
             },
             {
-              lead: "Ready for every brand.",
-              text: "The new charts and modules live in the Market Data library. No other brand has used them yet, but any of them can pull a component and apply its own theme without a redesign.",
+              title: "Ready for every brand",
+              text: "The charts and modules live in the Market Data library. Any brand can apply its theme without a redesign.",
             },
             {
-              lead: "Built for the business goal.",
-              text: "Stable pages, a flatter structure and a mobile-first layout were designed to win back the search traffic WSJ was losing to our other brands. I left before results came in.",
+              title: "Built to win back search",
+              text: "Stable, flatter, mobile-first pages, aimed at the search traffic WSJ was losing. I left before results came in.",
             },
           ],
         },

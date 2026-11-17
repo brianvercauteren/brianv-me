@@ -20,6 +20,8 @@ export type CaseStudyBlock =
   | { type: "subheading"; text: string }
   | { type: "paragraph"; text: string }
   | { type: "list"; items: { lead?: string; text: string }[] }
+  /** Outcomes grid: best with 2 or 4 items. An odd last item sits alone in the left column. */
+  | { type: "outcomes"; items: { title: string; text: string }[] }
   | ({ type: "image"; caption?: string; tag?: string } & CaseStudyMedia)
   | {
       type: "imagePair"
