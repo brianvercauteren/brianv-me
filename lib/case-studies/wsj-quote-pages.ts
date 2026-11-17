@@ -11,10 +11,16 @@ export const wsjQuotePages: CaseStudy = {
   intro: [
     "Most of the job was juggling: two brands, a design system migration still underway, a six-week MVP, an app redesign to stay in step with, and engineers building while I was still designing.",
   ],
-  stats: [
+  cardStats: [
     { value: "10,000+", label: "pages live" },
-    { value: "6 wks", label: "MVP sprint" },
+    { value: "~1M", label: "monthly readers" },
     { value: "4", label: "Dow Jones brands" },
+  ],
+  stats: [
+    { value: "~1M", label: "WSJ readers a month use these pages to make money decisions." },
+    { value: "10,000+", label: "Pages now run the redesigned overview, covering every US-traded stock." },
+    { value: "1 day", label: "To a clickable first prototype with Figma Make, down from about a month." },
+    { value: "4", label: "Dow Jones brands can pull the new charts and modules from one shared library." },
   ],
   facts: [
     { label: "Role", value: "Lead Product Designer, Market Data" },
