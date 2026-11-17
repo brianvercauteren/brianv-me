@@ -68,6 +68,8 @@ export type CaseStudy = {
   stats: CaseStudyMetric[]
   /** Short stats for the homepage card. Falls back to `stats` when missing. */
   cardStats?: CaseStudyMetric[]
+  /** The short version: four cards under the stats. Wrap key phrases in **double asterisks** to bold them. */
+  summary?: { context: string; problem: string; whatIDid: string; impact: string }
   facts: { label: string; value: string }[]
   heroImage?: { src: string; alt: string }
   cardImage?: { src: string; alt: string }

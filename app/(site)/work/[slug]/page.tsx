@@ -3,6 +3,7 @@ import Image from "next/image"
 import { notFound, redirect } from "next/navigation"
 import { Suspense, type CSSProperties } from "react"
 import { CaseStudySection } from "@/components/case-study/case-study-section"
+import { CaseStudySummary } from "@/components/case-study/case-study-summary"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
 import { NextCaseStudy } from "@/components/case-study/next-case-study"
 import { FocusHeadline } from "@/components/focus-headline"
@@ -114,6 +115,8 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
             ))}
           </ScrollReveal>
         ) : null}
+
+        {study.summary ? <CaseStudySummary summary={study.summary} /> : null}
 
         <ScrollReveal className="bv-reveal bv-focus-in bv-focus-sequence bv-focus-plain flex flex-col gap-4">
           {study.intro.map((paragraph, index) => (
