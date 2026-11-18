@@ -49,7 +49,6 @@
       "900": { "$value": "#3E1824" }
     },
     "plum": {
-      "$description": "The focus ring: 600 on light surfaces, 200 on pine. Any other use is a deliberate choice.",
       "100": { "$value": "#F7E8FC" },
       "200": { "$value": "#EECDF8" },
       "400": { "$value": "#D099E1" },
