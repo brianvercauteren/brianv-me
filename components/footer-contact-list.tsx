@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
  * ::after paints the hover fill and the focus ring a little past the column.
  */
 const rowClassName =
-  "relative isolate flex w-full items-center gap-4 py-5 text-left outline-none after:absolute after:inset-y-1 after:-inset-x-3 after:-z-10 after:rounded-md after:transition-colors hover:after:bg-muted focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+  "relative isolate flex w-full items-center gap-4 py-5 text-left outline-none after:absolute after:inset-y-1 after:-inset-x-3 after:-z-10 after:rounded-md after:transition-colors hover:after:bg-muted focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-solid focus-visible:after:outline-ring"
 
 const iconClassName = "size-5 shrink-0 text-primary"
 const labelClassName = "text-body font-medium"

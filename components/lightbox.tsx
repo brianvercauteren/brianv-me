@@ -65,7 +65,7 @@ export function LightboxContent({
           <Dialog.Title className="sr-only">{title}</Dialog.Title>
           <Dialog.Close
             data-hidden={closeHidden || undefined}
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground outline-none transition-opacity duration-(--duration-180) focus-visible:ring-3 focus-visible:ring-ring/50 data-hidden:pointer-events-none data-hidden:opacity-0 order-last"
+            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-muted px-4 text-sm font-medium text-foreground transition-opacity duration-(--duration-180) data-hidden:pointer-events-none data-hidden:opacity-0 order-last"
           >
             <X className="size-4" aria-hidden="true" />
             Close

@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button"
 
 const forcedFocus =
-  "border-ring ring-3 ring-ring/50 outline-3 outline-offset-3 outline-solid outline-ring"
+  "outline-3 outline-offset-3 outline-solid outline-ring"
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (

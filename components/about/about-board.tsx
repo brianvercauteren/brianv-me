@@ -93,7 +93,7 @@ const printClass = "bv-pendulum relative rounded-(--radius-print) bg-card p-2 sh
 // The photo inside a print opens the lightbox. A tap opens it; a cursor
 // passing over still swings the print (taps on buttons never nudge it).
 const printTriggerClass =
-  "relative block w-full overflow-hidden outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+  "relative block w-full overflow-hidden"
 
 function Gloss() {
   return (

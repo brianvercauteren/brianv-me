@@ -5,7 +5,7 @@ import { Seal } from "@/components/seal"
 import { site } from "@/lib/site"
 
 const navItemClassName =
-  "rounded-full px-4 py-2 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+  "rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 
 export function SiteHeader() {
   return (
@@ -14,7 +14,7 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="Brian Vercauteren, home"
-          className="pointer-events-auto rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="pointer-events-auto rounded-full"
         >
           <Seal size={52} decorative />
         </Link>
