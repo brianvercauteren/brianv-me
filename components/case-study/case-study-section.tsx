@@ -29,7 +29,7 @@ function isPortrait(item: CaseStudyPairItem) {
 
 export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySectionData) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="flex scroll-mt-(--section-gap) flex-col min-[1100px]:scroll-mt-(--header-clearance) gap-6">
+    <section id={id} className="flex scroll-mt-(--section-gap) flex-col min-[1100px]:scroll-mt-(--header-clearance) gap-6">
       <ScrollReveal className={`flex flex-col gap-2 ${REVEAL}`}>
         <p className="bv-eyebrow text-muted-foreground">{eyebrow}</p>
         <h2 id={`${id}-heading`} className="text-title text-balance">
