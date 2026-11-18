@@ -24,7 +24,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export default function TokensPage() {
   return (
-    <main className="flex flex-col gap-(--section-gap) p-(--gutter)">
+    <main id="top" className="flex flex-col gap-(--section-gap) p-(--gutter)">
       <Section title="Type">
         <TypeSamples />
       </Section>
