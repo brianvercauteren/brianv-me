@@ -6,7 +6,10 @@ import { caseStudies, isLive } from "@/lib/case-studies"
 
 export function CaseStudyList() {
   return (
-    <section aria-label="Case studies" className="flex flex-col gap-6 pb-(--section-gap) min-[1100px]:pt-(--header-clearance)">
+    <section aria-labelledby="case-studies-heading" className="flex flex-col gap-6 pb-(--section-gap) min-[1100px]:pt-(--header-clearance)">
+      <h2 id="case-studies-heading" className="sr-only">
+        Case studies
+      </h2>
       {caseStudies.map((study, index) => {
         const live = isLive(study)
         return (

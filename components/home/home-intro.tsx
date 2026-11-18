@@ -3,8 +3,9 @@ import { ArrowUpRight } from "lucide-react"
 
 import { FocusHeadline } from "@/components/focus-headline"
 import { GetInTouchButton } from "@/components/home/get-in-touch-button"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import { site } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
 export function HomeIntro() {
   return (
@@ -30,15 +31,17 @@ export function HomeIntro() {
       >
         <GetInTouchButton />
         {site.resume && (
-          <Button
-            variant="secondary"
-            nativeButton={false}
-            render={<a href={site.resume} target="_blank" rel="noopener noreferrer" />}
+          <a
+            href={site.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-slot="button"
+            className={cn(buttonVariants({ variant: "secondary" }))}
           >
             Resume
             <ArrowUpRight aria-hidden="true" />
             <span className="sr-only">(opens in new tab)</span>
-          </Button>
+          </a>
         )}
       </div>
     </section>
