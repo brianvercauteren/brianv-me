@@ -141,7 +141,7 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
             role="region"
             aria-label={block.caption ?? "Image sequence"}
             tabIndex={0}
-            className="-mx-(--gutter) flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-2 outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:mx-0 sm:grid sm:auto-cols-fr sm:grid-flow-col sm:overflow-visible sm:px-0 sm:pb-0"
+            className="-mx-(--gutter) flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-2 focus-visible:-outline-offset-3 sm:mx-0 sm:grid sm:auto-cols-fr sm:grid-flow-col sm:overflow-visible sm:px-0 sm:pb-0"
           >
             {block.items.map((item, index) => (
               <div

@@ -41,7 +41,7 @@ export function SiteFooter() {
             </p>
             <a
               href="#top"
-              className="inline-flex min-h-6 items-center gap-1.5 rounded-sm text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex min-h-6 items-center gap-1.5 rounded-sm text-foreground"
             >
               <ArrowUp aria-hidden="true" className="bv-nudge bv-nudge-up size-4" />
               Back to top

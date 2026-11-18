@@ -13,7 +13,7 @@ import {
 import { useReducedMotion } from "@/lib/use-reduced-motion"
 
 const TRIGGER_CLASS =
-  "bv-well block w-full cursor-zoom-in overflow-hidden outline-none transition-[translate,box-shadow] duration-(--duration-180) ease-(--easing-standard) focus-visible:ring-3 focus-visible:ring-ring/50 [@media(hover:hover)]:hover:translate-y-(--lift-distance) [@media(hover:hover)]:hover:shadow-raised"
+  "bv-well block w-full cursor-zoom-in overflow-hidden transition-[translate,box-shadow] duration-(--duration-180) ease-(--easing-standard) [@media(hover:hover)]:hover:translate-y-(--lift-distance) [@media(hover:hover)]:hover:shadow-raised"
 
 const DOUBLE_TAP_SCALE = 2.5
 const DOUBLE_TAP_WINDOW = 350

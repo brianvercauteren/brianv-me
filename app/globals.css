@@ -71,6 +71,13 @@
   --rose-600: #AE5C75;
   --rose-800: #6A3344;
   --rose-900: #3E1824;
+  /* Plum: the focus ring (600 on light surfaces, 200 on pine). Any other use is a deliberate choice. */
+  --plum-100: #F7E8FC;
+  --plum-200: #EECDF8;
+  --plum-400: #D099E1;
+  --plum-600: #9960AA;
+  --plum-800: #5C3668;
+  --plum-900: #341A3C;
   --clay-100: #FFE9D9;
   --clay-200: #FED0AE;
   --clay-400: #E89E64;
@@ -157,7 +164,7 @@
   --destructive:          var(--brick-600);
   --border:               var(--warm-200);
   --input:                var(--warm-200);
-  --ring:                 var(--pine-700);   /* focus ring: pine passes 3:1 on ivory */
+  --ring:                 var(--plum-600);   /* focus ring: 4.17:1 on ivory, 3.66:1 on muted; a hue no CTA uses */
   --radius:               var(--radius-18);
 
   /* Our extra color roles */
@@ -306,7 +313,7 @@
   --well:                 var(--pine-800);
   --border:               color-mix(in srgb, var(--warm-50) 24%, transparent);
   --input:                var(--border);
-  --ring:                 var(--warm-50);
+  --ring:                 var(--plum-200);   /* 5.26:1 on pine-700 */
 
   /* Inverse button: the default Button renders ivory with pine text here,
      the secondary Button renders an ivory outline. */

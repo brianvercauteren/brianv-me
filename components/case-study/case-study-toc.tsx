@@ -48,7 +48,7 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  "block rounded-md px-3 py-1.5 text-small outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50",
+                  "block rounded-md px-3 py-1.5 text-small transition-colors hover:bg-muted hover:text-foreground",
                   isActive ? "bg-muted text-foreground" : "text-foreground-soft",
                 )}
               >

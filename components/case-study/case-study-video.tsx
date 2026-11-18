@@ -91,7 +91,7 @@ export function CaseStudyVideo({ label, src, poster, width, height, stills, size
 
   return (
     <Lightbox onOpenChange={handleOpenChange}>
-      <div className="bv-well relative overflow-hidden transition-[translate,box-shadow] duration-(--duration-180) ease-(--easing-standard) has-[[data-lightbox-trigger]:focus-visible]:ring-3 has-[[data-lightbox-trigger]:focus-visible]:ring-ring/50 [@media(hover:hover)]:hover:translate-y-(--lift-distance) [@media(hover:hover)]:hover:shadow-raised">
+      <div className="bv-well relative overflow-hidden transition-[translate,box-shadow] duration-(--duration-180) ease-(--easing-standard) has-[[data-lightbox-trigger]:focus-visible]:outline-3 has-[[data-lightbox-trigger]:focus-visible]:outline-offset-3 has-[[data-lightbox-trigger]:focus-visible]:outline-solid has-[[data-lightbox-trigger]:focus-visible]:outline-ring [@media(hover:hover)]:hover:translate-y-(--lift-distance) [@media(hover:hover)]:hover:shadow-raised">
         <video
           ref={videoRef}
           muted
@@ -119,7 +119,7 @@ export function CaseStudyVideo({ label, src, poster, width, height, stills, size
           type="button"
           onClick={togglePlayback}
           aria-label={playing ? "Pause video" : "Play video"}
-          className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-rest backdrop-blur-md outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full border border-border bg-background/70 text-foreground shadow-rest backdrop-blur-md transition-colors hover:bg-muted"
         >
           {playing ? <Pause className="size-4" aria-hidden="true" /> : <Play className="size-4" aria-hidden="true" />}
         </button>

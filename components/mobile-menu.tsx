@@ -46,10 +46,10 @@ export function MobileMenuPageSections({ items }: { items: PageSection[] }) {
 }
 
 const pillClassName =
-  "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-foreground outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50"
+  "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-foreground transition-colors"
 
 const rowClassName =
-  "flex w-full items-center justify-between gap-3 rounded-md px-3 py-3 text-left text-base text-foreground outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+  "flex w-full items-center justify-between gap-3 rounded-md px-3 py-3 text-left text-base text-foreground transition-colors hover:bg-muted"
 
 const EDGE_FADE_REM = 1.5
 

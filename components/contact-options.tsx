@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 const [emailUser, emailDomain] = site.email.split("@")
 
 const rowClassName =
-  "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+  "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors hover:bg-muted"
 
 export function ContactOptions({ emailAppFirst = false }: { emailAppFirst?: boolean }) {
   const { copied, copy } = useCopyToClipboard()
