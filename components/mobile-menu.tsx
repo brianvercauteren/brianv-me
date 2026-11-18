@@ -128,6 +128,8 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const [view, setView] = React.useState<MobileMenuView>("menu")
   const [transition, setTransition] = React.useState<ViewTransition>("none")
   const menuPillRef = React.useRef<HTMLButtonElement>(null)
+  // The button that opened the sheet ("Get in touch" or the pill), so closing returns focus to it.
+  const openerRef = React.useRef<HTMLElement | null>(null)
   const menuHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const contactHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const contactRowRef = React.useRef<HTMLButtonElement>(null)
@@ -162,6 +164,8 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
 
   const openMenu = React.useCallback(
     (nextView: MobileMenuView = "menu") => {
+      const active = document.activeElement
+      openerRef.current = active instanceof HTMLElement && active !== document.body ? active : null
       setView(nextView)
       setTransition("none")
       setCurrentSectionId(
@@ -202,6 +206,14 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
     window.history.replaceState(window.history.state, "", `#${targetId}`)
   }
 
+  // Back to the opener if it's still on the page and visible (a menu link may have navigated away),
+  // otherwise to the pill.
+  function returnFocus() {
+    const opener = openerRef.current
+    openerRef.current = null
+    return opener?.isConnected && opener.checkVisibility() ? opener : menuPillRef.current
+  }
+
   const twoColumnLandscape = view === "menu" && pageSections.length > 0
   const menuRowClassName = cn(rowClassName, twoColumnLandscape && "landscape:py-2")
 
@@ -212,7 +224,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
 
   return (
     <MobileMenuContext.Provider value={value}>
-      {children}
+      {/* Before the page content, so the pill (the only site nav below 1100px) comes early in the tab order. */}
       <button
         ref={menuPillRef}
         type="button"
@@ -229,7 +241,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
           side="bottom"
           showCloseButton={false}
           initialFocus={view === "contact" ? contactHeadingRef : undefined}
-          finalFocus={menuPillRef}
+          finalFocus={returnFocus}
           className={cn(
             "gap-0 rounded-xl border border-border shadow-raised data-[side=bottom]:inset-x-(--gutter) data-[side=bottom]:bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[side=bottom]:max-h-[calc(100dvh_-_1rem_-_env(safe-area-inset-bottom)_-_var(--gutter))] data-[side=bottom]:border data-[side=bottom]:transition-[translate,opacity] duration-(--duration-240) ease-(--easing-spring) min-[1100px]:hidden motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0 motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:duration-(--duration-180)! motion-reduce:ease-(--easing-standard)",
             twoColumnLandscape && "landscape:grid landscape:grid-cols-2 landscape:grid-rows-[minmax(0,1fr)_auto]"
@@ -380,6 +392,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
           </div>
         </SheetContent>
       </Sheet>
+      {children}
     </MobileMenuContext.Provider>
   )
 }

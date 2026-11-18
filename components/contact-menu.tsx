@@ -16,6 +16,7 @@ export function ContactMenu({
     <Popover>
       <PopoverTrigger render={children} />
       <PopoverContent
+        aria-label="Contact"
         side="bottom"
         align={align}
         sideOffset={8}
