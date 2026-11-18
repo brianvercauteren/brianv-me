@@ -1,3 +1,4 @@
+import { useId } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
@@ -31,6 +32,7 @@ export function CaseStudyCard({
   comingSoon = false,
   backdrop,
 }: CaseStudyCardProps) {
+  const titleId = useId()
   const visibleTags = tags.slice(0, 3)
   const visibleMetrics = metrics.slice(0, 3)
 
@@ -61,7 +63,9 @@ export function CaseStudyCard({
         ) : null}
 
         <div className="flex flex-col gap-1">
-          <h3 className="text-title text-pretty">{title}</h3>
+          <h3 id={titleId} className="text-title text-pretty">
+            {title}
+          </h3>
           <p className="text-small text-foreground-soft text-pretty @2xl/card:line-clamp-2">{description}</p>
         </div>
 
@@ -91,7 +95,7 @@ export function CaseStudyCard({
   }
 
   return (
-    <Link href={href} className={cardClassName}>
+    <Link href={href} className={cardClassName} aria-labelledby={titleId}>
       {content}
     </Link>
   )
