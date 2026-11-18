@@ -93,11 +93,14 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
           className={`${study.backdrop ? "bv-backdrop" : "bv-well"} bv-focus-in bv-focus-sequence relative aspect-16/10 overflow-hidden`}
           style={{ "--bv-index": 2 } as CSSProperties}
           data-backdrop={study.backdrop?.color}
+          {...(study.heroImage ? { role: "img", "aria-label": study.heroImage.alt } : {})}
         >
+          {/* The wrapper carries the alt text. A bare <img> also gets VoiceOver's text recognition,
+              which reads every line of text in the mockup (BRI-26). Lightbox images avoid it the same way. */}
           {study.heroImage ? (
             <Image
               src={study.heroImage.src}
-              alt={study.heroImage.alt}
+              alt=""
               fill
               preload
               sizes="(min-width: 80rem) 80rem, 100vw"
@@ -107,16 +110,16 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
         </div>
 
         {study.stats.length > 0 ? (
-          <ScrollReveal as="dl" className="bv-reveal mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 min-[640px]:grid-cols-[repeat(2,minmax(0,1fr))] min-[1100px]:grid-cols-[repeat(4,minmax(0,1fr))]">
+          <ScrollReveal as="ul" className="bv-reveal mt-4 grid grid-cols-[minmax(0,1fr)] gap-8 min-[640px]:grid-cols-[repeat(2,minmax(0,1fr))] min-[1100px]:grid-cols-[repeat(4,minmax(0,1fr))]">
             {study.stats.map((stat, index) => (
-              <div
+              <li
                 key={`${index}-${stat.label}`}
-                className="bv-focus-in bv-reveal-item flex min-w-0 flex-col-reverse justify-end gap-2 border-t border-border pt-5"
+                className="bv-focus-in bv-reveal-item flex min-w-0 flex-col justify-start gap-2 border-t border-border pt-5"
                 style={{ "--bv-index": index + 1 } as CSSProperties}
               >
-                <dt className="text-small text-foreground-soft text-pretty">{stat.label}</dt>
-                <dd className="font-heading text-heading leading-tight text-primary">{stat.value}</dd>
-              </div>
+                <p className="font-heading text-heading leading-tight text-primary">{stat.value}</p>
+                <p className="text-small text-foreground-soft text-pretty">{stat.label}</p>
+              </li>
             ))}
           </ScrollReveal>
         ) : null}
