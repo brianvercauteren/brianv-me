@@ -24,6 +24,7 @@
     "input":                { "$value": "{color.warm.200}" },
     "ring":                 { "$value": "{color.plum.600}", "$description": "Focus outline (3px, 3px offset). 4.17:1 on ivory, 3.66:1 on muted (needs 3). Plum so focus never looks like a pine CTA." },
     "highlight":            { "$value": "{color.sky.400}", "$description": "Decoration only: underlines, quote rules. Never text." },
+    "status-live":          { "$value": "{color.leaf.600}", "$description": "Live indicator dot. Graphic only, never text." },
     "well":                 { "$value": "{color.warm.100}" },
     "pin":                  { "$value": "{color.clay.600}", "$description": "Head of a board pin on the About page. Decorative only." },
     "pin-highlight":        { "$value": "{color.clay.200}", "$description": "The glint on a pin." },

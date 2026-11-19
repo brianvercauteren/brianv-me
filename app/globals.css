@@ -167,6 +167,7 @@
   --radius:               var(--radius-18);
 
   /* Our extra color roles */
+  --status-live: var(--leaf-600);
   --primary-hover:   var(--pine-800);
   --foreground-soft: var(--warm-700);
   --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
@@ -397,6 +398,7 @@
   --color-ring:                 var(--ring);
   --color-foreground-soft:      var(--foreground-soft);
   --color-highlight:            var(--highlight);
+  --color-status-live: var(--status-live);
   --color-well:                 var(--well);
   --color-pin:                  var(--pin);
   --color-pin-highlight:        var(--pin-highlight);
