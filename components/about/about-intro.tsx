@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react"
 
+import { Currently } from "@/components/about/currently"
 import { StickyColumn } from "@/components/about/sticky-column"
 import { FocusHeadline } from "@/components/focus-headline"
 
@@ -23,6 +24,7 @@ export function AboutIntro() {
           (whether it be at parties, piano bars, or karaoke lounges), or planning the next
           adventure around the globe with my partner.
         </p>
+        <Currently />
       </section>
     </StickyColumn>
   )
