@@ -223,6 +223,8 @@
   --focus-rise-lg: 2rem;     /* entrance rise for cards */
   --stagger-step:  100ms;    /* delay between words in a sequence */
   --stagger-sequence: 200ms; /* delay between cards in a sequence */
+  --live-pulse-cycle: 2.4s;
+  --live-pulse-scale: 2.5;
   --lift-distance: -2px;
   --nudge-distance: 2px;   /* trailing-icon hover nudge, per axis (.bv-nudge) */
   --seal-rotate:   -7deg;
@@ -766,6 +768,17 @@
       animation: none;
     }
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bv-live-pulse {
+      animation: bv-live-pulse var(--live-pulse-cycle) var(--easing-out) infinite;
+    }
+  }
+}
+
+@keyframes bv-live-pulse {
+  0% { scale: 1; opacity: 0.5; }
+  50%, 100% { scale: var(--live-pulse-scale); opacity: 0; }
 }
 
 @keyframes bv-focus-in {

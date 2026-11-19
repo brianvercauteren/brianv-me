@@ -17,11 +17,8 @@ export function Currently() {
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="bv-eyebrow flex items-center gap-2 font-sans text-muted-foreground">
           <span aria-hidden="true" className="relative flex size-2 shrink-0">
-            <span
-              className="absolute inset-0 rounded-full bg-status-live opacity-40 motion-safe:animate-ping"
-              style={{ backgroundColor: "var(--status-live)" }}
-            />
-            <span className="relative size-2 rounded-full bg-status-live" style={{ backgroundColor: "var(--status-live)" }} />
+            <span className="absolute inset-0 rounded-full bg-status-live bv-live-pulse" />
+            <span className="relative size-2 rounded-full bg-status-live" />
           </span>
           Currently
         </h2>
@@ -30,7 +27,7 @@ export function Currently() {
         {currently.items.filter(({ text }) => text.trim()).map(({ label, text }) => (
           <div key={label} className="flex items-baseline gap-3">
             <dt className="w-20 shrink-0 wrap-anywhere text-small text-muted-foreground">{label}</dt>
-            <dd className="min-w-0 wrap-anywhere text-foreground-soft">{text}</dd>
+            <dd className="min-w-0 wrap-anywhere text-small text-foreground-soft">{text}</dd>
           </div>
         ))}
       </dl>

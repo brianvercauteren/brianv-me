@@ -125,6 +125,8 @@
     "focus-rise-lg":   { "$type": "dimension",   "$value": "2rem", "$description": "Entrance rise for cards." },
     "stagger-step":    { "$type": "duration",    "$value": "100ms", "$description": "Delay between words in a sequence." },
     "stagger-sequence": { "$type": "duration",   "$value": "200ms", "$description": "Delay between cards in a sequence." },
+    "live-pulse-cycle": { "$type": "duration", "$value": "2.4s", "$description": "Currently dot: one pulse plus the pause before the next. The halo spreads over the first half." },
+    "live-pulse-scale": { "$type": "number", "$value": 2.5, "$description": "Currently dot: how far the halo spreads, as a multiple of the dot’s size." },
     "lift-distance":   { "$type": "dimension",   "$value": "-2px" },
     "nudge-distance":  { "$type": "dimension",   "$value": "2px", "$description": "Trailing-icon hover nudge, per axis, with motion.lift timing. CSS helper: .bv-nudge (+ -up, -down, -up-right). Off under reduced motion." },
     "seal-rotate":     { "$type": "number",      "$value": -7, "$description": "Degrees. Component-level token for the bv seal." },
