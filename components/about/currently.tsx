@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react"
+
 import { currently } from "@/lib/currently"
 
 export function Currently() {
@@ -8,9 +10,21 @@ export function Currently() {
   }).format(new Date(`${currently.updated}-01T00:00:00Z`))
 
   return (
-    <section className="flex flex-col gap-4 rounded-lg bg-well p-6 shadow-well">
+    <section
+      className="bv-fade-in flex flex-col gap-4 rounded-lg bg-well p-6 shadow-well"
+      style={{ "--bv-index": 4 } as CSSProperties}
+    >
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="bv-eyebrow font-sans text-muted-foreground">Currently</h2>
+        <h2 className="bv-eyebrow flex items-center gap-2 font-sans text-muted-foreground">
+          <span aria-hidden="true" className="relative flex size-2 shrink-0">
+            <span
+              className="absolute inset-0 rounded-full bg-status-live opacity-40 motion-safe:animate-ping"
+              style={{ backgroundColor: "var(--status-live)" }}
+            />
+            <span className="relative size-2 rounded-full bg-status-live" style={{ backgroundColor: "var(--status-live)" }} />
+          </span>
+          Currently
+        </h2>
         <time dateTime={currently.updated} className="text-small text-muted-foreground">
           Updated {updated}
         </time>
