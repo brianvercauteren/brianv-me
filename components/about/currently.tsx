@@ -26,12 +26,12 @@ export function Currently() {
       <dl className="flex flex-col gap-3">
         {currently.items.filter(({ text }) => text.trim()).map(({ label, text }) => (
           <div key={label} className="flex items-baseline gap-3">
-            <dt className="w-20 shrink-0 wrap-anywhere text-small text-muted-foreground">{label}</dt>
+            <dt className="w-24 shrink-0 wrap-anywhere text-small font-semibold text-foreground-soft">{label}</dt>
             <dd className="min-w-0 wrap-anywhere text-small text-foreground-soft">{text}</dd>
           </div>
         ))}
       </dl>
-      <time dateTime={currently.updated} className="text-small text-muted-foreground">
+      <time dateTime={currently.updated} className="text-eyebrow text-muted-foreground">
         Updated {updated}
       </time>
     </section>
