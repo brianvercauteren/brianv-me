@@ -25,9 +25,6 @@ export function Currently() {
           </span>
           Currently
         </h2>
-        <time dateTime={currently.updated} className="text-small text-muted-foreground">
-          Updated {updated}
-        </time>
       </div>
       <dl className="flex flex-col gap-3">
         {currently.items.filter(({ text }) => text.trim()).map(({ label, text }) => (
@@ -37,6 +34,9 @@ export function Currently() {
           </div>
         ))}
       </dl>
+      <time dateTime={currently.updated} className="text-small text-muted-foreground">
+        Updated {updated}
+      </time>
     </section>
   )
 }
