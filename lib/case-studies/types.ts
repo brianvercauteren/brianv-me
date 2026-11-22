@@ -50,6 +50,14 @@ export type CaseStudyBlock =
       transitions?: string[]
       goal?: string
     }
+  | {
+      type: "tokenRoles"
+      fromLabel: string
+      toLabel: string
+      source: { name: string; hex: string; detail: string }
+      roles: { hex: string; role: string; detail: string; tokens: string[] }[]
+      caption?: string
+    }
 
 export type CaseStudyFeaturedBlock = Extract<CaseStudyBlock, { type: "image" | "imagePair" | "imageRow" | "video" }>
 

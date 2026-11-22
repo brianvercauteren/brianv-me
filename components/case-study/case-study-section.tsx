@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import { CaseStudyVideo } from "@/components/case-study/case-study-video"
+import { TokenRoles } from "@/components/case-study/token-roles"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import type {
   CaseStudyBlock,
@@ -253,6 +254,16 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
             </p>
           ) : null}
         </figure>
+      )
+    case "tokenRoles":
+      return (
+        <TokenRoles
+          fromLabel={block.fromLabel}
+          toLabel={block.toLabel}
+          source={block.source}
+          roles={block.roles}
+          caption={block.caption}
+        />
       )
   }
 }

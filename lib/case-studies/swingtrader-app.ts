@@ -319,8 +319,16 @@ export const swingtraderApp: CaseStudy = {
           text: "I also wrote a doc mapping every light mode token to its dark mode value. The engineers thanked me for it.",
         },
         {
-          type: "image",
-          alt: "Token anatomy: one color traced from primitive to semantic token to component, in light and dark mode.",
+          type: "tokenRoles",
+          fromLabel: "Light mode",
+          toLabel: "Dark mode",
+          source: { name: "Brand purple", hex: "#563D93", detail: "15 tokens" },
+          roles: [
+            { hex: "#A994FF", role: "Active and selected", detail: "7 tokens", tokens: ["navbar-item-text-active", "navbar-item-bg-active", "link-primary-text", "checkbox-bg-checked", "slider-bg-selected", "slider-endpoint-default", "button-tertiary-stroke-selected"] },
+            { hex: "#563D93", role: "Filled surfaces", detail: "4 tokens, unchanged", tokens: ["button-primary-fill", "header-bg-gradient-left", "segmented-bg-selected", "video-button-fill"] },
+            { hex: "#FFFFFF", role: "Brand ink", detail: "4 tokens", tokens: ["ink-brand", "button-secondary-stroke", "button-secondary-text", "icon-interactive-primary"] },
+          ],
+          caption: "One brand color, three dark-mode roles.",
         },
         { type: "subheading", text: "4. Designing the MVP" },
         {
