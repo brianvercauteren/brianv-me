@@ -19,6 +19,7 @@ function itemIndex(index: number) {
 }
 
 const PAIR_SIZES = "(min-width: 1100px) 35vw, (min-width: 640px) 50vw, 100vw"
+const PORTRAIT_PAIR_SIZES = "(min-width: 41rem) 20rem, 50vw"
 
 function aspectRatio(item: CaseStudyPairItem) {
   return item.width && item.height ? item.width / item.height : 1
@@ -88,7 +89,7 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
       return (
         <div className="grid grid-cols-[minmax(0,1fr)] gap-4 py-2 min-[640px]:grid-cols-[repeat(2,minmax(0,1fr))]">
           {block.columns.map((column, index) => (
-            <section
+            <div
               key={index}
               className={`flex flex-col gap-4 rounded-xl border p-6 ${
                 index === 0 ? "border-border bg-card" : "border-dashed border-border bg-muted"
@@ -104,7 +105,7 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
               {column.note ? (
                 <p className="mt-auto text-small text-muted-foreground text-pretty">{column.note}</p>
               ) : null}
-            </section>
+            </div>
           ))}
         </div>
       )
@@ -117,43 +118,48 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
       )
     case "imagePair": {
       const [first, second] = block.items
-      const pairSizes = wide ? "(min-width: 80rem) 38rem, (min-width: 640px) 50vw, 100vw" : PAIR_SIZES
-  const bothPortrait = isPortrait(first) && isPortrait(second)
-  const hasLabels = Boolean(first.label || second.label)
-  const pairStyle = {
-  "--pair-cols": `minmax(0, ${aspectRatio(first)}fr) minmax(0, ${aspectRatio(second)}fr)`,
-  } as CSSProperties
-  return (
-  <figure className="flex flex-col gap-3 py-4">
-  <div
-  style={pairStyle}
-  className={`grid items-start gap-4 ${bothPortrait ? "grid-cols-(--pair-cols)" : "sm:grid-cols-(--pair-cols)"}${hasLabels ? " grid-rows-[auto_auto]" : ""}`}
-  >
-  {block.items.map((item, index) => {
-  const media =
-  "type" in item ? (
-  <CaseStudyVideo
-  label={item.description}
-  src={item.src}
-  poster={item.poster}
-  width={item.width}
-  height={item.height}
-  sizes={pairSizes}
-  />
-  ) : (
-  <MediaFrame media={item} sizes={pairSizes} />
-  )
-  return hasLabels ? (
-  <div key={index} className={`row-span-2 grid grid-rows-subgrid gap-3 ${REVEAL_ITEM}`} style={itemIndex(index)}>
-  {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
-  <div className="row-start-2">{media}</div>
-  </div>
-  ) : (
-  <div key={index} className={`flex flex-col gap-2 ${REVEAL_ITEM}`} style={itemIndex(index)}>
-  {media}
-  </div>
-  )
-  })}
+      const bothPortrait = isPortrait(first) && isPortrait(second)
+      // Two phone screens are capped (--portrait-pair-max) so they don't render far larger than life on desktop.
+      const pairSizes = bothPortrait
+        ? PORTRAIT_PAIR_SIZES
+        : wide
+          ? "(min-width: 80rem) 38rem, (min-width: 640px) 50vw, 100vw"
+          : PAIR_SIZES
+      const hasLabels = Boolean(first.label || second.label)
+      const pairStyle = {
+        "--pair-cols": `minmax(0, ${aspectRatio(first)}fr) minmax(0, ${aspectRatio(second)}fr)`,
+      } as CSSProperties
+      return (
+        <figure className={`flex flex-col gap-3 py-4${bothPortrait ? " w-full max-w-(--portrait-pair-max)" : ""}${bothPortrait && wide ? " mx-auto" : ""}`}>
+          <div
+            style={pairStyle}
+            className={`grid items-start gap-4 ${bothPortrait ? "grid-cols-(--pair-cols)" : "sm:grid-cols-(--pair-cols)"}${hasLabels ? " grid-rows-[auto_auto]" : ""}`}
+          >
+            {block.items.map((item, index) => {
+              const media =
+                "type" in item ? (
+                  <CaseStudyVideo
+                    label={item.description}
+                    src={item.src}
+                    poster={item.poster}
+                    width={item.width}
+                    height={item.height}
+                    sizes={pairSizes}
+                  />
+                ) : (
+                  <MediaFrame media={item} sizes={pairSizes} />
+                )
+              return hasLabels ? (
+                <div key={index} className={`row-span-2 grid grid-rows-subgrid gap-3 ${REVEAL_ITEM}`} style={itemIndex(index)}>
+                  {item.label ? <p className="bv-eyebrow text-muted-foreground">{item.label}</p> : null}
+                  <div className="row-start-2">{media}</div>
+                </div>
+              ) : (
+                <div key={index} className={`flex flex-col gap-2 ${REVEAL_ITEM}`} style={itemIndex(index)}>
+                  {media}
+                </div>
+              )
+            })}
           </div>
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
@@ -285,9 +291,9 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
           fromLabel={block.fromLabel}
           toLabel={block.toLabel}
           source={block.source}
-  roles={block.roles}
-  example={block.example}
-  caption={block.caption}
+          roles={block.roles}
+          example={block.example}
+          caption={block.caption}
         />
       )
   }
