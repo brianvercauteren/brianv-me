@@ -36,8 +36,20 @@ export const swingtraderApp: CaseStudy = {
   featured: {
     type: "imagePair",
     items: [
-      { label: "Legacy app", alt: "The legacy SwingTrader app's Current Trades screen, with trades on it." },
-      { label: "Final design", alt: "The redesigned Current Trades screen, with the same trades." },
+      {
+        label: "Legacy app",
+        src: "/work/swingtrader-app/cs3-featured-legacy-current-trades.png",
+        width: 780,
+        height: 1603,
+        alt: "The legacy app's Current Trades screen: a dense table of positions with IBD Buy Zone tags, above a purple nav bar with a neon green active tab.",
+      },
+      {
+        label: "Final design",
+        src: "/work/swingtrader-app/cs3-featured-final-current-trades.png",
+        width: 780,
+        height: 1603,
+        alt: "The redesigned Current Trades screen: one card per trade, each with its date, price, change, position size and gain or loss.",
+      },
     ],
   },
   facts: [
@@ -46,6 +58,10 @@ export const swingtraderApp: CaseStudy = {
     { label: "Timeline", value: "March to June 2024 (3 months)" },
     { label: "Scope", value: "MVP redesign, component library, light and dark tokens" },
   ],
+  heroImage: {
+    src: "/work/swingtrader-app/cs3-hero.png",
+    alt: "The redesigned SwingTrader app on four iPhones: the sign-in screen, Current Trades, the Market screen in dark mode, and a trade's setup, goal and stop loss.",
+  },
   cardImage: {
     src: "/work/swingtrader-app/cs3-card-thumb.png",
     alt: "SwingTrader app on two iPhones: the Current Trades list in light mode and the Market screen in dark mode.",
@@ -110,9 +126,17 @@ export const swingtraderApp: CaseStudy = {
           caption: "The legacy app.",
           items: [
             {
-              alt: "The legacy app's Past Trades screen: a neon green active tab on a purple nav bar, and \"No trades found\" shown on top of \"Loading…\".",
+              src: "/work/swingtrader-app/cs3-problem-legacy-past-trades.png",
+              width: 780,
+              height: 1591,
+              alt: "The legacy app's Past Trades screen: a table of past trades under a purple header, with a neon green active tab in the purple nav bar.",
             },
-            { alt: "A raw server error shown in place of the legacy app's screen." },
+            {
+              src: "/work/swingtrader-app/cs3-problem-legacy-server-error.png",
+              width: 780,
+              height: 1591,
+              alt: "A raw server error page, \"Server Error in '/mobile' Application,\" shown in place of the legacy app's screen.",
+            },
           ],
         },
         { type: "subheading", text: "Two attempts, no plan" },
@@ -224,8 +248,26 @@ export const swingtraderApp: CaseStudy = {
           text: "App Store reviews filled in the rest. Three complaints kept coming up: the app crashed, chart screenshots couldn't be pinch-zoomed, and videos from the SwingTrader team never showed up in the app. Performance was engineering's to fix. The other two went straight into the MVP.",
         },
         {
+          type: "quote",
+          text: "I love IBD, their content is second to none. This app barely works. … As much as swingtrader service costs, please make a worthwhile app!",
+          attribution: "Google Play review, 2 stars, February 2025",
+        },
+        {
+          type: "quote",
+          text: "Content is good, but app is so unreliable. ‘Data Refreshing Failed’ every other time I open it up.",
+          attribution: "Google Play review, 2 stars, April 2021",
+        },
+        {
+          type: "quote",
+          text: "You're charging $70 a month. Last app update was almost 2 years ago.",
+          attribution: "Google Play review, 1 star, December 2022",
+        },
+        {
           type: "image",
-          alt: "Part of the thematic analysis board: user test notes grouped into clusters by screen.",
+          src: "/work/swingtrader-app/cs3-approach1-thematic-analysis.png",
+          width: 3406,
+          height: 1110,
+          alt: "Part of the thematic analysis board for the Trades screen: notes grouped into first impressions, confused by the Trades section, and sure about it. Most confused notes ask whether the trades are the user's own or SwingTrader's picks.",
         },
         { type: "subheading", text: "2. Scoping with the people building it" },
         {
@@ -291,11 +333,28 @@ export const swingtraderApp: CaseStudy = {
           text: "The top finding was confusion about whose trades these were. I rebuilt the card's hierarchy around the experts' call: the team's rationale, target, stop loss and position size, plus entry and exit prices with the change between them emphasized. The \"New\" badge stayed, so traders can spot a trade just added to SwingTrader's curated list. The IBD Buy Zone badge came off the Current Trades tab. It showed that a stock was in the buy range the experts set in the trade setup, but it cluttered the cards, and some participants weren't sure at first what it meant.",
         },
         {
-          type: "imagePair",
-          items: [
-            { label: "Inherited design", alt: "A trade card from the inherited design." },
-            { label: "Final design", alt: "The redesigned trade card, built around the experts' call." },
-          ],
+          type: "image",
+          caption: "Legacy app",
+          src: "/work/swingtrader-app/cs3-approach4-card-legacy.png",
+          width: 1170,
+          height: 171,
+          alt: "A legacy trade row for ARKK: position size, price and change, an In IBD Buy Zone tag and the percent change, in one dense line.",
+        },
+        {
+          type: "image",
+          caption: "Inherited design",
+          src: "/work/swingtrader-app/cs3-approach4-card-inherited.png",
+          width: 1170,
+          height: 236,
+          alt: "An inherited-design trade card for AAPL with New and IBD Buy Zone badges, gain or loss, date added, volume change and price.",
+        },
+        {
+          type: "image",
+          caption: "Final design",
+          src: "/work/swingtrader-app/cs3-approach4-card-final.png",
+          width: 1170,
+          height: 336,
+          alt: "The final trade card for RSP: entry date, a New badge, price and change, position size and gain or loss.",
         },
         { type: "subheading", text: "Color that only means \"tap me\"" },
         {
@@ -303,18 +362,52 @@ export const swingtraderApp: CaseStudy = {
           text: "The old app used brand colors on static headers and text, so they looked tappable. I took brand color off anything that wasn't interactive. The neon-green-on-purple nav was fixed at the token level: it now passes contrast, and every screen using those colors changed at once.",
         },
         {
-          type: "imagePair",
-          items: [
-            { label: "Legacy app", alt: "The legacy nav bar: a neon green active tab on a purple fill." },
-            { label: "Final design", alt: "The final nav bar." },
-          ],
+          type: "image",
+          caption: "Legacy app",
+          src: "/work/swingtrader-app/cs3-approach4-nav-legacy.png",
+          width: 1170,
+          height: 243,
+          alt: "The legacy nav bar: a neon green Current Trades tab on a purple fill, next to Past Trades, Market Action, Recent Alerts and More.",
         },
         {
-          type: "imagePair",
-          items: [
-            { label: "Legacy app", alt: "A static header in brand color, before." },
-            { label: "Final design", alt: "The same static header without brand color, after." },
-          ],
+          type: "image",
+          caption: "Inherited design",
+          src: "/work/swingtrader-app/cs3-approach4-nav-inherited.png",
+          width: 1170,
+          height: 289,
+          alt: "The inherited design's nav bar: Trades active in a purple square, then Market, Alerts, Performance and More.",
+        },
+        {
+          type: "image",
+          caption: "Final design",
+          src: "/work/swingtrader-app/cs3-approach4-nav-final.png",
+          width: 1170,
+          height: 297,
+          alt: "The final nav bar: Trades active in a purple square, then Market, Alerts, Videos and More, with Dow Jones icons.",
+        },
+        {
+          type: "image",
+          caption: "Legacy app",
+          src: "/work/swingtrader-app/cs3-approach4-header-legacy.png",
+          width: 1170,
+          height: 182,
+          alt: "The legacy app's header: \"Current Trades\" in capitals on a purple bar.",
+        },
+        {
+          type: "image",
+          caption: "Inherited design",
+          src: "/work/swingtrader-app/cs3-approach4-header-inherited.png",
+          width: 1170,
+          height: 403,
+          alt: "The inherited design's header: a SwingTrader wordmark, a large \"Trades\" title and Current, Past and Watchlist tabs on a purple gradient.",
+        },
+        {
+          type: "image",
+          caption: "Final design",
+          src: "/work/swingtrader-app/cs3-approach4-header-final.png",
+          width: 1170,
+          height: 373,
+          alt: "The final header: a centered \"Trades\" title in the standard iOS style, with Current and Past tabs on a purple gradient.",
         },
         { type: "subheading", text: "Icons from the Dow Jones family" },
         {
@@ -324,10 +417,19 @@ export const swingtraderApp: CaseStudy = {
         {
           type: "imagePair",
           items: [
-            { label: "Inherited design", alt: "The empty Trades screen in the inherited design." },
+            {
+              label: "Inherited design",
+              src: "/work/swingtrader-app/cs3-approach4-empty-inherited.png",
+              width: 780,
+              height: 1689,
+              alt: "The empty Trades screen in the inherited design: a purple \"No current trades\" title, Current, Past and Watchlist tabs, and Performance in the nav.",
+            },
             {
               label: "Final design",
-              alt: "The empty Trades screen in the final design, with Dow Jones icons, the standard iOS header and Videos in the nav.",
+              src: "/work/swingtrader-app/cs3-approach4-empty-final.png",
+              width: 780,
+              height: 1688,
+              alt: "The empty Trades screen in the final design: a dark \"No current trades\" title, Current and Past tabs, the standard iOS header, and Videos in the nav.",
             },
           ],
         },
