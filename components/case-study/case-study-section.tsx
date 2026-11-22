@@ -261,8 +261,9 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
           fromLabel={block.fromLabel}
           toLabel={block.toLabel}
           source={block.source}
-          roles={block.roles}
-          caption={block.caption}
+  roles={block.roles}
+  example={block.example}
+  caption={block.caption}
         />
       )
   }

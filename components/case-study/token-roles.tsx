@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react"
-import { ArrowDown } from "lucide-react"
+import { ArrowDown, ArrowLeftRight } from "lucide-react"
 import { MediaCaption } from "@/components/case-study/case-study-media"
 import type { CaseStudyBlock } from "@/lib/case-studies/types"
 
@@ -12,7 +12,7 @@ function itemIndex(index: number) {
   return { "--bv-index": index + 1 } as CSSProperties
 }
 
-export function TokenRoles({ fromLabel, toLabel, source, roles, caption }: Omit<TokenRolesBlock, "type">) {
+export function TokenRoles({ fromLabel, toLabel, source, roles, example, caption }: Omit<TokenRolesBlock, "type">) {
   return (
     <figure className="flex flex-col gap-3 py-4">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border border-border bg-card p-6 min-[640px]:grid-cols-[auto_2rem_minmax(0,1fr)] min-[640px]:grid-rows-[auto_1fr] min-[640px]:gap-x-0 min-[640px]:gap-y-4">
@@ -53,6 +53,29 @@ export function TokenRoles({ fromLabel, toLabel, source, roles, caption }: Omit<
             </li>
           ))}
         </ul>
+        {example ? (
+          <div className="flex flex-col gap-4 border-t border-border pt-6 min-[640px]:col-span-3 min-[640px]:col-start-1 min-[640px]:row-start-3 min-[640px]:mt-2">
+            <p className="bv-eyebrow text-muted-foreground">{example.label}</p>
+            <div aria-hidden="true" className="flex flex-col gap-4 min-[640px]:flex-row">
+              {example.modes.map((mode) => (
+                <div key={mode.name} className="flex flex-1 flex-col gap-2">
+                  <p className="text-small text-foreground-soft">{mode.name}</p>
+                  <div className={`flex justify-center rounded-lg px-4 py-3 ${SWATCH}`} style={{ backgroundColor: mode.surface }}>
+                    <div className="flex flex-col items-center gap-1">
+                      <span className="flex size-10 items-center justify-center rounded-md" style={{ backgroundColor: mode.pill }}>
+                        <ArrowLeftRight className="size-5" style={{ color: mode.icon }} />
+                      </span>
+                      <span className="text-tag font-semibold" style={{ color: mode.text }}>
+                        Trades
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {example.note ? <p className="text-small text-muted-foreground text-pretty">{example.note}</p> : null}
+          </div>
+        ) : null}
       </div>
       <MediaCaption caption={caption} />
     </figure>

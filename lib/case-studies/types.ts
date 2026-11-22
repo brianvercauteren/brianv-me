@@ -56,6 +56,11 @@ export type CaseStudyBlock =
       toLabel: string
       source: { name: string; hex: string; detail: string }
       roles: { hex: string; role: string; detail: string; tokens: string[] }[]
+      example?: {
+        label: string
+        modes: { name: string; surface: string; pill: string; icon: string; text: string }[]
+        note?: string
+      }
       caption?: string
     }
 

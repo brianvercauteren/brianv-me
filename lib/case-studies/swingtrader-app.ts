@@ -328,6 +328,14 @@ export const swingtraderApp: CaseStudy = {
             { hex: "#563D93", role: "Filled surfaces", detail: "4 tokens, unchanged", tokens: ["button-primary-fill", "header-bg-gradient-left", "segmented-bg-selected", "video-button-fill"] },
             { hex: "#FFFFFF", role: "Brand ink", detail: "4 tokens", tokens: ["ink-brand", "button-secondary-stroke", "button-secondary-text", "icon-interactive-primary"] },
           ],
+          example: {
+            label: "Applied to the nav bar's active tab",
+            modes: [
+              { name: "Light", surface: "#FFFFFF", pill: "#563D93", icon: "#FFFFFF", text: "#563D93" },
+              { name: "Dark", surface: "#121726", pill: "#A994FF", icon: "#121726", text: "#A994FF" },
+            ],
+            note: "Active tab label contrast: 8.45:1 in light mode and 7.11:1 in dark (AAA). The legacy app's neon green also passed, at 6.18:1 (AA).",
+          },
           caption: "One brand color, three dark-mode roles.",
         },
         { type: "subheading", text: "4. Designing the MVP" },
