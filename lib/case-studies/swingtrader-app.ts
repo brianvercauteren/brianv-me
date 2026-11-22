@@ -245,7 +245,7 @@ export const swingtraderApp: CaseStudy = {
         },
         {
           type: "paragraph",
-          text: "App Store reviews filled in the rest. Three complaints kept coming up: the app crashed, chart screenshots couldn't be pinch-zoomed, and videos from the SwingTrader team never showed up in the app. Performance was engineering's to fix. The other two went straight into the MVP.",
+          text: "App Store and Google Play reviews filled the rest. Three complaints kept coming up: the app crashed, chart screenshots couldn't be pinch-zoomed, and videos from the SwingTrader team never showed up in the app. Performance was engineering's to fix. The other two went straight into the MVP.",
         },
         {
           type: "quote",
@@ -254,13 +254,13 @@ export const swingtraderApp: CaseStudy = {
         },
         {
           type: "quote",
-          text: "Content is good, but app is so unreliable. ‘Data Refreshing Failed’ every other time I open it up.",
-          attribution: "Google Play review, 2 stars, April 2021",
+          text: "If you use your fingers to try and zoom out nothing happens.",
+          attribution: "App Store review, 2 stars, August 2020",
         },
         {
           type: "quote",
-          text: "You're charging $70 a month. Last app update was almost 2 years ago.",
-          attribution: "Google Play review, 1 star, December 2022",
+          text: "…when there is an alert, you have to play a game of where's Waldo to actually see what the alert symbol is.",
+          attribution: "App Store review, 1 star, February 2023",
         },
         {
           type: "image",
@@ -312,7 +312,7 @@ export const swingtraderApp: CaseStudy = {
         },
         {
           type: "paragraph",
-          text: "That one choice did three jobs. It replaced the hard-coded values I'd inherited. It let me switch the whole app between light and dark mode. And it gave me one place to fix the colors that failed contrast, instead of hunting them down screen by screen.",
+          text: "That one choice did three jobs. It replaced the hard-coded values I'd inherited. It let me switch the whole app between light and dark mode. And it gave me one place to change a color or value, instead of hunting it down screen by screen.",
         },
         {
           type: "paragraph",
