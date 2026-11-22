@@ -146,6 +146,7 @@
     "gutter":      { "$value": "1.5rem", "$description": "CSS: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right)) so content clears the camera cutout in landscape." },
     "section-gap": { "$value": "4rem" },
     "column-gap":  { "$value": "4.5rem" },
+    "portrait-pair-max": { "$value": "41rem", "$description": "656px. Max width of an image pair when both items are portrait (phone screens): 2 × 20rem plus the 1rem gap, so phones never render far larger than life. CSS: --portrait-pair-max." },
     "header-clearance": { "$value": "7rem", "$description": "Space content needs below the fixed header" },
     "tag-pad-x":   { "$value": "0.625rem", "$description": "10px. CSS: calc(var(--spacing) * 2.5)" },
     "tag-pad-y":   { "$value": "0.25rem",  "$description": "4px. CSS: calc(var(--spacing) * 1)" },

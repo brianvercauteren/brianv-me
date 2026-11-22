@@ -15,7 +15,7 @@ export function HomeIntro() {
     >
       <p className="bv-eyebrow text-muted-foreground">Brian Vercauteren</p>
       <h1 id="home-intro-heading" className="text-hero text-balance">
-        <FocusHeadline text="Clear design for products that can't be simple." />
+        <FocusHeadline text="Clear design for products that aren't always simple." />
       </h1>
       <p
         className="bv-fade-in text-foreground-soft text-pretty"

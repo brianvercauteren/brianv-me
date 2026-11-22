@@ -244,6 +244,7 @@
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
   --section-gap: 4rem;
   --column-gap:  4.5rem;
+  --portrait-pair-max: 41rem; /* two phone screens side by side: 2 × 20rem + the 1rem gap */
   --header-clearance: 7rem;
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
