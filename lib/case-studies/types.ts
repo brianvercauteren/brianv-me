@@ -63,6 +63,7 @@ export type CaseStudyBlock =
       }
       caption?: string
     }
+  | { type: "scope"; columns: { title: string; items: string[]; note?: string }[] }
 
 export type CaseStudyFeaturedBlock = Extract<CaseStudyBlock, { type: "image" | "imagePair" | "imageRow" | "video" }>
 

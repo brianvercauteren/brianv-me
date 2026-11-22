@@ -305,6 +305,13 @@ export const swingtraderApp: CaseStudy = {
           type: "paragraph",
           text: "Nothing was thrown away. I archived the designs, and each feature moved to the backlog, ready to come back when the team had room. For the first time, design and engineering were looking at the same plan.",
         },
+        {
+          type: "scope",
+          columns: [
+            { title: "In v1", items: ["Trades: Current and Past", "Market", "Alerts", "Videos", "More"], note: "iOS and Android, in light and dark mode." },
+            { title: "Backlog", items: ["Position size calculator", "Performance tab", "Watchlists", "FAQs", "Filter improvements"], note: "Designs archived, ready for a later release." },
+          ],
+        },
         { type: "subheading", text: "3. Building the system before the screens" },
         {
           type: "paragraph",

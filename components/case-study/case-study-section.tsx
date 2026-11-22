@@ -84,6 +84,30 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
           ))}
         </ul>
       )
+    case "scope":
+      return (
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 py-2 min-[640px]:grid-cols-[repeat(2,minmax(0,1fr))]">
+          {block.columns.map((column, index) => (
+            <section
+              key={index}
+              className={`flex flex-col gap-4 rounded-xl border p-6 ${
+                index === 0 ? "border-border bg-card" : "border-dashed border-border bg-muted"
+              } ${REVEAL_ITEM}`}
+              style={itemIndex(index)}
+            >
+              <h4 className="bv-eyebrow text-muted-foreground">{column.title}</h4>
+              <ul className="flex flex-col gap-2 text-foreground">
+                {column.items.map((item, itemIdx) => (
+                  <li key={itemIdx}>{item}</li>
+                ))}
+              </ul>
+              {column.note ? (
+                <p className="mt-auto text-small text-muted-foreground text-pretty">{column.note}</p>
+              ) : null}
+            </section>
+          ))}
+        </div>
+      )
     case "image":
       return (
         <figure className="flex flex-col gap-3 py-4">
