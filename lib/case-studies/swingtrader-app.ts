@@ -115,7 +115,7 @@ export const swingtraderApp: CaseStudy = {
         },
         {
           type: "paragraph",
-          text: "The app was falling behind the rest of IBD: slow, buggy and hard to read. At its worst, it showed a raw server error instead of a screen. The nav bar put a neon green active tab on a vibrant purple fill. It failed contrast, and it looked like something out of the dot-com era.",
+          text: "The app was falling behind the rest of IBD: slow, buggy and hard to read. At its worst, it showed a raw server error instead of a screen. The nav bar put a neon green active tab on a vibrant purple fill. It passed contrast, but it was loud and unbalanced, and it looked like something out of the dot-com era.",
         },
         {
           type: "paragraph",
@@ -202,32 +202,32 @@ export const swingtraderApp: CaseStudy = {
             {
               eyebrow: "Step 1",
               title: "Synthesize",
-              body: "[Find what traders needed in the user tests and reviews.]",
-              tag: "[Thematic analysis]",
+              body: "Find what traders needed in the user tests and reviews.",
+              tag: "Thematic analysis",
             },
             {
               eyebrow: "Step 2",
               title: "Scope",
-              body: "[Turn the findings into a plan three engineers could build.]",
-              tag: "[MVP scoping]",
+              body: "Turn the findings into a plan three engineers could build.",
+              tag: "MVP scoping",
             },
             {
               eyebrow: "Step 3",
               title: "System",
-              body: "[One token-based library, so the plan is cheap to change.]",
-              tag: "[Design tokens]",
+              body: "One token-based library, so the plan is cheap to change.",
+              tag: "Design tokens",
             },
             {
               eyebrow: "Step 4",
               title: "Screens",
-              body: "[Design the MVP on the system, in light and dark.]",
-              tag: "[MVP screens]",
+              body: "Design the MVP on the system, in light and dark.",
+              tag: "MVP screens",
             },
           ],
           transitions: [
-            "[The findings showed what v1 had to hold]",
-            "[With scope set, the foundation came first]",
-            "[Tokens made every screen cheap to change]",
+            "The findings showed what v1 had to hold",
+            "With scope set, the foundation came first",
+            "Tokens made every screen cheap to change",
           ],
         },
         { type: "subheading", text: "1. Starting with what the tests already said" },
@@ -292,8 +292,8 @@ export const swingtraderApp: CaseStudy = {
               text: "Participants expected a list of questions and found videos, Scorecard and Webinars. A customer support link covered v1.",
             },
             {
-              lead: "Company logo thumbnails.",
-              text: "There was no reliable source for logo images, and broken logos outweighed the delight.",
+              lead: "Logos and filters.",
+              text: "Company logo thumbnails had no reliable image source, and broken logos outweighed the delight. Filters on Past Trades were scaled back too, with fuller filtering saved for later.",
             },
           ],
         },
@@ -359,7 +359,7 @@ export const swingtraderApp: CaseStudy = {
         { type: "subheading", text: "Color that only means \"tap me\"" },
         {
           type: "paragraph",
-          text: "The old app used brand colors on static headers and text, so they looked tappable. I took brand color off anything that wasn't interactive. The neon-green-on-purple nav was fixed at the token level: it now passes contrast, and every screen using those colors changed at once.",
+          text: "The old app used brand colors on static headers and text, so they looked tappable. I took brand color off anything that wasn't interactive. The neon-green-on-purple nav was rebuilt at the token level. It already passed contrast, but the new colors are calmer and more balanced, and every screen using them changed at once.",
         },
         {
           type: "image",
