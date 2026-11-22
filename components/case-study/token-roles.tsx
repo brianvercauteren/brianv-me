@@ -19,9 +19,10 @@ export function TokenRoles({ fromLabel, toLabel, source, roles, example, caption
         <p className="bv-eyebrow text-muted-foreground min-[640px]:col-start-1 min-[640px]:row-start-1 min-[640px]:pr-6">
           {fromLabel}
         </p>
-        <div className="flex items-center gap-4 min-[640px]:col-start-1 min-[640px]:row-start-2 min-[640px]:flex-col min-[640px]:items-start min-[640px]:self-center min-[640px]:pr-6">
+        {/* From 640px the name sits absolutely under the swatch, so the swatch alone is centered and meets the branch line. */}
+        <div className="flex items-center gap-4 min-[640px]:relative min-[640px]:col-start-1 min-[640px]:row-start-2 min-[640px]:min-w-48 min-[640px]:self-center min-[640px]:pr-6">
           <span aria-hidden="true" className={`size-16 rounded-lg min-[640px]:size-24 ${SWATCH}`} style={{ backgroundColor: source.hex }} />
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1 min-[640px]:absolute min-[640px]:top-full min-[640px]:right-6 min-[640px]:left-0 min-[640px]:mt-4">
             <p className="font-sans text-body font-semibold text-foreground">{source.name}</p>
             <p className="text-small text-foreground-soft">
               {source.hex} &middot; {source.detail}
@@ -39,7 +40,7 @@ export function TokenRoles({ fromLabel, toLabel, source, roles, example, caption
           {roles.map((role, index) => (
             <li
               key={index}
-              className={`relative flex items-center gap-4 min-[640px]:py-3 min-[640px]:pl-6 min-[640px]:before:absolute min-[640px]:before:inset-y-0 min-[640px]:before:left-0 min-[640px]:before:w-px min-[640px]:before:bg-border min-[640px]:first:before:top-1/2 min-[640px]:last:before:bottom-1/2 min-[640px]:after:absolute min-[640px]:after:top-1/2 min-[640px]:after:left-0 min-[640px]:after:h-px min-[640px]:after:w-6 min-[640px]:after:bg-border ${REVEAL_ITEM}`}
+              className={`relative flex items-start gap-4 min-[640px]:items-center min-[640px]:py-3 min-[640px]:pl-6 min-[640px]:before:absolute min-[640px]:before:inset-y-0 min-[640px]:before:left-0 min-[640px]:before:w-px min-[640px]:before:bg-border min-[640px]:first:before:top-1/2 min-[640px]:last:before:bottom-1/2 min-[640px]:after:absolute min-[640px]:after:top-1/2 min-[640px]:after:left-0 min-[640px]:after:h-px min-[640px]:after:w-6 min-[640px]:after:bg-border ${REVEAL_ITEM}`}
               style={itemIndex(index)}
             >
               <span aria-hidden="true" className={`size-10 rounded-md ${SWATCH}`} style={{ backgroundColor: role.hex }} />
