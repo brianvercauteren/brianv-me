@@ -87,11 +87,15 @@
   /* Feedback (new, for form errors) */
   --brick-600: #A3432B;
 
+  /* BV mark (site header and mobile menu) */
+  --mark-rose: #E07FAE;
+  --mark-sky:  #1EA7D8;
+  --mark-sun:  #F2A91E;
+
   /* Type */
   --font-family-fraunces: var(--font-fraunces, "Fraunces"), Georgia, serif;
   --font-family-instrument: var(--font-instrument-sans, "Instrument Sans"), system-ui, sans-serif;
   /* Temporary: headline candidates for the /directions review */
-  --font-family-schibsted: var(--font-schibsted-grotesk, "Schibsted Grotesk"), system-ui, sans-serif;
   --font-family-gabarito:  var(--font-gabarito, "Gabarito"), system-ui, sans-serif;
 
   --font-weight-regular: 400;
@@ -177,6 +181,11 @@
   --well:            var(--warm-100);
   --pin:                  var(--clay-600);   /* head of a board pin (About page) */
   --pin-highlight:        var(--clay-200);   /* the glint on a pin */
+  /* BV mark */
+  --mark-stem:   var(--mark-rose);
+  --mark-top:    var(--mark-sky);
+  --mark-bottom: var(--mark-sun);
+  --mark-letter: var(--foreground);
   /* Sweep backdrops behind case study images. Decoration only: never text or numbers. */
   --backdrop-sky-lit:   var(--sky-200);
   --backdrop-sky-shade: var(--sky-400);

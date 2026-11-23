@@ -66,6 +66,11 @@
     },
     "brick": {
       "600": { "$value": "#A3432B", "$description": "New: form errors" }
+    },
+    "mark": {
+      "rose": { "$value": "#E07FAE", "$description": "BV mark stem" },
+      "sky":  { "$value": "#1EA7D8", "$description": "BV mark top bowl" },
+      "sun":  { "$value": "#F2A91E", "$description": "BV mark bottom bowl" }
     }
   },
   "fontFamily": {

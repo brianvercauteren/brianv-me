@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowUp, ArrowUpRight, ChevronLeft, ChevronRight, Menu, X } from "lucide-react"
 
 import { ContactOptions } from "@/components/contact-options"
-import { Seal } from "@/components/seal"
+import { Mark } from "@/components/mark"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { getCurrentSectionId } from "@/lib/current-section"
 import { site } from "@/lib/site"
@@ -321,7 +321,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                 >
                   <Link href="/" onClick={closeMenu} className={menuRowClassName}>
                     <span className="flex items-center gap-3 text-sm text-muted-foreground">
-                      <Seal size={36} decorative />
+                      <Mark size={24} decorative />
                       Home
                     </span>
                   </Link>

@@ -1,7 +1,7 @@
 import Link from "next/link"
 
 import { ContactMenu } from "@/components/contact-menu"
-import { Seal } from "@/components/seal"
+import { Mark } from "@/components/mark"
 import { site } from "@/lib/site"
 
 const navItemClassName =
@@ -14,9 +14,9 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="Brian Vercauteren, home"
-          className="pointer-events-auto rounded-full"
+          className="pointer-events-auto rounded-sm"
         >
-          <Seal size={52} decorative />
+          <Mark size={32} decorative />
         </Link>
         <nav
           aria-label="Main"
