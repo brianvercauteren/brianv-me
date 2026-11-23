@@ -20,20 +20,25 @@ export function Seal({ size = 104, className, decorative = false }: SealProps) {
         : { role: "img", "aria-label": "bv seal" })}
       className={cn("bv-seal block", className)}
     >
-      <circle cx="60" cy="60" r="56" style={{ fill: "var(--primary)" }} />
-      <circle
-        cx="60"
-        cy="60"
-        r="49"
-        strokeWidth="2"
-        style={{ fill: "none", stroke: "var(--primary-foreground)" }}
-      />
+      {/* Two hairline rings, no fill, so the seal doesn't read as a
+          pine button next to the hero CTA (BRI-107). */}
+      {[56, 49].map((r) => (
+        <circle
+          key={r}
+          cx="60"
+          cy="60"
+          r={r}
+          strokeWidth="1"
+          vectorEffect="non-scaling-stroke"
+          style={{ fill: "none", stroke: "var(--foreground)" }}
+        />
+      ))}
       {sealLetters.map((letter) => (
         <path
           key={letter.transform}
           transform={letter.transform}
           d={letter.d}
-          style={{ fill: "var(--primary-foreground)" }}
+          style={{ fill: "var(--foreground)" }}
         />
       ))}
     </svg>
