@@ -90,6 +90,9 @@
   /* Type */
   --font-family-fraunces: var(--font-fraunces, "Fraunces"), Georgia, serif;
   --font-family-instrument: var(--font-instrument-sans, "Instrument Sans"), system-ui, sans-serif;
+  /* Temporary: headline candidates for the /directions review */
+  --font-family-schibsted: var(--font-schibsted-grotesk, "Schibsted Grotesk"), system-ui, sans-serif;
+  --font-family-gabarito:  var(--font-gabarito, "Gabarito"), system-ui, sans-serif;
 
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -356,6 +359,60 @@
   --paper-width:  8.5in;
   --paper-height: 11in;
   --paper-margin: 0.5in;
+}
+
+
+/* --------------------------------------------------------------------------
+   2c-temp. ART DIRECTIONS (temporary, for the /directions review only).
+   Set on <html data-direction="…"> by components/direction-switcher.tsx.
+   Each scope swaps the seven warm primitives, so the semantic roles, the
+   inverse theme and the shadow tint follow without component changes.
+   Contrast (WCAG 2.x): muted ink on page >= 5.35:1, on the well >= 4.81:1,
+   warm-200 on pine-700 >= 4.89:1.
+   -------------------------------------------------------------------------- */
+:root[data-direction="restrained"] {
+  /* Cool neutrals */
+  --warm-25:  #FFFFFF;
+  --warm-50:  #F7F8FA;
+  --warm-100: #ECEEF1;
+  --warm-200: #D5D9DF;
+  --warm-500: #5F6670;
+  --warm-700: #3F444C;
+  --warm-900: #131418;
+
+  --font-heading:          var(--font-family-instrument);
+  --font-heading-settings: normal;
+  --font-heading-weight:   var(--font-weight-semibold);
+}
+
+:root[data-direction="cut-paper"] {
+  /* Neutral greys */
+  --warm-25:  #FFFFFF;
+  --warm-50:  #FAFAFA;
+  --warm-100: #EFEFEF;
+  --warm-200: #DADADA;
+  --warm-500: #636363;
+  --warm-700: #424242;
+  --warm-900: #141414;
+
+  --font-heading:          var(--font-family-schibsted);
+  --font-heading-settings: normal;
+  --font-heading-weight:   var(--font-weight-bold);
+}
+
+:root[data-direction="patchwork"] {
+  /* Pine-tinted neutrals */
+  --warm-25:  #FAFBF9;
+  --warm-50:  #F3F5F2;
+  --warm-100: #E5EAE4;
+  --warm-200: #CAD3C8;
+  --warm-500: #5E675F;
+  --warm-700: #3F4740;
+  --warm-900: #18201C;
+
+  --font-heading:          var(--font-family-gabarito);
+  --font-heading-settings: normal;
+  --font-heading-weight:   var(--font-weight-bold);
 }
 
 

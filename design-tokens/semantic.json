@@ -205,6 +205,66 @@
         "paper-height": { "$value": "11in" },
         "paper-margin": { "$value": "0.5in" }
       }
+    },
+    "direction-restrained": {
+      "$description": "Temporary: art direction for the /directions review, not for production. CSS: :root[data-direction=\"restrained\"]. Overrides the seven warm primitives (cool neutrals) and the heading font; semantic roles, the inverse theme and the shadow tint follow. Muted ink 5.35:1+ on page, 4.81:1+ on the well; warm.200 4.89:1+ on pine.700.",
+      "color": {
+        "$type": "color",
+        "warm": {
+          "25":  { "$value": "#FFFFFF" },
+          "50":  { "$value": "#F7F8FA" },
+          "100": { "$value": "#ECEEF1" },
+          "200": { "$value": "#D5D9DF" },
+          "500": { "$value": "#5F6670" },
+          "700": { "$value": "#3F444C" },
+          "900": { "$value": "#131418" }
+        }
+      },
+      "font": {
+        "heading":          { "$type": "fontFamily", "$value": "{fontFamily.instrument}" },
+        "heading-settings": { "$type": "string",     "$value": "normal", "$description": "SOFT and WONK are Fraunces-only axes" },
+        "heading-weight":   { "$type": "fontWeight", "$value": "{fontWeight.semibold}" }
+      }
+    },
+    "direction-cut-paper": {
+      "$description": "Temporary: art direction for the /directions review, not for production. CSS: :root[data-direction=\"cut-paper\"]. Overrides the seven warm primitives (neutral greys) and the heading font; semantic roles, the inverse theme and the shadow tint follow. Muted ink 5.35:1+ on page, 4.81:1+ on the well; warm.200 4.89:1+ on pine.700.",
+      "color": {
+        "$type": "color",
+        "warm": {
+          "25":  { "$value": "#FFFFFF" },
+          "50":  { "$value": "#FAFAFA" },
+          "100": { "$value": "#EFEFEF" },
+          "200": { "$value": "#DADADA" },
+          "500": { "$value": "#636363" },
+          "700": { "$value": "#424242" },
+          "900": { "$value": "#141414" }
+        }
+      },
+      "font": {
+        "heading":          { "$type": "fontFamily", "$value": "{fontFamily.schibsted}" },
+        "heading-settings": { "$type": "string",     "$value": "normal", "$description": "SOFT and WONK are Fraunces-only axes" },
+        "heading-weight":   { "$type": "fontWeight", "$value": "{fontWeight.bold}" }
+      }
+    },
+    "direction-patchwork": {
+      "$description": "Temporary: art direction for the /directions review, not for production. CSS: :root[data-direction=\"patchwork\"]. Overrides the seven warm primitives (pine-tinted neutrals) and the heading font; semantic roles, the inverse theme and the shadow tint follow. Muted ink 5.35:1+ on page, 4.81:1+ on the well; warm.200 4.89:1+ on pine.700.",
+      "color": {
+        "$type": "color",
+        "warm": {
+          "25":  { "$value": "#FAFBF9" },
+          "50":  { "$value": "#F3F5F2" },
+          "100": { "$value": "#E5EAE4" },
+          "200": { "$value": "#CAD3C8" },
+          "500": { "$value": "#5E675F" },
+          "700": { "$value": "#3F4740" },
+          "900": { "$value": "#18201C" }
+        }
+      },
+      "font": {
+        "heading":          { "$type": "fontFamily", "$value": "{fontFamily.gabarito}" },
+        "heading-settings": { "$type": "string",     "$value": "normal", "$description": "SOFT and WONK are Fraunces-only axes" },
+        "heading-weight":   { "$type": "fontWeight", "$value": "{fontWeight.bold}" }
+      }
     }
   }
 }

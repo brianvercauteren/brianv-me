@@ -71,7 +71,9 @@
   "fontFamily": {
     "$type": "fontFamily",
     "fraunces":   { "$value": ["Fraunces", "Georgia", "serif"] },
-    "instrument": { "$value": ["Instrument Sans", "system-ui", "sans-serif"] }
+    "instrument": { "$value": ["Instrument Sans", "system-ui", "sans-serif"] },
+    "schibsted":  { "$value": ["Schibsted Grotesk", "system-ui", "sans-serif"], "$description": "Temporary: Cut paper headline candidate for the /directions review" },
+    "gabarito":   { "$value": ["Gabarito", "system-ui", "sans-serif"], "$description": "Temporary: Patchwork headline candidate for the /directions review" }
   },
   "fontWeight": {
     "$type": "fontWeight",
