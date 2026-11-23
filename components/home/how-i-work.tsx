@@ -1,14 +1,35 @@
-import type { CSSProperties } from "react"
+"use client"
 
+import { useState, type CSSProperties } from "react"
+import { Pause, Play } from "lucide-react"
+
+import { FoundationCascade } from "@/components/home/loops/foundation-cascade"
 import { ScrollReveal } from "@/components/scroll-reveal"
+import { Button } from "@/components/ui/button"
 import { principles } from "@/lib/principles"
 
+const FOUNDATIONS_INDEX = 2
+
 export function HowIWork() {
+  const [playing, setPlaying] = useState(true)
+
   return (
     <section aria-labelledby="how-i-work-heading" className="col-span-full flex flex-col gap-6 pb-(--section-gap)">
-      <h2 id="how-i-work-heading" className="text-heading text-balance">
-        How I work
-      </h2>
+      <div className="flex items-center justify-between gap-4">
+        <h2 id="how-i-work-heading" className="text-heading text-balance">
+          How I work
+        </h2>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={playing ? "Pause animations" : "Play animations"}
+          aria-pressed={!playing}
+          onClick={() => setPlaying((current) => !current)}
+          className="motion-reduce:hidden"
+        >
+          {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+        </Button>
+      </div>
       <p className="text-body text-foreground-soft text-pretty max-w-prose">
         Because my process changes with each project, I try to stay grounded in these core principles:
       </p>
@@ -20,7 +41,12 @@ export function HowIWork() {
             className="bv-focus-in bv-focus-sequence row-span-3 grid grid-rows-subgrid gap-y-1"
             style={{ "--bv-index": index + 1 } as CSSProperties}
           >
-            <div aria-hidden="true" className="mb-3 size-32 justify-self-start rounded-sm bg-well" />
+            <div
+              aria-hidden="true"
+              className="mb-3 flex size-32 items-center justify-center justify-self-start rounded-sm bg-well"
+            >
+              {index === FOUNDATIONS_INDEX && <FoundationCascade playing={playing} />}
+            </div>
             <h3 className="text-title text-pretty">{principle.title}</h3>
             <p className="text-small text-foreground-soft text-pretty">{principle.body}</p>
           </ScrollReveal>

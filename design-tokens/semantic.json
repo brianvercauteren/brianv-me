@@ -138,7 +138,13 @@
     "pin-in-easing":      { "$type": "cubicBezier", "$value": "{easing.out}" },
     "pin-pop-delay":      { "$type": "duration",    "$value": "{duration.600}", "$description": "About board pin-in: the pin pops in this long after the print starts, as it lands. CSS: var(--duration-600). The pop uses motion.spring." },
     "pin-in-scale":       { "$type": "number",      "$value": 1.04, "$description": "About board pin-in: the print's starting scale, pressed down to 1 from its centre. CSS: --pin-in-scale. Under reduced motion: a plain fade, no scale and no pin pop." },
-    "pin-in-sway":        { "$type": "number",      "$value": 0.2, "$description": "About board pin-in: the push a print gets as its pin pop ends, in radians per second, alternating direction in board order. The pendulum (stiffness, damping) settles it; 0.2 peaks at about 1.25 degrees. CSS: --pin-in-sway. None under reduced motion." }
+    "pin-in-sway":        { "$type": "number",      "$value": 0.2, "$description": "About board pin-in: the push a print gets as its pin pop ends, in radians per second, alternating direction in board order. The pendulum (stiffness, damping) settles it; 0.2 peaks at about 1.25 degrees. CSS: --pin-in-sway. None under reduced motion." },
+    "cascade-beat":       { "$type": "duration",    "$value": "420ms", "$description": "Home Foundations token cascade: from the bottom-middle block changing to the first ripple. CSS: --cascade-beat." },
+    "cascade-row-step":   { "$type": "duration",    "$value": "220ms", "$description": "Token cascade: delay between rows as the change ripples up. CSS: --cascade-row-step." },
+    "cascade-side-step":  { "$type": "duration",    "$value": "90ms", "$description": "Token cascade: how long a row's side blocks follow its middle block. CSS: --cascade-side-step." },
+    "cascade-rest":       { "$type": "duration",    "$value": "2200ms", "$description": "Token cascade: pause after a cascade finishes before the next color starts. CSS: --cascade-rest." },
+    "cascade-fade-duration": { "$type": "duration",    "$value": "{duration.600}", "$description": "Token cascade: each block's color fade. CSS: --cascade-fade (with cascade-fade-easing). Blocks also dip to 0.86 scale and spring back with motion.spring. Still, all sky shade, under reduced motion." },
+    "cascade-fade-easing":   { "$type": "cubicBezier", "$value": "{easing.breeze}" }
   },
   "layout": {
     "$type": "dimension",

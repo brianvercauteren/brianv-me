@@ -238,6 +238,12 @@
   --pin-pop-delay: var(--duration-600);                              /* as the print lands */
   --pin-in-scale:  1.04;                                             /* the print's size as it arrives */
   --pin-in-sway:   0.2;   /* push as the pin lands, in rad/s: about a 1.25deg sway, settled by the pendulum */
+  /* Token cascade (BRI-36): the Foundations loop repaints a block grid from the bottom-middle upward. */
+  --cascade-beat:      420ms;   /* base block to the first ripple */
+  --cascade-row-step:  220ms;   /* delay between rows */
+  --cascade-side-step: 90ms;    /* side blocks after the middle one */
+  --cascade-rest:      2200ms;  /* pause between cycles */
+  --cascade-fade:      var(--duration-600) var(--easing-breeze);  /* each block's color change */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
