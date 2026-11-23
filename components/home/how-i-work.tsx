@@ -9,6 +9,9 @@ export function HowIWork() {
       <h2 id="how-i-work-heading" className="text-heading text-balance">
         How I work
       </h2>
+      <p className="text-body text-foreground-soft text-pretty max-w-prose">
+        Because my process changes with each project, I try to stay grounded in these core principles:
+      </p>
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {principles.map((principle, index) => (
           <ScrollReveal
