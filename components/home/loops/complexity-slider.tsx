@@ -192,7 +192,7 @@ export function ComplexitySlider({ playing }: { playing: boolean }) {
 
   return (
     <svg ref={svgRef} viewBox="0 0 128 128" className="size-full" focusable="false">
-      <rect x="14" y="12" width="100" height="66" rx="6" className="fill-card" />
+      <rect x="14" y="12" width="100" height="66" rx="6" strokeWidth={1} className="fill-card stroke-border" />
       {denseCells.map((_, index) => {
         const box = cellAt(index, initialProgress, null)
         const fill = cellFill(index)
