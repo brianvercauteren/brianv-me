@@ -5,7 +5,8 @@
 //
 // lib/metadata.ts adds it to every page's <head>. Colors and
 // font weights come from design-tokens/*.json, so the card follows the tokens.
-// Run this again after a rebrand or a headline change, then commit the PNG.
+// Run this again after a rebrand or a headline change, commit the PNG, and
+// bump the ?v= in lib/metadata.ts so link previews fetch the new image.
 //
 // Options:
 //   --css <file>   Extra stylesheet with local @font-face rules, for a
