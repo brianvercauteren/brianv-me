@@ -253,6 +253,12 @@
   --seesaw-step:      1200ms;   /* between drops */
   --seesaw-hold:      2100ms;   /* holding the tip before the reset */
   --motion-drop:      460ms var(--easing-out);  /* a shape dropping onto the plank */
+  /* Density slider (BRI-36): the Complexity loop slides a layout from simple to dense and back, eased with --easing-breeze. */
+  --density-hold:          1600ms;  /* holding each end state */
+  --density-move:          1300ms;  /* easing between the two end states */
+  --density-stagger-start: 0.25;    /* progress where the first extra cell starts growing */
+  --density-stagger-step:  0.06;    /* progress between each extra cell */
+  --density-stagger-span:  0.3;     /* progress each extra cell takes to grow in */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
