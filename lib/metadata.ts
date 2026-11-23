@@ -3,11 +3,13 @@ import type { Metadata } from "next"
 export const siteName = "Brian Vercauteren"
 
 // The social share image for every page. Rebuild it with `npm run og:image`.
+// Bump ?v= whenever the image changes: LinkedIn, iMessage and Slack cache
+// previews by image URL, so the same URL keeps showing the old card.
 export const shareImage = {
-  url: "/og-image.png",
+  url: "/og-image.png?v=2",
   width: 1200,
   height: 630,
-  alt: "Brian Vercauteren: \u201cClear design for products that can\u2019t always be simple.\u201d",
+  alt: "Brian Vercauteren: \u201cClear design for products that aren\u2019t always simple.\u201d",
 }
 
 type PageMetadata = {
