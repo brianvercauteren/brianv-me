@@ -184,7 +184,7 @@ export function TeamChord({ playing }: { playing: boolean }) {
   const strokeStyle = reducedMotion ? stillStroke : hiddenStroke
 
   return (
-    <svg ref={svgRef} viewBox="0 0 128 128" className="size-full" focusable="false">
+    <svg ref={svgRef} viewBox="16 0 128 128" className="size-full" focusable="false">
       {STAFF_Y.map((y, index) => (
         <line
           key={y}

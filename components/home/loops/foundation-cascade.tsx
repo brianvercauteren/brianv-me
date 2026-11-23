@@ -129,7 +129,7 @@ export function FoundationCascade({ playing }: { playing: boolean }) {
   }, [playing, reducedMotion])
 
   return (
-    <div ref={gridRef} className="grid grid-cols-3 gap-1">
+    <div ref={gridRef} className="mr-auto grid grid-cols-3 gap-1">
       {Array.from({ length: BLOCK_COUNT }, (_, index) => (
         <div
           key={index}

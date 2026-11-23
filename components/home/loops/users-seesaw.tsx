@@ -177,7 +177,7 @@ export function UsersSeesaw({ playing }: { playing: boolean }) {
   const shapeStyle = reducedMotion ? undefined : hiddenShape
 
   return (
-    <svg ref={svgRef} viewBox="0 0 128 128" className="size-full" focusable="false">
+    <svg ref={svgRef} viewBox="17 0 128 128" className="size-full" focusable="false">
       <polygon points="64,84 52,104 76,104" className="fill-border" />
       <rect x="44" y="104" width="40" height="4" rx="2" className="fill-border" />
       <g
