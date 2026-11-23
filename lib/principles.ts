@@ -6,7 +6,7 @@ export type Principle = {
 export const principles: Principle[] = [
   {
     title: "Users break the tie.",
-    body: "I try to thread the needle between users, business, and tech. Users win tradeoffs if all three can't win. And I don't believe anything should ship without a strong why.",
+    body: "I try to thread the needle between users, business, and tech. When there's a tradeoff, users win, and nothing ships without a strong why.",
   },
   {
     title: "Right complexity for the right people.",
