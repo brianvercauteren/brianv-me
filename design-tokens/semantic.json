@@ -144,7 +144,16 @@
     "cascade-side-step":  { "$type": "duration",    "$value": "90ms", "$description": "Token cascade: how long a row's side blocks follow its middle block. CSS: --cascade-side-step." },
     "cascade-rest":       { "$type": "duration",    "$value": "2200ms", "$description": "Token cascade: pause after a cascade finishes before the next color starts. CSS: --cascade-rest." },
     "cascade-fade-duration": { "$type": "duration",    "$value": "{duration.600}", "$description": "Token cascade: each block's color fade. CSS: --cascade-fade (with cascade-fade-easing). Blocks also dip to 0.86 scale and spring back with motion.spring. Still, all sky shade, under reduced motion." },
-    "cascade-fade-easing":   { "$type": "cubicBezier", "$value": "{easing.breeze}" }
+    "cascade-fade-easing":   { "$type": "cubicBezier", "$value": "{easing.breeze}" },
+    "seesaw-stiffness":   { "$type": "number",    "$value": 55,  "$description": "Home Users seesaw: the plank's pull toward its target angle, in 1/s². Higher tips faster. CSS: --seesaw-stiffness." },
+    "seesaw-damping":     { "$type": "number",    "$value": 4.2, "$description": "Users seesaw: how quickly the plank's overshoot dies away, in 1/s. Higher settles sooner. CSS: --seesaw-damping." },
+    "seesaw-tilt":        { "$type": "number",    "$value": 8,   "$description": "Degrees. Users seesaw: how far the plank tips toward business before tech lands. CSS: --seesaw-tilt (8deg), applied negative." },
+    "seesaw-tilt-user":   { "$type": "number",    "$value": 7,   "$description": "Degrees. Users seesaw: how far the plank tips toward the user, held before the reset. Also the still frame under reduced motion. CSS: --seesaw-tilt-user (7deg)." },
+    "seesaw-beat":        { "$type": "duration",  "$value": "380ms", "$description": "Users seesaw: from a shape landing to the plank moving. CSS: --seesaw-beat." },
+    "seesaw-step":        { "$type": "duration",  "$value": "1200ms", "$description": "Users seesaw: delay between business, tech and the user dropping in. CSS: --seesaw-step." },
+    "seesaw-hold":        { "$type": "duration",  "$value": "2100ms", "$description": "Users seesaw: how long the user's tip holds before the shapes rise away with motion.focus and the plank levels. CSS: --seesaw-hold." },
+    "drop-duration":      { "$type": "duration",    "$value": "460ms", "$description": "A shape dropping into place while fading in, used by the Users seesaw. CSS: --motion-drop (with drop-easing)." },
+    "drop-easing":        { "$type": "cubicBezier", "$value": "{easing.out}" }
   },
   "layout": {
     "$type": "dimension",

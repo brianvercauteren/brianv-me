@@ -4,10 +4,12 @@ import { useState, type CSSProperties } from "react"
 import { Pause, Play } from "lucide-react"
 
 import { FoundationCascade } from "@/components/home/loops/foundation-cascade"
+import { UsersSeesaw } from "@/components/home/loops/users-seesaw"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { Button } from "@/components/ui/button"
 import { principles } from "@/lib/principles"
 
+const USERS_INDEX = 0
 const FOUNDATIONS_INDEX = 2
 
 export function HowIWork() {
@@ -45,6 +47,7 @@ export function HowIWork() {
               aria-hidden="true"
               className="mb-3 flex size-32 items-center justify-center justify-self-start rounded-sm bg-well"
             >
+              {index === USERS_INDEX && <UsersSeesaw playing={playing} />}
               {index === FOUNDATIONS_INDEX && <FoundationCascade playing={playing} />}
             </div>
             <h3 className="text-title text-pretty">{principle.title}</h3>
