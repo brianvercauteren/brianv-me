@@ -7,7 +7,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 const directions = [
   { value: "current", label: "Current" },
   { value: "restrained", label: "Restrained" },
-  { value: "cut-paper", label: "Cut paper" },
+  { value: "mix", label: "Mix" },
   { value: "patchwork", label: "Patchwork" },
 ] as const
 

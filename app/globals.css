@@ -385,17 +385,17 @@
   --font-heading-weight:   var(--font-weight-semibold);
 }
 
-:root[data-direction="cut-paper"] {
-  /* Neutral greys */
+:root[data-direction="mix"] {
+  /* Cool neutrals */
   --warm-25:  #FFFFFF;
-  --warm-50:  #FAFAFA;
-  --warm-100: #EFEFEF;
-  --warm-200: #DADADA;
-  --warm-500: #636363;
-  --warm-700: #424242;
-  --warm-900: #141414;
+  --warm-50:  #F7F8FA;
+  --warm-100: #ECEEF1;
+  --warm-200: #D5D9DF;
+  --warm-500: #5F6670;
+  --warm-700: #3F444C;
+  --warm-900: #131418;
 
-  --font-heading:          var(--font-family-schibsted);
+  --font-heading:          var(--font-family-gabarito);
   --font-heading-settings: normal;
   --font-heading-weight:   var(--font-weight-bold);
 }
