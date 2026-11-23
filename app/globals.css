@@ -15,9 +15,9 @@
    Dark mode                     -> repoint semantic tokens inside .dark.
 
    Fonts are loaded in app/layout.tsx with next/font, e.g.:
-     const fraunces = Fraunces({ subsets: ["latin"], axes: ["SOFT", "WONK", "opsz"], variable: "--font-fraunces" })
+     const gabarito = Gabarito({ subsets: ["latin"], variable: "--font-gabarito" })
      const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans" })
-     <html className={`${fraunces.variable} ${instrument.variable}`}>
+     <html className={`${gabarito.variable} ${instrument.variable}`}>
    ========================================================================== */
 
 @import "tailwindcss";
@@ -32,14 +32,14 @@
    Only define steps you actually use. Add new steps later; never rename.
    -------------------------------------------------------------------------- */
 :root {
-  /* Warm neutrals (lower number = lighter) */
-  --warm-25:  #FBFAF6;   /* card ivory */
-  --warm-50:  #F7F5EF;   /* page ivory */
-  --warm-100: #EDE6D8;   /* well */
-  --warm-200: #D9CDB8;   /* sand */
-  --warm-500: #6B6458;   /* muted ink */
-  --warm-700: #4E483F;   /* soft ink */
-  --warm-900: #2A2722;   /* warm ink */
+  /* Sage neutrals (lower number = lighter), tinted from pine (BRI-107) */
+  --sage-25:  #FAFBF9;   /* card */
+  --sage-50:  #F3F5F2;   /* page */
+  --sage-100: #E5EAE4;   /* well */
+  --sage-200: #CAD3C8;   /* border */
+  --sage-500: #5E675F;   /* muted ink */
+  --sage-700: #3F4740;   /* soft ink */
+  --sage-900: #18201C;   /* ink */
   --white:    #FFFFFF;
 
   /* Brand */
@@ -88,7 +88,7 @@
   --brick-600: #A3432B;
 
   /* Type */
-  --font-family-fraunces: var(--font-fraunces, "Fraunces"), Georgia, serif;
+  --font-family-gabarito: var(--font-gabarito, "Gabarito"), system-ui, sans-serif;
   --font-family-instrument: var(--font-instrument-sans, "Instrument Sans"), system-ui, sans-serif;
 
   --font-weight-regular: 400;
@@ -146,32 +146,32 @@
    -------------------------------------------------------------------------- */
 :root {
   /* shadcn roles */
-  --background:           var(--warm-50);
-  --foreground:           var(--warm-900);
-  --card:                 var(--warm-25);
-  --card-foreground:      var(--warm-900);
-  --popover:              var(--warm-25);
-  --popover-foreground:   var(--warm-900);
+  --background:           var(--sage-50);
+  --foreground:           var(--sage-900);
+  --card:                 var(--sage-25);
+  --card-foreground:      var(--sage-900);
+  --popover:              var(--sage-25);
+  --popover-foreground:   var(--sage-900);
   --primary:              var(--pine-700);
-  --primary-foreground:   var(--warm-50);
+  --primary-foreground:   var(--sage-50);
   --secondary:            var(--sky-100);
-  --secondary-foreground: var(--warm-900);
-  --muted:                var(--warm-100);
-  --muted-foreground:     var(--warm-500);
+  --secondary-foreground: var(--sage-900);
+  --muted:                var(--sage-100);
+  --muted-foreground:     var(--sage-500);
   --accent:               var(--sky-100);
-  --accent-foreground:    var(--warm-900);
+  --accent-foreground:    var(--sage-900);
   --destructive:          var(--brick-600);
-  --border:               var(--warm-200);
-  --input:                var(--warm-200);
-  --ring:                 var(--plum-600);   /* focus ring: 4.17:1 on ivory, 3.66:1 on muted; a hue no CTA uses */
+  --border:               var(--sage-200);
+  --input:                var(--sage-200);
+  --ring:                 var(--plum-600);   /* focus ring: 4.16:1 on the page, 3.74:1 on muted; a hue no CTA uses */
   --radius:               var(--radius-18);
 
   /* Our extra color roles */
   --status-live: var(--leaf-600);
   --primary-hover:   var(--pine-800);
-  --foreground-soft: var(--warm-700);
+  --foreground-soft: var(--sage-700);
   --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
-  --well:            var(--warm-100);
+  --well:            var(--sage-100);
   --pin:                  var(--clay-600);   /* head of a board pin (About page) */
   --pin-highlight:        var(--clay-200);   /* the glint on a pin */
   /* Sweep backdrops behind case study images. Decoration only: never text or numbers. */
@@ -188,10 +188,9 @@
   --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
-  --font-heading:          var(--font-family-fraunces);
-  --font-heading-settings: "SOFT" 100, "WONK" 1;
-  --font-heading-weight:   var(--font-weight-medium);
-  --font-mark-weight:      var(--font-weight-bold);   /* the bv seal */
+  --font-heading:          var(--font-family-gabarito);
+  --font-heading-settings: normal;
+  --font-heading-weight:   var(--font-weight-bold);
   --font-body:             var(--font-family-instrument);
 
   --type-display: clamp(2.5rem, 5vw, var(--font-size-4xl));
@@ -210,7 +209,7 @@
   --radius-print: var(--radius-2);    /* corners of a printed photo */
 
   /* Elevation roles: every shadow is built from these two colors */
-  --shadow-tint:      var(--warm-900);
+  --shadow-tint:      var(--sage-900);
   --shadow-highlight: var(--white);
 
   /* Motion roles */
@@ -292,37 +291,37 @@
    2b. SEMANTIC (inverse) — a scoped theme for pine sections like the footer.
    Usage: <footer data-theme="inverse">. Everything inside reads the same
    semantic classes (bg-background, text-muted-foreground, Button) and gets
-   ivory-on-pine. Never use bg-primary as a surface; use this scope instead.
+   light-on-pine. Never use bg-primary as a surface; use this scope instead.
    Popovers and sheets portal to <body>, so they stay in the light theme.
 
    Contrast on pine-700 (#2F5D4E), WCAG 2.x:
-     foreground       warm-50   6.89:1  AA text
-     foreground-soft  warm-100  6.05:1  AA text
-     muted-foreground warm-200  4.78:1  AA text (min 4.5)
-     ring             warm-50   6.89:1  focus outline (min 3)
-     button           pine-700 on warm-50 6.89:1, on warm-100 hover 6.05:1
-     border           warm-50 @ 24%  1.75:1  decorative dividers only
+     foreground       sage-50   6.85:1  AA text
+     foreground-soft  sage-100  6.16:1  AA text
+     muted-foreground sage-200  4.89:1  AA text (min 4.5)
+     ring             plum-200  5.26:1  focus outline (min 3)
+     button           pine-700 on sage-50 6.85:1, on sage-100 hover 6.16:1
+     border           sage-50 @ 24%  1.74:1  decorative dividers only
    -------------------------------------------------------------------------- */
 [data-theme="inverse"] {
   --background:           var(--pine-700);
-  --foreground:           var(--warm-50);
-  --foreground-soft:      var(--warm-100);
+  --foreground:           var(--sage-50);
+  --foreground-soft:      var(--sage-100);
   --card:                 var(--pine-800);
-  --card-foreground:      var(--warm-50);
+  --card-foreground:      var(--sage-50);
   --muted:                var(--pine-800);
-  --muted-foreground:     var(--warm-200);
+  --muted-foreground:     var(--sage-200);
   --accent:               var(--pine-800);
-  --accent-foreground:    var(--warm-50);
+  --accent-foreground:    var(--sage-50);
   --well:                 var(--pine-800);
-  --border:               color-mix(in srgb, var(--warm-50) 24%, transparent);
+  --border:               color-mix(in srgb, var(--sage-50) 24%, transparent);
   --input:                var(--border);
   --ring:                 var(--plum-200);   /* 5.26:1 on pine-700 */
 
-  /* Inverse button: the default Button renders ivory with pine text here,
-     the secondary Button renders an ivory outline. */
-  --primary:              var(--warm-50);
+  /* Inverse button: the default Button renders light sage with pine text here,
+     the secondary Button renders a light outline. */
+  --primary:              var(--sage-50);
   --primary-foreground:   var(--pine-700);
-  --primary-hover:        var(--warm-100);
+  --primary-hover:        var(--sage-100);
 
   --shadow-tint:          var(--pine-800);
   --shadow-highlight:     transparent;
@@ -333,7 +332,7 @@
    2c. SEMANTIC (paper) — a scoped theme for printed pages (the resume).
    Usage: <article data-theme="paper">. Colors, fonts and the seal come from
    the roles above, so a rebrand reaches the PDF too. Only two things change:
-   the surface is white (ivory prints as a grey tint), and the type roles
+   the surface is white (the page tint prints as grey), and the type roles
    point at print sizes. After a token change, run `npm run resume:pdf`.
    -------------------------------------------------------------------------- */
 [data-theme="paper"] {
@@ -366,7 +365,7 @@
    -------------------------------------------------------------------------- */
 .dark {
   /* --background:       var(--pine-950);
-     --foreground:       var(--warm-50);
+     --foreground:       var(--sage-50);
      --card:             var(--pine-900);
      --border:           var(--pine-800);
      --shadow-tint:      #000000;
@@ -486,7 +485,7 @@
     outline-offset: 3px;
   }
 
-  /* Paper is white: don't print the page ivory behind any page. */
+  /* Paper is white: don't print the page tint behind any page. */
   @media print {
     body {
       background: none;

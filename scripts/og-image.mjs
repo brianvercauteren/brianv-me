@@ -32,7 +32,7 @@ const fail = (message) => {
   process.exit(1)
 }
 
-// Resolve semantic tokens like {color.warm.50} against the primitives.
+// Resolve semantic tokens like {color.sage.50} against the primitives.
 const primitives = JSON.parse(await readFile(resolve(root, "design-tokens/primitives.json"), "utf8"))
 const semantic = JSON.parse(await readFile(resolve(root, "design-tokens/semantic.json"), "utf8"))
 const lookup = (path) => path.split(".").reduce((node, key) => node?.[key], primitives)?.$value
@@ -40,11 +40,11 @@ const token = (value) => value.replace(/^\{(.+)\}$/, (_, path) => lookup(path))
 const color = (name) => token(semantic.color[name].$value)
 const weight = (name) => primitives.fontWeight[name].$value
 
-const headline = "Clear design for products that can’t always be simple."
+const headline = "Clear design for products that aren’t always simple."
 
 const html = `<!doctype html>
 <html><head>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&family=Instrument+Sans:wght@400..700&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Instrument+Sans:wght@400..700&display=block">
 <style>
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
@@ -61,9 +61,8 @@ const html = `<!doctype html>
     color: ${color("muted-foreground")};
   }
   h1 {
-    font-family: "Fraunces", "Fraunces Variable", serif;
-    font-variation-settings: "SOFT" 100, "WONK" 1;
-    font-weight: ${weight("medium")};
+    font-family: "Gabarito", "Gabarito Variable", sans-serif;
+    font-weight: ${weight("bold")};
     font-size: 88px; line-height: 1.04; letter-spacing: -0.01em;
     max-width: 960px; text-wrap: balance;
   }
@@ -92,7 +91,7 @@ try {
   // A card set in a fallback font looks almost right, which is the problem.
   const missing = await page.evaluate(() =>
     [
-      ["Fraunces", "Fraunces Variable"],
+      ["Gabarito", "Gabarito Variable"],
       ["Instrument Sans", "Instrument Sans Variable"],
     ]
       .filter((names) => !names.some((name) => document.fonts.check(`16px "${name}"`) &&

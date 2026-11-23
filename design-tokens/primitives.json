@@ -2,14 +2,15 @@
   "$description": "Layer 1 · Primitives. Raw values named for what they are. Components never use these directly; semantic tokens point at them.",
   "color": {
     "$type": "color",
-    "warm": {
-      "25":  { "$value": "#FBFAF6", "$description": "Card ivory" },
-      "50":  { "$value": "#F7F5EF", "$description": "Page ivory" },
-      "100": { "$value": "#EDE6D8", "$description": "Well" },
-      "200": { "$value": "#D9CDB8", "$description": "Sand" },
-      "500": { "$value": "#6B6458", "$description": "Muted ink" },
-      "700": { "$value": "#4E483F", "$description": "Soft ink" },
-      "900": { "$value": "#2A2722", "$description": "Warm ink" }
+    "sage": {
+      "$description": "Neutrals tinted from pine (BRI-107). Replaced the warm ivory ramp.",
+      "25":  { "$value": "#FAFBF9", "$description": "Card" },
+      "50":  { "$value": "#F3F5F2", "$description": "Page" },
+      "100": { "$value": "#E5EAE4", "$description": "Well" },
+      "200": { "$value": "#CAD3C8", "$description": "Border" },
+      "500": { "$value": "#5E675F", "$description": "Muted ink" },
+      "700": { "$value": "#3F4740", "$description": "Soft ink" },
+      "900": { "$value": "#18201C", "$description": "Ink" }
     },
     "white": { "$value": "#FFFFFF" },
     "pine": {
@@ -70,7 +71,7 @@
   },
   "fontFamily": {
     "$type": "fontFamily",
-    "fraunces":   { "$value": ["Fraunces", "Georgia", "serif"] },
+    "gabarito":   { "$value": ["Gabarito", "system-ui", "sans-serif"] },
     "instrument": { "$value": ["Instrument Sans", "system-ui", "sans-serif"] }
   },
   "fontWeight": {
