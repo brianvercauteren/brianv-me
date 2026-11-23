@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { sealLetters } from "@/components/resume/seal-outline"
 
 type SealProps = {
   size?: number
@@ -6,6 +7,8 @@ type SealProps = {
   decorative?: boolean
 }
 
+// The letters are outlines (Fraunces Bold Italic), shared with the resume
+// seal and the favicon, so the site doesn't load Fraunces just for "bv".
 export function Seal({ size = 104, className, decorative = false }: SealProps) {
   return (
     <svg
@@ -25,21 +28,14 @@ export function Seal({ size = 104, className, decorative = false }: SealProps) {
         strokeWidth="2"
         style={{ fill: "none", stroke: "var(--primary-foreground)" }}
       />
-      <text
-        x="60"
-        y="77"
-        textAnchor="middle"
-        fontSize="56"
-        style={{
-          fill: "var(--primary-foreground)",
-          fontFamily: "var(--font-heading)",
-          fontStyle: "italic",
-          fontWeight: "var(--font-mark-weight)",
-          fontVariationSettings: "var(--font-heading-settings)",
-        }}
-      >
-        bv
-      </text>
+      {sealLetters.map((letter) => (
+        <path
+          key={letter.transform}
+          transform={letter.transform}
+          d={letter.d}
+          style={{ fill: "var(--primary-foreground)" }}
+        />
+      ))}
     </svg>
   )
 }

@@ -20,7 +20,7 @@ export function TypeSamples() {
       </Row>
       <Row label="body · text-body">
         <p className="text-body">
-          The quick brown fox jumps over the lazy dog. Body copy sits on warm ivory in warm ink.
+          The quick brown fox jumps over the lazy dog. Body copy sits on sage in ink.
         </p>
       </Row>
       <Row label="small · text-small">

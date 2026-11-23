@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Gabarito, Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { shareImage, siteName } from "@/lib/metadata";
 import { homeDescription, site } from "@/lib/site";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
   subsets: ["latin"],
-  axes: ["SOFT", "WONK", "opsz"],
-  style: ["normal", "italic"],
 });
 
 const instrument = Instrument_Sans({
@@ -38,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${instrument.variable} h-full antialiased`}
+      className={`${gabarito.variable} ${instrument.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}

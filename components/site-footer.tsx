@@ -31,7 +31,7 @@ export function SiteFooter() {
             <p>© 2026 Brian Vercauteren</p>
             <p className="max-w-[68ch] text-pretty">
               Built with Claude Code, versioned on GitHub, and deployed on Vercel. Tracked in
-              Linear. Image assets made in Figma. Set in Fraunces and Instrument Sans.
+              Linear. Image assets made in Figma. Set in Gabarito and Instrument Sans.
             </p>
           </div>
 
