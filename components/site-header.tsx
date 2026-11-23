@@ -4,6 +4,11 @@ import { ContactMenu } from "@/components/contact-menu"
 import { Seal } from "@/components/seal"
 import { site } from "@/lib/site"
 
+// Frosted surface shared by the seal and the nav pill, so content scrolling
+// under the fixed header blurs instead of showing through.
+const frostedClassName =
+  "bg-background/70 shadow-rest backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+
 const navItemClassName =
   "rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 
@@ -14,13 +19,16 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label="Brian Vercauteren, home"
-          className="pointer-events-auto rounded-full"
+          className="pointer-events-auto relative rounded-full"
         >
-          <Seal size={52} decorative />
+          {/* The disk sits exactly inside the seal's outer ring
+              (r 56 of a 120 viewBox, so inset 4/120). */}
+          <span aria-hidden className={`absolute inset-[3.333%] rounded-full ${frostedClassName}`} />
+          <Seal size={52} decorative className="relative" />
         </Link>
         <nav
           aria-label="Main"
-          className="pointer-events-auto flex items-center gap-1 rounded-full border border-border bg-background/70 p-1 shadow-rest backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+          className={`pointer-events-auto flex items-center gap-1 rounded-full border border-border p-1 ${frostedClassName}`}
         >
           <Link href="/about" className={navItemClassName}>
             About
