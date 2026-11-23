@@ -38,6 +38,7 @@
     "backdrop-clay-shade":  { "$value": "{color.clay.400}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "backdrop-rose-lit":    { "$value": "{color.rose.200}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "backdrop-rose-shade":  { "$value": "{color.rose.400}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
+    "staff-line":           { "$value": "#3F474047", "$description": "color.foreground-soft at 28% over transparent. CSS: color-mix(in oklab, var(--foreground-soft) 28%, transparent). Staff lines in the home Teams quartet loop. Decoration only: never text." },
     "border-media":         { "$value": "#2A27222E", "$description": "color.foreground at 18% over transparent. CSS: color-mix(in srgb, var(--foreground) 18%, transparent). 1px frame on images and video (.bv-well)." },
     "shadow-tint":          { "$value": "{color.sage.900}", "$description": "The color every shadow is mixed from" },
     "shadow-highlight":     { "$value": "{color.white}" }
@@ -158,7 +159,12 @@
     "density-move":          { "$type": "duration", "$value": "1300ms", "$description": "Complexity slider: easing between simple and dense, with easing.breeze. CSS: --density-move." },
     "density-stagger-start": { "$type": "number",   "$value": 0.25, "$description": "Complexity slider: the slide progress (0 simple, 1 dense) where the first extra cell starts growing in. CSS: --density-stagger-start." },
     "density-stagger-step":  { "$type": "number",   "$value": 0.06, "$description": "Complexity slider: progress between each extra cell starting to grow. CSS: --density-stagger-step." },
-    "density-stagger-span":  { "$type": "number",   "$value": 0.3,  "$description": "Complexity slider: progress each extra cell takes to grow and fade in. CSS: --density-stagger-span." }
+    "density-stagger-span":  { "$type": "number",   "$value": 0.3,  "$description": "Complexity slider: progress each extra cell takes to grow and fade in. CSS: --density-stagger-span." },
+    "chord-voice-step":      { "$type": "duration", "$value": "480ms", "$description": "Home Teams quartet: delay between singers bobbing (motion.spring) and their notes rising in (motion.drop). CSS: --chord-voice-step." },
+    "chord-line-step":       { "$type": "duration", "$value": "70ms", "$description": "Teams quartet: stagger between staff lines drawing, and between stems growing. CSS: --chord-line-step." },
+    "chord-hold":            { "$type": "duration", "$value": "1950ms", "$description": "Teams quartet: how long the finished chord holds before it fades out with motion.focus. Still, fully drawn, under reduced motion. CSS: --chord-hold." },
+    "draw-duration":         { "$type": "duration",    "$value": "420ms", "$description": "A stroke drawing itself along its length, used by the Teams quartet staff, stems and beam. CSS: --motion-draw (with draw-easing)." },
+    "draw-easing":           { "$type": "cubicBezier", "$value": "{easing.out}" }
   },
   "layout": {
     "$type": "dimension",

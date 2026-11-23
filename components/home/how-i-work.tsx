@@ -5,6 +5,7 @@ import { Pause, Play } from "lucide-react"
 
 import { ComplexitySlider } from "@/components/home/loops/complexity-slider"
 import { FoundationCascade } from "@/components/home/loops/foundation-cascade"
+import { TeamChord } from "@/components/home/loops/team-chord"
 import { UsersSeesaw } from "@/components/home/loops/users-seesaw"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { Button } from "@/components/ui/button"
@@ -13,6 +14,7 @@ import { principles } from "@/lib/principles"
 const USERS_INDEX = 0
 const COMPLEXITY_INDEX = 1
 const FOUNDATIONS_INDEX = 2
+const TEAMS_INDEX = 3
 
 export function HowIWork() {
   const [playing, setPlaying] = useState(true)
@@ -52,6 +54,7 @@ export function HowIWork() {
               {index === USERS_INDEX && <UsersSeesaw playing={playing} />}
               {index === COMPLEXITY_INDEX && <ComplexitySlider playing={playing} />}
               {index === FOUNDATIONS_INDEX && <FoundationCascade playing={playing} />}
+              {index === TEAMS_INDEX && <TeamChord playing={playing} />}
             </div>
             <h3 className="text-title text-pretty">{principle.title}</h3>
             <p className="text-small text-foreground-soft text-pretty">{principle.body}</p>

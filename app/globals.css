@@ -185,6 +185,7 @@
   --backdrop-clay-shade: var(--clay-400);
   --backdrop-rose-lit:   var(--rose-200);
   --backdrop-rose-shade: var(--rose-400);
+  --staff-line: color-mix(in oklab, var(--foreground-soft) 28%, transparent); /* quartet staff. Decoration only: never text */
   --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
@@ -259,6 +260,11 @@
   --density-stagger-start: 0.25;    /* progress where the first extra cell starts growing */
   --density-stagger-step:  0.06;    /* progress between each extra cell */
   --density-stagger-span:  0.3;     /* progress each extra cell takes to grow in */
+  /* Team chord (BRI-36): the Teams loop sings a quartet, one voice at a time, then writes the staff. */
+  --chord-voice-step: 480ms;   /* between singers */
+  --chord-line-step:  70ms;    /* between staff lines, and between stems */
+  --chord-hold:       1950ms;  /* holding the finished chord before it fades */
+  --motion-draw:      420ms var(--easing-out);  /* a stroke drawing itself */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
