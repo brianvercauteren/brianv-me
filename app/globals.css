@@ -283,7 +283,7 @@
   /* Testimonials board: multiplayer cursors drag the notes in one at a time, then drop them with --motion-spring. */
   --board-stagger:     700ms;                    /* between one note's drag starting and the next one's */
   --board-carry:       1200ms var(--easing-out); /* a cursor carrying a note to its spot */
-  --board-trigger-line: 30%;                     /* desktop: the drag-in starts once the board's top edge scrolls above this line, measured from the viewport top */
+  --board-trigger-line: 50%;                     /* desktop: the drag-in starts once the board's top edge scrolls above this line, measured from the viewport top */
   --board-carry-scale: 1.04;                     /* a note's size while it's carried */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */

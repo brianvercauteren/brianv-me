@@ -179,7 +179,7 @@
     "board-carry-duration":  { "$type": "duration",    "$value": "1200ms", "$description": "Testimonials board: a multiplayer cursor carrying a note from the nearest canvas edge to its spot, at board-carry-scale with elevation.raised. The drop to scale 1 and elevation.rest uses motion.spring. All notes at rest, no cursors, under reduced motion. CSS: --board-carry (with board-carry-easing)." },
     "board-carry-easing":    { "$type": "cubicBezier", "$value": "{easing.out}" },
     "board-carry-scale":     { "$type": "number",      "$value": 1.04, "$description": "Testimonials board: a note's size while a cursor carries it. CSS: --board-carry-scale." },
-      "board-trigger-line":    { "$type": "dimension",   "$value": "30%", "$description": "Testimonials board, desktop (min-width 1100px): the drag-in starts once the notes wrapper's top edge scrolls above a line this far from the top of the viewport. Below 1100px each note triggers on its own. CSS: --board-trigger-line." }
+      "board-trigger-line":    { "$type": "dimension",   "$value": "50%", "$description": "Testimonials board, desktop (min-width 1100px): the drag-in starts once the notes wrapper's top edge scrolls above a line this far from the top of the viewport. Below 1100px each note triggers on its own. CSS: --board-trigger-line." }
   },
   "layout": {
     "$type": "dimension",

@@ -43,15 +43,22 @@ const DESKTOP_QUERY = "(min-width: 1100px)"
 
 // IntersectionObserver's rootMargin rejects calc(), so resolve
 // calc(-100% + var(--board-trigger-line)) to a plain percentage here.
-function triggerLineMargin(line: string) {
-  const linePercent = Number.parseFloat(line) || 0
+function triggerLineMargin(linePercent: number) {
   return `0px 0px ${linePercent - 100}% 0px`
 }
 
+function toPercent(value: string) {
+  const match = value.trim().match(/^(\d*\.?\d+)%$/)
+  if (!match) return null
+  const percent = Number(match[1])
+  return Number.isFinite(percent) && percent <= 100 ? percent : null
+}
+
 function toMs(value: string) {
-  const match = value.trim().match(/^(-?[\d.]+)(ms|s)/)
-  if (!match) return 0
-  return Number(match[1]) * (match[2] === "s" ? 1000 : 1)
+  const match = value.trim().match(/^(\d*\.?\d+)(ms|s)(?=\s|$)/)
+  if (!match) return null
+  const ms = Number(match[1]) * (match[2] === "s" ? 1000 : 1)
+  return Number.isFinite(ms) ? ms : null
 }
 
 export function TestimonialBoard() {
@@ -70,7 +77,9 @@ export function TestimonialBoard() {
     const tokens = getComputedStyle(canvas)
     const stagger = toMs(tokens.getPropertyValue("--board-stagger"))
     const carry = toMs(tokens.getPropertyValue("--board-carry"))
-    const triggerLine = tokens.getPropertyValue("--board-trigger-line")
+    const triggerLine = toPercent(tokens.getPropertyValue("--board-trigger-line"))
+    // A missing or malformed timing token skips the drag-in, so every note stays visible at rest.
+    if (stagger === null || carry === null || triggerLine === null) return
     const desktopQuery = window.matchMedia(DESKTOP_QUERY)
     const isDesktop = desktopQuery.matches
 
@@ -109,6 +118,7 @@ export function TestimonialBoard() {
 
     const stopObserving = () => {
       desktopObserver?.disconnect()
+      settleObserver?.disconnect()
       boardObserver?.disconnect()
       noteObserver?.disconnect()
       desktopQuery.removeEventListener("change", onBreakpointChange)
@@ -153,6 +163,7 @@ export function TestimonialBoard() {
     }
 
     let desktopObserver: IntersectionObserver | undefined
+    let settleObserver: IntersectionObserver | undefined
     let boardObserver: IntersectionObserver | undefined
     let noteObserver: IntersectionObserver | undefined
 
@@ -161,17 +172,22 @@ export function TestimonialBoard() {
       // once its top edge scrolls above that line.
       desktopObserver = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) {
-            if (boardSeen) return
-            boardSeen = true
-            notes.forEach(schedule)
-          } else if (boardSeen && !finished) {
-            settleAll()
-          }
+          if (!entry.isIntersecting || boardSeen) return
+          boardSeen = true
+          notes.forEach(schedule)
         },
         { rootMargin: triggerLineMargin(triggerLine), threshold: 0 },
       )
       desktopObserver.observe(notesWrapper)
+
+      // Settles a started sequence only once the notes wrapper has left the viewport entirely.
+      settleObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting && boardSeen && !finished) settleAll()
+        },
+        { threshold: 0 },
+      )
+      settleObserver.observe(notesWrapper)
     } else {
       boardObserver = new IntersectionObserver(
         ([entry]) => {
