@@ -39,8 +39,14 @@ const boardPlacementClass = [
 type NoteState = "hidden" | "carry" | "drop" | "settled"
 
 const VIEWPORT_MARGIN = "0px 0px -10% 0px"
-// Fine-grained thresholds so the observer reports as the board scrolls in and --board-trigger can be checked against both ratios.
-const TRIGGER_STEPS = Array.from({ length: 101 }, (_, step) => step / 100)
+const DESKTOP_QUERY = "(min-width: 1100px)"
+
+// IntersectionObserver's rootMargin rejects calc(), so resolve
+// calc(-100% + var(--board-trigger-line)) to a plain percentage here.
+function triggerLineMargin(line: string) {
+  const linePercent = Number.parseFloat(line) || 0
+  return `0px 0px ${linePercent - 100}% 0px`
+}
 
 function toMs(value: string) {
   const match = value.trim().match(/^(-?[\d.]+)(ms|s)/)
@@ -50,20 +56,23 @@ function toMs(value: string) {
 
 export function TestimonialBoard() {
   const canvasRef = useRef<HTMLDivElement>(null)
+  const notesRef = useRef<HTMLUListElement>(null)
   const noteRefs = useRef<(HTMLLIElement | null)[]>([])
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current
+    const notesWrapper = notesRef.current
     const notes = noteRefs.current.filter((note): note is HTMLLIElement => note !== null)
-    if (!canvas || notes.length === 0) return
+    if (!canvas || !notesWrapper || notes.length === 0) return
     if (typeof IntersectionObserver === "undefined") return
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
     const tokens = getComputedStyle(canvas)
     const stagger = toMs(tokens.getPropertyValue("--board-stagger"))
     const carry = toMs(tokens.getPropertyValue("--board-carry"))
-    const trigger = Number.parseFloat(tokens.getPropertyValue("--board-trigger")) || 0
-    const isDesktop = window.matchMedia("(min-width: 1100px)").matches
+    const triggerLine = tokens.getPropertyValue("--board-trigger-line")
+    const desktopQuery = window.matchMedia(DESKTOP_QUERY)
+    const isDesktop = desktopQuery.matches
 
     const setState = (note: HTMLLIElement, state: NoteState) => {
       note.dataset.state = state
@@ -99,8 +108,10 @@ export function TestimonialBoard() {
     })
 
     const stopObserving = () => {
-      boardObserver.disconnect()
-      noteObserver.disconnect()
+      desktopObserver?.disconnect()
+      boardObserver?.disconnect()
+      noteObserver?.disconnect()
+      desktopQuery.removeEventListener("change", onBreakpointChange)
     }
 
     const startDrag = (note: HTMLLIElement) => {
@@ -136,43 +147,63 @@ export function TestimonialBoard() {
       stopObserving()
     }
 
-    // Enough of the board is in view, or, when it's taller than the viewport, it fills enough of the viewport.
-    const reachedTrigger = (entry: IntersectionObserverEntry) => {
-      const viewportHeight = entry.rootBounds?.height ?? window.innerHeight
-      const viewportCoverage = viewportHeight > 0 ? entry.intersectionRect.height / viewportHeight : 0
-      return entry.intersectionRatio >= trigger || viewportCoverage >= trigger
+    // Crossing the breakpoint mid-sequence would mix the two triggers, so the board settles instead.
+    function onBreakpointChange() {
+      if (!finished) settleAll()
     }
 
-    const boardObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          if (isDesktop && !reachedTrigger(entry)) return
-          if (boardSeen) return
-          boardSeen = true
-          if (isDesktop) notes.forEach(schedule)
-        } else if (boardSeen && !finished) {
-          settleAll()
-        }
-      },
-      { rootMargin: VIEWPORT_MARGIN, threshold: isDesktop ? TRIGGER_STEPS : 0 },
-    )
+    let desktopObserver: IntersectionObserver | undefined
+    let boardObserver: IntersectionObserver | undefined
+    let noteObserver: IntersectionObserver | undefined
 
-    const noteObserver = new IntersectionObserver(
-      (entries) => {
-        entries
-          .filter((entry) => entry.isIntersecting)
-          .map((entry) => entry.target as HTMLLIElement)
-          .sort((a, b) => notes.indexOf(a) - notes.indexOf(b))
-          .forEach((note) => {
-            noteObserver.unobserve(note)
-            schedule(note)
-          })
-      },
-      { rootMargin: VIEWPORT_MARGIN },
-    )
+    if (isDesktop) {
+      // The root shrinks to the band above --board-trigger-line, so the notes wrapper intersects
+      // once its top edge scrolls above that line.
+      desktopObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            if (boardSeen) return
+            boardSeen = true
+            notes.forEach(schedule)
+          } else if (boardSeen && !finished) {
+            settleAll()
+          }
+        },
+        { rootMargin: triggerLineMargin(triggerLine), threshold: 0 },
+      )
+      desktopObserver.observe(notesWrapper)
+    } else {
+      boardObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            boardSeen = true
+          } else if (boardSeen && !finished) {
+            settleAll()
+          }
+        },
+        { rootMargin: VIEWPORT_MARGIN },
+      )
 
-    boardObserver.observe(canvas)
-    if (!isDesktop) notes.forEach((note) => noteObserver.observe(note))
+      const perNoteObserver = new IntersectionObserver(
+        (entries) => {
+          entries
+            .filter((entry) => entry.isIntersecting)
+            .map((entry) => entry.target as HTMLLIElement)
+            .sort((a, b) => notes.indexOf(a) - notes.indexOf(b))
+            .forEach((note) => {
+              perNoteObserver.unobserve(note)
+              schedule(note)
+            })
+        },
+        { rootMargin: VIEWPORT_MARGIN },
+      )
+      noteObserver = perNoteObserver
+
+      boardObserver.observe(canvas)
+      notes.forEach((note) => perNoteObserver.observe(note))
+    }
+
+    desktopQuery.addEventListener("change", onBreakpointChange)
 
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer))
@@ -191,7 +222,7 @@ export function TestimonialBoard() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-[calc(50%-50vw)] -z-10 w-screen bg-[radial-gradient(circle,var(--board-dot)_calc(var(--spacing)*0.375),transparent_0)] bg-size-[calc(var(--spacing)*5)_calc(var(--spacing)*5)] [mask-image:radial-gradient(ellipse_closest-side_at_center,black_var(--board-fade-start),transparent_100%)]"
       />
-      <ul className="grid grid-cols-1 gap-6 py-12 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 min-[1100px]:items-start min-[1100px]:gap-x-8 min-[1100px]:gap-y-10 min-[1100px]:px-10 min-[1100px]:pt-16 min-[1100px]:pb-20">
+      <ul ref={notesRef} className="grid grid-cols-1 gap-6 py-12 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 min-[1100px]:items-start min-[1100px]:gap-x-8 min-[1100px]:gap-y-10 min-[1100px]:px-10 min-[1100px]:pt-16 min-[1100px]:pb-20">
         {testimonials.map((testimonial, index) => (
           <li
             key={testimonial.quote}
