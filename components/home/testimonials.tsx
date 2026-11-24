@@ -34,10 +34,6 @@ export function Testimonials() {
       aria-labelledby="testimonials-heading"
       className="relative isolate col-span-full flex flex-col gap-6 pb-(--section-gap) min-[1100px]:pt-(--section-gap)"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-[calc(50%-50vw)] -z-10 w-screen bg-[radial-gradient(circle,var(--board-dot)_calc(var(--spacing)*0.375),transparent_0)] bg-size-[calc(var(--spacing)*5)_calc(var(--spacing)*5)] [mask-image:radial-gradient(ellipse_closest-side_at_center,black_var(--board-fade-start),transparent_100%)]"
-      />
       <div className="flex items-center justify-between gap-4">
         <h2 id="testimonials-heading" className="text-heading text-balance">
           What it&apos;s like working with me
@@ -48,7 +44,11 @@ export function Testimonials() {
           A few kind notes from leaders, managers, and fellow designers I&apos;ve worked alongside.
         </p>
       </ScrollReveal>
-      <div className="relative isolate">
+      <div className="relative isolate py-[calc(var(--section-gap)/2)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-[calc(50%-50vw)] -z-10 w-screen bg-[radial-gradient(circle,var(--board-dot)_calc(var(--spacing)*0.375),transparent_0)] bg-size-[calc(var(--spacing)*5)_calc(var(--spacing)*5)] [mask-image:radial-gradient(ellipse_closest-side_at_center,black_var(--board-fade-start),transparent_100%)]"
+        />
         <ul className="grid grid-cols-1 gap-6 py-12 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 min-[1100px]:items-start min-[1100px]:gap-x-8 min-[1100px]:gap-y-10 min-[1100px]:px-10 min-[1100px]:pt-16 min-[1100px]:pb-20">
           {testimonials.map((testimonial, index) => (
             <li key={testimonial.quote} className={cn("flex", boardPlacementClass[index])}>
