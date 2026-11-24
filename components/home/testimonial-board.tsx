@@ -151,6 +151,7 @@ export function TestimonialBoard() {
     notes.forEach((note, index) => {
       placeAtNearestEdge(note, index)
       setState(note, "hidden")
+      if (typingEnabled) note.dataset.typing = "pending"
     })
 
     const stopObserving = () => {
@@ -374,7 +375,7 @@ export function TestimonialBoard() {
                   <span data-typed-text />
                   <span
                     className={cn(
-                      "-mr-px inline-block h-lh w-px bg-note-foreground align-top animate-[bv-caret_var(--caret-blink)_step-end_infinite]",
+                      "-mr-px inline-block h-lh w-px bg-note-foreground align-top animate-[bv-caret_var(--caret-blink)_step-end_infinite] group-data-[typing=pending]/note:opacity-0",
                       "group-data-[typing=done]/note:animate-none group-data-[typing=done]/note:opacity-0 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
                     )}
                   />
