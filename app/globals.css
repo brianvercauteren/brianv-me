@@ -280,6 +280,10 @@
   --chord-line-step:  70ms;    /* between staff lines, and between stems */
   --chord-hold:       1950ms;  /* holding the finished chord before it fades */
   --motion-draw:      420ms var(--easing-out);  /* a stroke drawing itself */
+  /* Testimonials board: multiplayer cursors drag the notes in one at a time, then drop them with --motion-spring. */
+  --board-stagger:     450ms;                    /* between one note's drag starting and the next one's */
+  --board-carry:       900ms var(--easing-out);  /* a cursor carrying a note to its spot */
+  --board-carry-scale: 1.04;                     /* a note's size while it's carried */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));

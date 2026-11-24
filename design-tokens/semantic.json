@@ -174,7 +174,11 @@
     "chord-line-step":       { "$type": "duration", "$value": "70ms", "$description": "Teams quartet: stagger between staff lines drawing, and between stems growing. CSS: --chord-line-step." },
     "chord-hold":            { "$type": "duration", "$value": "1950ms", "$description": "Teams quartet: how long the finished chord holds before it fades out with motion.focus. Still, fully drawn, under reduced motion. CSS: --chord-hold." },
     "draw-duration":         { "$type": "duration",    "$value": "420ms", "$description": "A stroke drawing itself along its length, used by the Teams quartet staff, stems and beam. CSS: --motion-draw (with draw-easing)." },
-    "draw-easing":           { "$type": "cubicBezier", "$value": "{easing.out}" }
+    "draw-easing":           { "$type": "cubicBezier", "$value": "{easing.out}" },
+    "board-stagger":         { "$type": "duration",    "$value": "450ms", "$description": "Home testimonials board: delay between one note's drag starting and the next one's. Drags overlap. CSS: --board-stagger." },
+    "board-carry-duration":  { "$type": "duration",    "$value": "900ms", "$description": "Testimonials board: a multiplayer cursor carrying a note from the nearest canvas edge to its spot, at board-carry-scale with elevation.raised. The drop to scale 1 and elevation.rest uses motion.spring. All notes at rest, no cursors, under reduced motion. CSS: --board-carry (with board-carry-easing)." },
+    "board-carry-easing":    { "$type": "cubicBezier", "$value": "{easing.out}" },
+    "board-carry-scale":     { "$type": "number",      "$value": 1.04, "$description": "Testimonials board: a note's size while a cursor carries it. CSS: --board-carry-scale." }
   },
   "layout": {
     "$type": "dimension",
