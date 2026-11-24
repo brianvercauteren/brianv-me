@@ -187,6 +187,7 @@
   --backdrop-rose-shade: var(--rose-400);
   --staff-line: color-mix(in oklab, var(--foreground-soft) 28%, transparent); /* quartet staff. Decoration only: never text */
   --board-dot:  color-mix(in oklab, var(--foreground-soft) 30%, transparent); /* testimonials canvas dot grid. Decoration only: never text */
+  --board-fade-start: 60%; /* radial mask stop where the testimonials dot grid starts fading toward the canvas edges */
   /* Sticky notes on the testimonials board. Text on them uses --note-foreground. */
   --note-sun:  var(--sun-200);
   --note-leaf: var(--leaf-200);

@@ -77,7 +77,8 @@
     "print": { "$value": "{radius.2}",  "$description": "Corners of a printed photo on the About board" },
     "note":  { "$value": "{radius.2}",  "$description": "Corners of a sticky note on the home testimonials board. CSS: --radius-note" }
   },
-  "backdrop-grain-opacity": { "$type": "number", "$value": 0.05, "$description": "Opacity of the paper grain on .bv-backdrop. CSS: --backdrop-grain-opacity" },
+      "board-fade-start": { "$type": "number", "$value": 0.6, "$description": "60%. Radial mask stop on the full-bleed home testimonials dot grid: dots are fully visible inside it, then fade to transparent toward the viewport sides and above and below the board. CSS: --board-fade-start: 60%" },
+    "backdrop-grain-opacity": { "$type": "number", "$value": 0.05, "$description": "Opacity of the paper grain on .bv-backdrop. CSS: --backdrop-grain-opacity" },
   "elevation": {
     "$type": "shadow",
     "rest": {
