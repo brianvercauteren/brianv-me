@@ -11,7 +11,14 @@ import { cn } from "@/lib/utils"
 const rowClassName =
   "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors hover:bg-muted"
 
-export function ContactOptions({ emailAppFirst = false }: { emailAppFirst?: boolean }) {
+export function ContactOptions({
+  emailAppFirst = false,
+  fitEmail = false,
+}: {
+  emailAppFirst?: boolean
+  /** Swap the address for "Copy email address" when it would wrap (full-width lists only). */
+  fitEmail?: boolean
+}) {
   const { copied, copy } = useCopyToClipboard()
 
   const copyRow = (
@@ -23,7 +30,7 @@ export function ContactOptions({ emailAppFirst = false }: { emailAppFirst?: bool
         className={cn(rowClassName, copied && "bg-muted")}
       >
         <Mail aria-hidden="true" className="size-4 shrink-0 text-primary" />
-        <EmailLabel className="font-medium" />
+        <EmailLabel fit={fitEmail} className="font-medium" />
         <span
           aria-hidden="true"
           className={cn(

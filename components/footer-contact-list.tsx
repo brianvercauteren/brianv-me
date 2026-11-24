@@ -32,7 +32,7 @@ export function FooterContactList() {
           className={cn(rowClassName, copied && "after:bg-muted")}
         >
           <Mail aria-hidden="true" className={iconClassName} />
-          <EmailLabel className={labelClassName} />
+          <EmailLabel fit className={labelClassName} />
           <span
             aria-hidden="true"
             className={cn(
