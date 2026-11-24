@@ -47,6 +47,13 @@
     "note-plum":            { "$value": "{color.plum.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
     "note-clay":            { "$value": "{color.clay.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
     "note-foreground":      { "$value": "{color.sage.900}", "$description": "Text on every sticky note." },
+    "cursor-sun":           { "$value": "{color.sun.600}",  "$description": "Multiplayer cursor arrow and label for a sun note on the home testimonials board. Text and outline on it use color.cursor-foreground." },
+    "cursor-leaf":          { "$value": "{color.leaf.600}", "$description": "Multiplayer cursor arrow and label for a leaf note on the home testimonials board. Text and outline on it use color.cursor-foreground." },
+    "cursor-sky":           { "$value": "{color.sky.600}",  "$description": "Multiplayer cursor arrow and label for a sky note on the home testimonials board. Text and outline on it use color.cursor-foreground." },
+    "cursor-rose":          { "$value": "{color.rose.600}", "$description": "Multiplayer cursor arrow and label for a rose note on the home testimonials board. Text and outline on it use color.cursor-foreground." },
+    "cursor-plum":          { "$value": "{color.plum.600}", "$description": "Multiplayer cursor arrow and label for a plum note on the home testimonials board. Text and outline on it use color.cursor-foreground." },
+    "cursor-clay":          { "$value": "{color.clay.600}", "$description": "Multiplayer cursor arrow and label for a clay note on the home testimonials board. Text and outline on it use color.cursor-foreground." },
+    "cursor-foreground":    { "$value": "{color.white}",    "$description": "Arrow outline and label text on every testimonials board cursor." },
     "border-media":         { "$value": "#2A27222E", "$description": "color.foreground at 18% over transparent. CSS: color-mix(in srgb, var(--foreground) 18%, transparent). 1px frame on images and video (.bv-well)." },
     "shadow-tint":          { "$value": "{color.sage.900}", "$description": "The color every shadow is mixed from" },
     "shadow-highlight":     { "$value": "{color.white}" }

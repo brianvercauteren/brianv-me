@@ -1,7 +1,7 @@
 "use client"
 
 import { useLayoutEffect, useRef } from "react"
-import { HandGrab } from "lucide-react"
+import { MousePointer2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { testimonials, type NoteColor, type NoteSize } from "@/lib/testimonials"
 
@@ -12,6 +12,24 @@ const noteColorClass: Record<NoteColor, string> = {
   rose: "bg-note-rose",
   plum: "bg-note-plum",
   clay: "bg-note-clay",
+}
+
+const cursorArrowClass: Record<NoteColor, string> = {
+  sun: "fill-cursor-sun",
+  leaf: "fill-cursor-leaf",
+  sky: "fill-cursor-sky",
+  rose: "fill-cursor-rose",
+  plum: "fill-cursor-plum",
+  clay: "fill-cursor-clay",
+}
+
+const cursorLabelClass: Record<NoteColor, string> = {
+  sun: "bg-cursor-sun",
+  leaf: "bg-cursor-leaf",
+  sky: "bg-cursor-sky",
+  rose: "bg-cursor-rose",
+  plum: "bg-cursor-plum",
+  clay: "bg-cursor-clay",
 }
 
 const noteSizeClass: Record<NoteSize, string> = {
@@ -281,11 +299,14 @@ export function TestimonialBoard() {
                 "group-data-[state=drop]/note:translate-x-4 group-data-[state=drop]/note:translate-y-3 group-data-[state=drop]/note:[transition:opacity_var(--motion-focus),translate_var(--motion-focus)]",
               )}
             >
-              <HandGrab className="size-6 fill-background text-foreground" strokeWidth={1.75} />
+              <MousePointer2
+                className={cn("size-6 text-cursor-foreground", cursorArrowClass[testimonial.color])}
+                strokeWidth={1.75}
+              />
               <span
                 className={cn(
-                  "mt-4 rounded-full px-2 py-0.5 text-small font-semibold text-note-foreground shadow-raised",
-                  noteColorClass[testimonial.color],
+                  "mt-4 rounded-(--radius-note) px-2 py-0.5 text-small font-semibold text-cursor-foreground shadow-raised",
+                  cursorLabelClass[testimonial.color],
                 )}
               >
                 {testimonial.name.split(" ")[0]}

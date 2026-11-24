@@ -196,6 +196,14 @@
   --note-plum: var(--plum-200);
   --note-clay: var(--clay-200);
   --note-foreground: var(--sage-900);
+  /* Multiplayer cursors on the testimonials board, one per note color. Text and outline on them use --cursor-foreground. */
+  --cursor-sun:  var(--sun-600);
+  --cursor-leaf: var(--leaf-600);
+  --cursor-sky:  var(--sky-600);
+  --cursor-rose: var(--rose-600);
+  --cursor-plum: var(--plum-600);
+  --cursor-clay: var(--clay-600);
+  --cursor-foreground: var(--white);
   /* Sticky note edge lengths on the desktop board (notes are square) */
   --note-lg: 20rem;
   --note-md: 17rem;
@@ -459,6 +467,13 @@
   --color-note-plum:            var(--note-plum);
   --color-note-clay:            var(--note-clay);
   --color-note-foreground:      var(--note-foreground);
+  --color-cursor-sun:           var(--cursor-sun);
+  --color-cursor-leaf:          var(--cursor-leaf);
+  --color-cursor-sky:           var(--cursor-sky);
+  --color-cursor-rose:          var(--cursor-rose);
+  --color-cursor-plum:          var(--cursor-plum);
+  --color-cursor-clay:          var(--cursor-clay);
+  --color-cursor-foreground:    var(--cursor-foreground);
 
   --font-sans:  var(--font-body);
   --font-serif: var(--font-heading);
