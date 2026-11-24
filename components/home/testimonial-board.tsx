@@ -39,6 +39,8 @@ const boardPlacementClass = [
 type NoteState = "hidden" | "carry" | "drop" | "settled"
 
 const VIEWPORT_MARGIN = "0px 0px -10% 0px"
+// Fine-grained thresholds so the observer reports as the board scrolls in and --board-trigger can be checked against both ratios.
+const TRIGGER_STEPS = Array.from({ length: 101 }, (_, step) => step / 100)
 
 function toMs(value: string) {
   const match = value.trim().match(/^(-?[\d.]+)(ms|s)/)
@@ -60,6 +62,7 @@ export function TestimonialBoard() {
     const tokens = getComputedStyle(canvas)
     const stagger = toMs(tokens.getPropertyValue("--board-stagger"))
     const carry = toMs(tokens.getPropertyValue("--board-carry"))
+    const trigger = Number.parseFloat(tokens.getPropertyValue("--board-trigger")) || 0
     const isDesktop = window.matchMedia("(min-width: 1100px)").matches
 
     const setState = (note: HTMLLIElement, state: NoteState) => {
@@ -133,9 +136,17 @@ export function TestimonialBoard() {
       stopObserving()
     }
 
+    // Enough of the board is in view, or, when it's taller than the viewport, it fills enough of the viewport.
+    const reachedTrigger = (entry: IntersectionObserverEntry) => {
+      const viewportHeight = entry.rootBounds?.height ?? window.innerHeight
+      const viewportCoverage = viewportHeight > 0 ? entry.intersectionRect.height / viewportHeight : 0
+      return entry.intersectionRatio >= trigger || viewportCoverage >= trigger
+    }
+
     const boardObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          if (isDesktop && !reachedTrigger(entry)) return
           if (boardSeen) return
           boardSeen = true
           if (isDesktop) notes.forEach(schedule)
@@ -143,7 +154,7 @@ export function TestimonialBoard() {
           settleAll()
         }
       },
-      { rootMargin: VIEWPORT_MARGIN },
+      { rootMargin: VIEWPORT_MARGIN, threshold: isDesktop ? TRIGGER_STEPS : 0 },
     )
 
     const noteObserver = new IntersectionObserver(

@@ -281,8 +281,9 @@
   --chord-hold:       1950ms;  /* holding the finished chord before it fades */
   --motion-draw:      420ms var(--easing-out);  /* a stroke drawing itself */
   /* Testimonials board: multiplayer cursors drag the notes in one at a time, then drop them with --motion-spring. */
-  --board-stagger:     450ms;                    /* between one note's drag starting and the next one's */
-  --board-carry:       900ms var(--easing-out);  /* a cursor carrying a note to its spot */
+  --board-stagger:     700ms;                    /* between one note's drag starting and the next one's */
+  --board-carry:       1200ms var(--easing-out); /* a cursor carrying a note to its spot */
+  --board-trigger:     0.6;                      /* desktop: share of the board in view (or of the viewport it covers, if taller) that starts the drag-in */
   --board-carry-scale: 1.04;                     /* a note's size while it's carried */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */

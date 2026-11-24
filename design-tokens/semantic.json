@@ -175,10 +175,11 @@
     "chord-hold":            { "$type": "duration", "$value": "1950ms", "$description": "Teams quartet: how long the finished chord holds before it fades out with motion.focus. Still, fully drawn, under reduced motion. CSS: --chord-hold." },
     "draw-duration":         { "$type": "duration",    "$value": "420ms", "$description": "A stroke drawing itself along its length, used by the Teams quartet staff, stems and beam. CSS: --motion-draw (with draw-easing)." },
     "draw-easing":           { "$type": "cubicBezier", "$value": "{easing.out}" },
-    "board-stagger":         { "$type": "duration",    "$value": "450ms", "$description": "Home testimonials board: delay between one note's drag starting and the next one's. Drags overlap. CSS: --board-stagger." },
-    "board-carry-duration":  { "$type": "duration",    "$value": "900ms", "$description": "Testimonials board: a multiplayer cursor carrying a note from the nearest canvas edge to its spot, at board-carry-scale with elevation.raised. The drop to scale 1 and elevation.rest uses motion.spring. All notes at rest, no cursors, under reduced motion. CSS: --board-carry (with board-carry-easing)." },
+    "board-stagger":         { "$type": "duration",    "$value": "700ms", "$description": "Home testimonials board: delay between one note's drag starting and the next one's. Drags overlap. CSS: --board-stagger." },
+    "board-carry-duration":  { "$type": "duration",    "$value": "1200ms", "$description": "Testimonials board: a multiplayer cursor carrying a note from the nearest canvas edge to its spot, at board-carry-scale with elevation.raised. The drop to scale 1 and elevation.rest uses motion.spring. All notes at rest, no cursors, under reduced motion. CSS: --board-carry (with board-carry-easing)." },
     "board-carry-easing":    { "$type": "cubicBezier", "$value": "{easing.out}" },
-    "board-carry-scale":     { "$type": "number",      "$value": 1.04, "$description": "Testimonials board: a note's size while a cursor carries it. CSS: --board-carry-scale." }
+    "board-carry-scale":     { "$type": "number",      "$value": 1.04, "$description": "Testimonials board: a note's size while a cursor carries it. CSS: --board-carry-scale." },
+      "board-trigger":         { "$type": "number",      "$value": 0.6,  "$description": "Testimonials board, desktop: the drag-in starts once this share of the board is visible, or, when the board is taller than the viewport, once it covers this share of the viewport. Mobile triggers per note. CSS: --board-trigger." }
   },
   "layout": {
     "$type": "dimension",
