@@ -186,6 +186,13 @@
   --backdrop-rose-lit:   var(--rose-200);
   --backdrop-rose-shade: var(--rose-400);
   --staff-line: color-mix(in oklab, var(--foreground-soft) 28%, transparent); /* quartet staff. Decoration only: never text */
+  --board-dot:  color-mix(in oklab, var(--foreground-soft) 30%, transparent); /* testimonials canvas dot grid. Decoration only: never text */
+  /* Sticky notes on the testimonials board. Text on them uses --note-foreground. */
+  --note-sun:  var(--sun-200);
+  --note-leaf: var(--leaf-200);
+  --note-sky:  var(--sky-200);
+  --note-rose: var(--rose-200);
+  --note-foreground: var(--sage-900);
   --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
@@ -431,6 +438,12 @@
   --color-well:                 var(--well);
   --color-pin:                  var(--pin);
   --color-pin-highlight:        var(--pin-highlight);
+  --color-board-dot:            var(--board-dot);
+  --color-note-sun:             var(--note-sun);
+  --color-note-leaf:            var(--note-leaf);
+  --color-note-sky:             var(--note-sky);
+  --color-note-rose:            var(--note-rose);
+  --color-note-foreground:      var(--note-foreground);
 
   --font-sans:  var(--font-body);
   --font-serif: var(--font-heading);

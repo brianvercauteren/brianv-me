@@ -39,6 +39,12 @@
     "backdrop-rose-lit":    { "$value": "{color.rose.200}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "backdrop-rose-shade":  { "$value": "{color.rose.400}", "$description": "Sweep backdrop. Decoration only: never text or numbers." },
     "staff-line":           { "$value": "#3F474047", "$description": "color.foreground-soft at 28% over transparent. CSS: color-mix(in oklab, var(--foreground-soft) 28%, transparent). Staff lines in the home Teams quartet loop. Decoration only: never text." },
+    "board-dot":            { "$value": "#3F47404D", "$description": "color.foreground-soft at 30% over transparent. CSS: color-mix(in oklab, var(--foreground-soft) 30%, transparent). Dot grid on the home testimonials canvas. Decoration only: never text." },
+    "note-sun":             { "$value": "{color.sun.200}",  "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
+    "note-leaf":            { "$value": "{color.leaf.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
+    "note-sky":             { "$value": "{color.sky.200}",  "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
+    "note-rose":            { "$value": "{color.rose.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
+    "note-foreground":      { "$value": "{color.sage.900}", "$description": "Text on every sticky note." },
     "border-media":         { "$value": "#2A27222E", "$description": "color.foreground at 18% over transparent. CSS: color-mix(in srgb, var(--foreground) 18%, transparent). 1px frame on images and video (.bv-well)." },
     "shadow-tint":          { "$value": "{color.sage.900}", "$description": "The color every shadow is mixed from" },
     "shadow-highlight":     { "$value": "{color.white}" }
