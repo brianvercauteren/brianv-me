@@ -189,6 +189,10 @@ export function TestimonialBoard() {
         { distance: centerY, x: 0, y: -centerY, tieBreak: 2 },
         { distance: height - centerY, x: 0, y: height - centerY, tieBreak: 3 },
       ]
+      // Below 1100px each note triggers as it scrolls into view, and the observer sees its parked
+      // position. Parking only at the sides keeps that at the note's own height, so its spot never
+      // sits empty on screen while the note waits below it.
+      if (!isDesktop) edges.splice(2)
       edges.sort((a, b) => a.distance - b.distance || a.tieBreak - b.tieBreak)
       note.style.setProperty("--carry-x", `${edges[0].x}px`)
       note.style.setProperty("--carry-y", `${edges[0].y}px`)
@@ -413,7 +417,13 @@ export function TestimonialBoard() {
   }, [])
 
   return (
-    <div ref={canvasRef} className="relative isolate py-[calc(var(--section-gap)/2)]">
+    // Below 1100px, notes waiting to be carried in sit past the board's left or right edge. iOS
+    // Safari lets touch scrolling reach overflow that <body> clips, so the board clips it itself,
+    // stretched over the gutters so the clip lands on the screen edge and selection outlines show.
+    <div
+      ref={canvasRef}
+      className="relative isolate py-[calc(var(--section-gap)/2)] max-[1099px]:-mx-(--gutter) max-[1099px]:overflow-x-clip max-[1099px]:px-(--gutter)"
+    >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-[calc(50%-50vw)] -z-10 w-screen bg-[radial-gradient(circle,var(--board-dot)_calc(var(--spacing)*0.375),transparent_0)] bg-size-[calc(var(--spacing)*5)_calc(var(--spacing)*5)] [mask-image:radial-gradient(ellipse_closest-side_at_center,black_var(--board-fade-start),transparent_100%)]"

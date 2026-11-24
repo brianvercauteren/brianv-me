@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${gabarito.variable} ${instrument.variable} h-full antialiased`}
+      className={`${gabarito.variable} ${instrument.variable} h-full overflow-x-clip antialiased`}
     >
       <body className="min-h-full flex flex-col overflow-x-clip">
         {children}
