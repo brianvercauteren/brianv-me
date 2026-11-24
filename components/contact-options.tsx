@@ -3,12 +3,10 @@
 import * as React from "react"
 import { ArrowUpRight, Check, Mail, Send, User } from "lucide-react"
 
+import { EmailLabel } from "@/components/email-label"
 import { site } from "@/lib/site"
 import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
-
-// Shown in full, never truncated: it may wrap only after the "@".
-const [emailUser, emailDomain] = site.email.split("@")
 
 const rowClassName =
   "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors hover:bg-muted"
@@ -21,14 +19,11 @@ export function ContactOptions({ emailAppFirst = false }: { emailAppFirst?: bool
       <button
         type="button"
         onClick={() => copy(site.email)}
-        aria-label="Copy email address"
+        aria-label={`Copy email address ${site.email}`}
         className={cn(rowClassName, copied && "bg-muted")}
       >
         <Mail aria-hidden="true" className="size-4 shrink-0 text-primary" />
-        <span className="min-w-0 flex-1 font-medium">
-          {emailUser}@<wbr />
-          {emailDomain}
-        </span>
+        <EmailLabel className="font-medium" />
         <span
           aria-hidden="true"
           className={cn(
