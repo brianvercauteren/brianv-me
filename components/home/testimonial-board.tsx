@@ -70,6 +70,40 @@ const DESKTOP_QUERY = "(min-width: 1100px)"
 // Each character's delay varies by up to ±40% of --type-char so the typing reads as human.
 const TYPE_JITTER = 0.4
 const PAUSE_AFTER = new Set([",", ".", "…"])
+// The carry overshoots its spot by this fraction of the path, reached at SETTLE_AT of the carry, then settles back.
+const OVERSHOOT = 0.02
+const SETTLE_AT = 0.9
+const PATH_SAMPLES = 24
+
+// Seeded per note so the board plays the same way on every load.
+function seededRandom(seed: number) {
+  let state = (seed + 1) * 0x9e3779b9
+  return () => {
+    state = (state + 0x6d2b79f5) | 0
+    let t = Math.imul(state ^ (state >>> 15), 1 | state)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function toNumber(value: string) {
+  const trimmed = value.trim()
+  if (!/^\d*\.?\d+$/.test(trimmed)) return null
+  const number = Number(trimmed)
+  return Number.isFinite(number) ? number : null
+}
+
+function toDeg(value: string) {
+  const match = value.trim().match(/^(\d*\.?\d+)deg$/)
+  if (!match) return null
+  const deg = Number(match[1])
+  return Number.isFinite(deg) ? deg : null
+}
+
+function easingOf(value: string) {
+  const easing = value.trim().replace(/^\S+\s*/, "")
+  return easing && CSS.supports("transition-timing-function", easing) ? easing : null
+}
 
 // IntersectionObserver's rootMargin rejects calc(), so resolve
 // calc(-100% + var(--board-trigger-line)) to a plain percentage here.
@@ -106,10 +140,26 @@ export function TestimonialBoard() {
 
     const tokens = getComputedStyle(canvas)
     const stagger = toMs(tokens.getPropertyValue("--board-stagger"))
-    const carry = toMs(tokens.getPropertyValue("--board-carry"))
+    const carryToken = tokens.getPropertyValue("--board-carry")
+    const carry = toMs(carryToken)
+    const carryEasing = easingOf(carryToken)
     const triggerLine = toPercent(tokens.getPropertyValue("--board-trigger-line"))
+    const carryVariance = toNumber(tokens.getPropertyValue("--board-carry-variance"))
+    const arc = toNumber(tokens.getPropertyValue("--board-arc"))
+    const carryTilt = toDeg(tokens.getPropertyValue("--board-carry-tilt"))
     // A missing or malformed timing token skips the drag-in, so every note stays visible at rest.
-    if (stagger === null || carry === null || triggerLine === null) return
+    if (
+      stagger === null ||
+      carry === null ||
+      carryEasing === null ||
+      triggerLine === null ||
+      carryVariance === null ||
+      carryVariance >= 1 ||
+      arc === null ||
+      carryTilt === null ||
+      typeof Element.prototype.animate !== "function"
+    )
+      return
     const typeDelay = toMs(tokens.getPropertyValue("--type-delay"))
     const typeChar = toMs(tokens.getPropertyValue("--type-char"))
     const typePause = toMs(tokens.getPropertyValue("--type-pause"))
@@ -139,9 +189,34 @@ export function TestimonialBoard() {
       edges.sort((a, b) => a.distance - b.distance || a.tieBreak - b.tieBreak)
       note.style.setProperty("--carry-x", `${edges[0].x}px`)
       note.style.setProperty("--carry-y", `${edges[0].y}px`)
+      return { x: edges[0].x, y: edges[0].y }
+    }
+
+    // A quadratic curve from the start edge, bowed sideways at its midpoint, past the resting
+    // spot by OVERSHOOT, then back to rest. Positions are offsets from the resting spot.
+    const carryKeyframes = (start: { x: number; y: number }, index: number, random: () => number) => {
+      const length = Math.hypot(start.x, start.y)
+      if (length === 0) return [{ translate: "0px 0px" }, { translate: "0px 0px" }]
+      const along = { x: -start.x / length, y: -start.y / length }
+      const side = index % 2 === 0 ? 1 : -1
+      const bow = arc * length * (0.5 + 0.5 * random()) * side
+      const end = { x: along.x * OVERSHOOT * length, y: along.y * OVERSHOOT * length }
+      const mid = { x: (start.x + end.x) / 2 - along.y * bow, y: (start.y + end.y) / 2 + along.x * bow }
+      const control = { x: 2 * mid.x - (start.x + end.x) / 2, y: 2 * mid.y - (start.y + end.y) / 2 }
+      const frames: Keyframe[] = []
+      for (let step = 0; step <= PATH_SAMPLES; step += 1) {
+        const t = step / PATH_SAMPLES
+        const u = 1 - t
+        const x = u * u * start.x + 2 * u * t * control.x + t * t * end.x
+        const y = u * u * start.y + 2 * u * t * control.y + t * t * end.y
+        frames.push({ translate: `${x}px ${y}px`, offset: t * SETTLE_AT })
+      }
+      frames.push({ translate: "0px 0px", offset: 1 })
+      return frames
     }
 
     const timers: number[] = []
+    const animations: Animation[] = []
     const scheduled = new Set<HTMLLIElement>()
     let lastStart = Number.NEGATIVE_INFINITY
     let completed = 0
@@ -216,19 +291,24 @@ export function TestimonialBoard() {
 
     const startDrag = (note: HTMLLIElement) => {
       if (finished) return
-      placeAtNearestEdge(note, notes.indexOf(note))
+      const index = notes.indexOf(note)
+      const start = placeAtNearestEdge(note, index)
+      const random = seededRandom(index)
+      const duration = carry * (1 + (random() * 2 - 1) * carryVariance)
+      note.style.setProperty("--carry-tilt", `${(random() * 2 - 1) * carryTilt}deg`)
       void note.offsetWidth
       setState(note, "carry")
-      timers.push(
-        window.setTimeout(() => {
-          setState(note, "drop")
-          if (typingEnabled) {
-            timers.push(window.setTimeout(() => typeNote(note, typeChar, typePause), typeDelay))
-          } else {
-            completeNote()
-          }
-        }, carry),
-      )
+      const animation = note.animate(carryKeyframes(start, index, random), { duration, easing: carryEasing })
+      animations.push(animation)
+      animation.onfinish = () => {
+        if (finished) return
+        setState(note, "drop")
+        if (typingEnabled) {
+          timers.push(window.setTimeout(() => typeNote(note, typeChar, typePause), typeDelay))
+        } else {
+          completeNote()
+        }
+      }
     }
 
     const schedule = (note: HTMLLIElement) => {
@@ -243,6 +323,7 @@ export function TestimonialBoard() {
     const settleAll = () => {
       finished = true
       timers.forEach((timer) => window.clearTimeout(timer))
+      animations.forEach((animation) => animation.cancel())
       notes.forEach((note) => {
         clearTyping(note)
         setState(note, "settled")
@@ -316,12 +397,14 @@ export function TestimonialBoard() {
 
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer))
+      animations.forEach((animation) => animation.cancel())
       stopObserving()
       notes.forEach((note) => {
         clearTyping(note)
         delete note.dataset.state
         note.style.removeProperty("--carry-x")
         note.style.removeProperty("--carry-y")
+        note.style.removeProperty("--carry-tilt")
       })
     }
   }, [])
@@ -342,8 +425,8 @@ export function TestimonialBoard() {
             className={cn(
               "group/note relative flex",
               "data-[state=hidden]:translate-x-(--carry-x) data-[state=hidden]:translate-y-(--carry-y) data-[state=hidden]:scale-(--board-carry-scale) data-[state=hidden]:opacity-0",
-              "data-[state=carry]:z-10 data-[state=carry]:translate-x-0 data-[state=carry]:translate-y-0 data-[state=carry]:scale-(--board-carry-scale) data-[state=carry]:opacity-100 data-[state=carry]:[transition:translate_var(--board-carry),scale_var(--board-carry),opacity_var(--motion-lift)]",
-              "data-[state=drop]:z-10 data-[state=drop]:scale-100 data-[state=drop]:[transition:scale_var(--motion-spring)]",
+              "data-[state=carry]:z-10 data-[state=carry]:translate-x-0 data-[state=carry]:translate-y-0 data-[state=carry]:scale-(--board-carry-scale) data-[state=carry]:rotate-(--carry-tilt) data-[state=carry]:opacity-100 data-[state=carry]:[transition:scale_var(--board-carry),rotate_var(--motion-lift),opacity_var(--motion-lift)]",
+              "data-[state=drop]:z-10 data-[state=drop]:scale-100 data-[state=drop]:rotate-0 data-[state=drop]:[transition:scale_var(--motion-spring),rotate_var(--motion-spring)]",
               boardPlacementClass[index],
             )}
           >

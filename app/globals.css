@@ -293,6 +293,9 @@
   --board-carry:       1200ms var(--easing-out); /* a cursor carrying a note to its spot */
   --board-trigger-line: 50%;                     /* desktop: the drag-in starts once the board's top edge scrolls above this line, measured from the viewport top */
   --board-carry-scale: 1.04;                     /* a note's size while it's carried */
+  --board-carry-variance: 0.25;                  /* each note's carry time ranges from base × (1 − this) to base × (1 + this) */
+  --board-arc: 0.12;                             /* how far a carry path bows sideways, as a fraction of its length */
+  --board-carry-tilt: 2deg;                      /* largest tilt while a note is carried */
   /* Testimonials board: after each drop, a collaborator types the note's quote. */
   --type-delay:  300ms;                          /* from a note's drop to its first character */
   --type-char:   30ms;                           /* per character, with small random variation */
