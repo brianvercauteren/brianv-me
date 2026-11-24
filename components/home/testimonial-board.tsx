@@ -474,7 +474,7 @@ export function TestimonialBoard() {
               <div
                 aria-hidden="true"
                 className={cn(
-                  "pointer-events-none absolute inset-0 rounded-(--radius-note) opacity-0 outline-2",
+                  "pointer-events-none absolute inset-0 rounded-(--radius-note) opacity-0 outline-(length:--note-selection-width)",
                   "group-data-[typing=active]/note:opacity-100 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
                   cursorOutlineClass[testimonial.color],
                 )}

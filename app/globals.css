@@ -301,6 +301,7 @@
   --type-char:   30ms;                           /* per character, with small random variation */
   --type-pause:  180ms;                          /* extra pause after , . and … */
   --caret-blink: 1s;                             /* one full blink of the typing caret */
+  --note-selection-width: 3px;                   /* collaborator selection outline while a note types */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));

@@ -193,7 +193,8 @@
     "type-delay":            { "$type": "duration",    "$value": "300ms", "$description": "Testimonials board: from a note's drop to the first typed character of its quote. Notes type in parallel. CSS: --type-delay." },
     "type-char":             { "$type": "duration",    "$value": "30ms", "$description": "Testimonials board: time per typed character, with small random variation so it reads as human. CSS: --type-char." },
     "type-pause":            { "$type": "duration",    "$value": "180ms", "$description": "Testimonials board: extra pause after typing , . or …. CSS: --type-pause." },
-    "caret-blink":           { "$type": "duration",    "$value": "1s", "$description": "Testimonials board: one full blink of the typing caret (color.note-foreground). Under reduced motion, an early settle or an invalid typing token, quotes show in full with no caret or selection outline. CSS: --caret-blink." }
+    "caret-blink":           { "$type": "duration",    "$value": "1s", "$description": "Testimonials board: one full blink of the typing caret (color.note-foreground). Under reduced motion, an early settle or an invalid typing token, quotes show in full with no caret or selection outline. CSS: --caret-blink." },
+    "note-selection-width":  { "$type": "dimension",   "$value": "3px", "$description": "Testimonials board: width of the collaborator selection outline (color.cursor-*) around a note while its quote types. CSS: --note-selection-width." }
   },
   "layout": {
     "$type": "dimension",
