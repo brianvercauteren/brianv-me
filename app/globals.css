@@ -293,6 +293,11 @@
   --board-carry:       1200ms var(--easing-out); /* a cursor carrying a note to its spot */
   --board-trigger-line: 50%;                     /* desktop: the drag-in starts once the board's top edge scrolls above this line, measured from the viewport top */
   --board-carry-scale: 1.04;                     /* a note's size while it's carried */
+  /* Testimonials board: after each drop, a collaborator types the note's quote. */
+  --type-delay:  300ms;                          /* from a note's drop to its first character */
+  --type-char:   30ms;                           /* per character, with small random variation */
+  --type-pause:  180ms;                          /* extra pause after , . and … */
+  --caret-blink: 1s;                             /* one full blink of the typing caret */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -876,4 +881,7 @@
 }
 @keyframes bv-pin-pop {
   from { scale: 0; }
+}
+@keyframes bv-caret {
+  50% { opacity: 0; }
 }

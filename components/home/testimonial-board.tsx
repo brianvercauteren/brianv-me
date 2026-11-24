@@ -32,6 +32,15 @@ const cursorLabelClass: Record<NoteColor, string> = {
   clay: "bg-cursor-clay",
 }
 
+const cursorOutlineClass: Record<NoteColor, string> = {
+  sun: "outline-cursor-sun",
+  leaf: "outline-cursor-leaf",
+  sky: "outline-cursor-sky",
+  rose: "outline-cursor-rose",
+  plum: "outline-cursor-plum",
+  clay: "outline-cursor-clay",
+}
+
 const noteSizeClass: Record<NoteSize, string> = {
   lg: "min-[1100px]:size-(--note-lg)",
   md: "min-[1100px]:size-(--note-md)",
@@ -58,6 +67,9 @@ type NoteState = "hidden" | "carry" | "drop" | "settled"
 
 const VIEWPORT_MARGIN = "0px 0px -10% 0px"
 const DESKTOP_QUERY = "(min-width: 1100px)"
+// Each character's delay varies by up to ±40% of --type-char so the typing reads as human.
+const TYPE_JITTER = 0.4
+const PAUSE_AFTER = new Set([",", ".", "…"])
 
 // IntersectionObserver's rootMargin rejects calc(), so resolve
 // calc(-100% + var(--board-trigger-line)) to a plain percentage here.
@@ -98,6 +110,13 @@ export function TestimonialBoard() {
     const triggerLine = toPercent(tokens.getPropertyValue("--board-trigger-line"))
     // A missing or malformed timing token skips the drag-in, so every note stays visible at rest.
     if (stagger === null || carry === null || triggerLine === null) return
+    const typeDelay = toMs(tokens.getPropertyValue("--type-delay"))
+    const typeChar = toMs(tokens.getPropertyValue("--type-char"))
+    const typePause = toMs(tokens.getPropertyValue("--type-pause"))
+    const caretBlink = toMs(tokens.getPropertyValue("--caret-blink"))
+    // A missing or malformed typing token shows every quote in full, with no caret or outline.
+    const typingEnabled = typeDelay !== null && typeChar !== null && typePause !== null && caretBlink !== null
+    const typingFade = toMs(tokens.getPropertyValue("--motion-lift")) ?? 0
     const desktopQuery = window.matchMedia(DESKTOP_QUERY)
     const isDesktop = desktopQuery.matches
 
@@ -125,7 +144,7 @@ export function TestimonialBoard() {
     const timers: number[] = []
     const scheduled = new Set<HTMLLIElement>()
     let lastStart = Number.NEGATIVE_INFINITY
-    let dropped = 0
+    let completed = 0
     let boardSeen = false
     let finished = false
 
@@ -142,6 +161,58 @@ export function TestimonialBoard() {
       desktopQuery.removeEventListener("change", onBreakpointChange)
     }
 
+    const completeNote = () => {
+      completed += 1
+      if (completed === notes.length) {
+        finished = true
+        stopObserving()
+      }
+    }
+
+    const clearTyping = (note: HTMLLIElement) => {
+      delete note.dataset.typing
+      note.querySelectorAll<HTMLElement>("[data-typed-text], [data-typed-rest]").forEach((part) => {
+        part.textContent = ""
+      })
+    }
+
+    // The overlay holds the whole quote: typed characters, the caret, then the untyped rest
+    // in transparent ink, so its line breaks always match the real quote underneath.
+    const typeNote = (note: HTMLLIElement, typeChar: number, typePause: number) => {
+      const typed = note.querySelector<HTMLElement>("[data-typed-text]")
+      const rest = note.querySelector<HTMLElement>("[data-typed-rest]")
+      const characters = Array.from(note.querySelector("[data-quote]")?.textContent ?? "")
+      if (!typed || !rest || characters.length === 0) {
+        completeNote()
+        return
+      }
+      const nextDelay = (previous?: string) =>
+        typeChar * (1 + (Math.random() * 2 - 1) * TYPE_JITTER) + (previous && PAUSE_AFTER.has(previous) ? typePause : 0)
+
+      let count = 0
+      typed.textContent = ""
+      rest.textContent = characters.join("")
+      note.dataset.typing = "active"
+
+      const step = () => {
+        count += 1
+        typed.textContent = characters.slice(0, count).join("")
+        rest.textContent = characters.slice(count).join("")
+        if (count < characters.length) {
+          timers.push(window.setTimeout(step, nextDelay(characters[count - 1])))
+          return
+        }
+        note.dataset.typing = "done"
+        timers.push(
+          window.setTimeout(() => {
+            clearTyping(note)
+            completeNote()
+          }, typingFade),
+        )
+      }
+      timers.push(window.setTimeout(step, nextDelay()))
+    }
+
     const startDrag = (note: HTMLLIElement) => {
       if (finished) return
       placeAtNearestEdge(note, notes.indexOf(note))
@@ -150,10 +221,10 @@ export function TestimonialBoard() {
       timers.push(
         window.setTimeout(() => {
           setState(note, "drop")
-          dropped += 1
-          if (dropped === notes.length) {
-            finished = true
-            stopObserving()
+          if (typingEnabled) {
+            timers.push(window.setTimeout(() => typeNote(note, typeChar, typePause), typeDelay))
+          } else {
+            completeNote()
           }
         }, carry),
       )
@@ -171,7 +242,10 @@ export function TestimonialBoard() {
     const settleAll = () => {
       finished = true
       timers.forEach((timer) => window.clearTimeout(timer))
-      notes.forEach((note) => setState(note, "settled"))
+      notes.forEach((note) => {
+        clearTyping(note)
+        setState(note, "settled")
+      })
       stopObserving()
     }
 
@@ -243,6 +317,7 @@ export function TestimonialBoard() {
       timers.forEach((timer) => window.clearTimeout(timer))
       stopObserving()
       notes.forEach((note) => {
+        clearTyping(note)
         delete note.dataset.state
         note.style.removeProperty("--carry-x")
         note.style.removeProperty("--carry-y")
@@ -279,9 +354,31 @@ export function TestimonialBoard() {
                 noteSizeClass[testimonial.size],
               )}
             >
-              <blockquote>
-                <p className={cn("text-pretty", testimonial.size === "lg" ? "text-body" : "text-small")}>
+              <blockquote className="relative">
+                <p
+                  data-quote
+                  className={cn(
+                    "text-pretty group-data-typing/note:text-transparent",
+                    testimonial.size === "lg" ? "text-body" : "text-small",
+                  )}
+                >
                   {testimonial.quote}
+                </p>
+                <p
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute inset-0 hidden text-pretty group-data-typing/note:block",
+                    testimonial.size === "lg" ? "text-body" : "text-small",
+                  )}
+                >
+                  <span data-typed-text />
+                  <span
+                    className={cn(
+                      "-mr-px inline-block h-lh w-px bg-note-foreground align-top animate-[bv-caret_var(--caret-blink)_step-end_infinite]",
+                      "group-data-[typing=done]/note:animate-none group-data-[typing=done]/note:opacity-0 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
+                    )}
+                  />
+                  <span data-typed-rest className="text-transparent" />
                 </p>
               </blockquote>
               <figcaption className="flex flex-col text-small">
@@ -290,6 +387,14 @@ export function TestimonialBoard() {
                   {testimonial.title}, {testimonial.company}
                 </span>
               </figcaption>
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "pointer-events-none absolute inset-0 rounded-(--radius-note) opacity-0 outline-2",
+                  "group-data-[typing=active]/note:opacity-100 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
+                  cursorOutlineClass[testimonial.color],
+                )}
+              />
               {/* MousePointer2's tip sits 4px in from the icon's corner; -translate-1 lands it on the grab point. */}
               <div
                 aria-hidden="true"
