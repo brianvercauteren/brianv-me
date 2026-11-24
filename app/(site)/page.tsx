@@ -3,6 +3,7 @@ import { homeDescription } from "@/lib/site"
 import { HomeIntro } from "@/components/home/home-intro"
 import { CaseStudyList } from "@/components/home/case-study-list"
 import { HowIWork } from "@/components/home/how-i-work"
+import { Testimonials } from "@/components/home/testimonials"
 
 export const metadata = pageMetadata({
   title: { absolute: `${siteName} · Product Designer` },
@@ -18,6 +19,7 @@ export default function Home() {
         <CaseStudyList />
       </div>
       <HowIWork />
+      <Testimonials />
     </main>
   )
 }

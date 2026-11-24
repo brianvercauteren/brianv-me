@@ -186,6 +186,28 @@
   --backdrop-rose-lit:   var(--rose-200);
   --backdrop-rose-shade: var(--rose-400);
   --staff-line: color-mix(in oklab, var(--foreground-soft) 28%, transparent); /* quartet staff. Decoration only: never text */
+  --board-dot:  color-mix(in oklab, var(--foreground-soft) 30%, transparent); /* testimonials canvas dot grid. Decoration only: never text */
+  --board-fade-start: 60%; /* radial mask stop where the testimonials dot grid starts fading toward the canvas edges */
+  /* Sticky notes on the testimonials board. Text on them uses --note-foreground. */
+  --note-sun:  var(--sun-200);
+  --note-leaf: var(--leaf-200);
+  --note-sky:  var(--sky-200);
+  --note-rose: var(--rose-200);
+  --note-plum: var(--plum-200);
+  --note-clay: var(--clay-200);
+  --note-foreground: var(--sage-900);
+  /* Multiplayer cursors on the testimonials board, one per note color. Text and outline on them use --cursor-foreground. */
+  --cursor-sun:  var(--sun-600);
+  --cursor-leaf: var(--leaf-600);
+  --cursor-sky:  var(--sky-600);
+  --cursor-rose: var(--rose-600);
+  --cursor-plum: var(--plum-600);
+  --cursor-clay: var(--clay-600);
+  --cursor-foreground: var(--white);
+  /* Sticky note edge lengths on the desktop board (notes are square) */
+  --note-lg: 20rem;
+  --note-md: 17rem;
+  --note-sm: 15rem;
   --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
@@ -208,6 +230,7 @@
   /* Radius roles */
   --radius-inner: var(--radius-12);   /* images inside cards */
   --radius-print: var(--radius-2);    /* corners of a printed photo */
+  --radius-note:  var(--radius-2);    /* corners of a sticky note */
 
   /* Elevation roles: every shadow is built from these two colors */
   --shadow-tint:      var(--sage-900);
@@ -265,6 +288,21 @@
   --chord-line-step:  70ms;    /* between staff lines, and between stems */
   --chord-hold:       1950ms;  /* holding the finished chord before it fades */
   --motion-draw:      420ms var(--easing-out);  /* a stroke drawing itself */
+  /* Testimonials board: multiplayer cursors drag the notes in one at a time, then drop them with --motion-spring. */
+  --board-stagger:     700ms;                    /* between one note's drag starting and the next one's */
+  --board-carry:       1200ms var(--easing-out); /* a cursor carrying a note to its spot */
+  --board-trigger-line: 50%;                     /* desktop: the drag-in starts once the board's top edge scrolls above this line, measured from the viewport top */
+  --board-carry-scale: 1.04;                     /* a note's size while it's carried */
+  --board-carry-variance: 0.25;                  /* each note's carry time ranges from base × (1 − this) to base × (1 + this) */
+  --board-arc: 0.12;                             /* how far a carry path bows sideways, as a fraction of its length */
+  --board-carry-tilt: 2deg;                      /* largest tilt while a note is carried, by the drag-in or a visitor */
+  --board-drag-threshold: 4px;                   /* pointer travel before a press on a resting note becomes a drag */
+  /* Testimonials board: after each drop, a collaborator types the note's quote. */
+  --type-delay:  300ms;                          /* from a note's drop to its first character */
+  --type-char:   30ms;                           /* per character, with small random variation */
+  --type-pause:  180ms;                          /* extra pause after , . and … */
+  --caret-blink: 1s;                             /* one full blink of the typing caret */
+  --note-selection-width: 3px;                   /* collaborator selection outline while a note types */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
@@ -431,6 +469,21 @@
   --color-well:                 var(--well);
   --color-pin:                  var(--pin);
   --color-pin-highlight:        var(--pin-highlight);
+  --color-board-dot:            var(--board-dot);
+  --color-note-sun:             var(--note-sun);
+  --color-note-leaf:            var(--note-leaf);
+  --color-note-sky:             var(--note-sky);
+  --color-note-rose:            var(--note-rose);
+  --color-note-plum:            var(--note-plum);
+  --color-note-clay:            var(--note-clay);
+  --color-note-foreground:      var(--note-foreground);
+  --color-cursor-sun:           var(--cursor-sun);
+  --color-cursor-leaf:          var(--cursor-leaf);
+  --color-cursor-sky:           var(--cursor-sky);
+  --color-cursor-rose:          var(--cursor-rose);
+  --color-cursor-plum:          var(--cursor-plum);
+  --color-cursor-clay:          var(--cursor-clay);
+  --color-cursor-foreground:    var(--cursor-foreground);
 
   --font-sans:  var(--font-body);
   --font-serif: var(--font-heading);
@@ -833,4 +886,7 @@
 }
 @keyframes bv-pin-pop {
   from { scale: 0; }
+}
+@keyframes bv-caret {
+  50% { opacity: 0; }
 }
