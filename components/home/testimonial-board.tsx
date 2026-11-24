@@ -273,7 +273,7 @@ export function TestimonialBoard() {
           >
             <figure
               className={cn(
-                "flex w-full flex-col justify-between gap-6 rounded-(--radius-note) p-6 text-note-foreground shadow-rest min-[1100px]:w-auto",
+                "relative flex w-full flex-col justify-between gap-6 rounded-(--radius-note) p-6 text-note-foreground shadow-rest min-[1100px]:w-auto",
                 "group-data-[state=hidden]/note:shadow-raised group-data-[state=carry]/note:shadow-raised group-data-[state=drop]/note:[transition:box-shadow_var(--motion-spring)]",
                 noteColorClass[testimonial.color],
                 noteSizeClass[testimonial.size],
@@ -290,28 +290,29 @@ export function TestimonialBoard() {
                   {testimonial.title}, {testimonial.company}
                 </span>
               </figcaption>
-            </figure>
-            <div
-              aria-hidden="true"
-              className={cn(
-                "pointer-events-none absolute -top-3 left-1/2 flex items-start gap-1 opacity-0",
-                "group-data-[state=hidden]/note:opacity-100 group-data-[state=carry]/note:opacity-100",
-                "group-data-[state=drop]/note:translate-x-4 group-data-[state=drop]/note:translate-y-3 group-data-[state=drop]/note:[transition:opacity_var(--motion-focus),translate_var(--motion-focus)]",
-              )}
-            >
-              <MousePointer2
-                className={cn("size-6 text-cursor-foreground", cursorArrowClass[testimonial.color])}
-                strokeWidth={1.75}
-              />
-              <span
+              {/* MousePointer2's tip sits 4px in from the icon's corner; -translate-1 lands it on the grab point. */}
+              <div
+                aria-hidden="true"
                 className={cn(
-                  "mt-4 rounded-(--radius-note) px-2 py-0.5 text-small font-semibold text-cursor-foreground shadow-raised",
-                  cursorLabelClass[testimonial.color],
+                  "pointer-events-none absolute top-1/4 left-1/4 flex -translate-1 items-start gap-1 opacity-0",
+                  "group-data-[state=hidden]/note:opacity-100 group-data-[state=carry]/note:opacity-100",
+                  "group-data-[state=drop]/note:translate-x-3 group-data-[state=drop]/note:translate-y-2 group-data-[state=drop]/note:[transition:opacity_var(--motion-focus)_var(--duration-240),translate_var(--motion-focus)_var(--duration-240)]",
                 )}
               >
-                {testimonial.name.split(" ")[0]}
-              </span>
-            </div>
+                <MousePointer2
+                  className={cn("size-6 shrink-0 text-cursor-foreground", cursorArrowClass[testimonial.color])}
+                  strokeWidth={1.75}
+                />
+                <span
+                  className={cn(
+                    "mt-4 rounded-(--radius-note) px-2 py-0.5 text-small font-semibold text-cursor-foreground shadow-raised",
+                    cursorLabelClass[testimonial.color],
+                  )}
+                >
+                  {testimonial.name.split(" ")[0]}
+                </span>
+              </div>
+            </figure>
           </li>
         ))}
       </ul>
