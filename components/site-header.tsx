@@ -54,7 +54,7 @@ export function SiteHeader() {
               <span className="sr-only">(opens in new tab)</span>
             </a>
           )}
-          <ContactMenu align="end">
+          <ContactMenu align="end" fixed>
             <button type="button" className={isHome ? navItemClassName : navPrimaryClassName}>
               Contact
             </button>
