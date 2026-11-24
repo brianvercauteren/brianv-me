@@ -890,3 +890,8 @@
 @keyframes bv-caret {
   50% { opacity: 0; }
 }
+/* Testimonial typing: the part of a quote not typed yet (set by testimonial-board.tsx).
+   A highlight only repaints, so the quote's line breaks never change while it types. */
+::highlight(bv-untyped) {
+  color: transparent;
+}
