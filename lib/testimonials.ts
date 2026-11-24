@@ -1,4 +1,6 @@
-export type NoteColor = "sun" | "leaf" | "sky" | "rose"
+export type NoteColor = "sun" | "leaf" | "sky" | "rose" | "plum" | "clay"
+
+export type NoteSize = "lg" | "md" | "sm"
 
 export type Testimonial = {
   quote: string
@@ -6,44 +8,61 @@ export type Testimonial = {
   title: string
   company: string
   color: NoteColor
-  featured: boolean
+  size: NoteSize
 }
 
 export const testimonials: Testimonial[] = [
   {
     quote:
+      "Brian is an outstanding product designer and a wonderful teammate… He is collaborative, open to feedback, and works with impressive speed and thoughtfulness.",
+    name: "Kira Willner",
+    title: "SVP of Business & Product Strategy, Wealth & Investing",
+    company: "Dow Jones",
+    color: "rose",
+    size: "lg",
+  },
+  {
+    quote:
       "He has a proven track record of dramatically improving product performance through careful consideration of the users' needs.",
-    name: "[Name]",
-    title: "[Title]",
-    company: "[Company]",
+    name: "Seth Archer",
+    title: "VP of Product & Business Strategy",
+    company: "Dow Jones",
     color: "sun",
-    featured: true,
+    size: "lg",
   },
   {
     quote:
       "I was constantly impressed by his sharp eye for detail and his ability to make complex designs look beautifully intuitive.",
-    name: "[Name]",
-    title: "[Title]",
-    company: "[Company]",
+    name: "Jia Dong",
+    title: "Senior Director of Business & Product Strategy",
+    company: "Dow Jones",
     color: "sky",
-    featured: false,
+    size: "md",
+  },
+  {
+    quote:
+      "Brian is a phenomenal UX strategist and Product Designer who masterfully balances business objectives with user-centered philosophy.",
+    name: "Dewey Northington",
+    title: "Former Design Manager",
+    company: "Dow Jones",
+    color: "plum",
+    size: "md",
   },
   {
     quote:
       "Brian… helped turn unclear problems into structured direction, and balanced user needs, business goals, and technical constraints.",
-    name: "[Name]",
-    title: "[Title]",
-    company: "[Company]",
+    name: "Elena Zou",
+    title: "Product Designer II",
+    company: "Amazon",
     color: "leaf",
-    featured: false,
+    size: "md",
   },
   {
-    quote:
-      "Brian is an outstanding product designer and a wonderful teammate… He is collaborative, open to feedback, and works with impressive speed and thoughtfulness.",
-    name: "[Name]",
-    title: "[Title]",
-    company: "[Company]",
-    color: "rose",
-    featured: true,
+    quote: "Extremely thoughtful, clean designs, very forward-thinking.",
+    name: "John James",
+    title: "Senior Product Designer",
+    company: "The Wall Street Journal",
+    color: "clay",
+    size: "sm",
   },
 ]

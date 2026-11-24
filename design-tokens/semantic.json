@@ -44,6 +44,8 @@
     "note-leaf":            { "$value": "{color.leaf.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
     "note-sky":             { "$value": "{color.sky.200}",  "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
     "note-rose":            { "$value": "{color.rose.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
+    "note-plum":            { "$value": "{color.plum.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
+    "note-clay":            { "$value": "{color.clay.200}", "$description": "Sticky note on the home testimonials board. Text on it uses color.note-foreground." },
     "note-foreground":      { "$value": "{color.sage.900}", "$description": "Text on every sticky note." },
     "border-media":         { "$value": "#2A27222E", "$description": "color.foreground at 18% over transparent. CSS: color-mix(in srgb, var(--foreground) 18%, transparent). 1px frame on images and video (.bv-well)." },
     "shadow-tint":          { "$value": "{color.sage.900}", "$description": "The color every shadow is mixed from" },
@@ -72,7 +74,8 @@
     "$type": "dimension",
     "card":  { "$value": "{radius.18}", "$description": "CSS: --radius" },
     "inner": { "$value": "{radius.12}", "$description": "Images inside cards" },
-    "print": { "$value": "{radius.2}",  "$description": "Corners of a printed photo on the About board" }
+    "print": { "$value": "{radius.2}",  "$description": "Corners of a printed photo on the About board" },
+    "note":  { "$value": "{radius.2}",  "$description": "Corners of a sticky note on the home testimonials board. CSS: --radius-note" }
   },
   "backdrop-grain-opacity": { "$type": "number", "$value": 0.05, "$description": "Opacity of the paper grain on .bv-backdrop. CSS: --backdrop-grain-opacity" },
   "elevation": {
@@ -176,6 +179,9 @@
     "$type": "dimension",
     "gutter":      { "$value": "1.5rem", "$description": "CSS: max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right)) so content clears the camera cutout in landscape." },
     "section-gap": { "$value": "4rem" },
+    "note-lg":     { "$value": "20rem", "$description": "320px. Edge of a large square sticky note on the desktop testimonials board (≥1100px). CSS: --note-lg." },
+    "note-md":     { "$value": "16rem", "$description": "256px. Edge of a medium sticky note on the desktop testimonials board. CSS: --note-md." },
+    "note-sm":     { "$value": "12rem", "$description": "192px. Edge of a small sticky note on the desktop testimonials board. CSS: --note-sm." },
     "column-gap":  { "$value": "4.5rem" },
     "portrait-pair-max": { "$value": "41rem", "$description": "656px. Max width of an image pair when both items are portrait (phone screens): 2 × 20rem plus the 1rem gap, so phones never render far larger than life. CSS: --portrait-pair-max." },
     "header-clearance": { "$value": "7rem", "$description": "Space content needs below the fixed header" },

@@ -1,19 +1,30 @@
 import { cn } from "@/lib/utils"
-import { testimonials, type NoteColor } from "@/lib/testimonials"
+import { testimonials, type NoteColor, type NoteSize } from "@/lib/testimonials"
 
 const noteColorClass: Record<NoteColor, string> = {
   sun: "bg-note-sun",
   leaf: "bg-note-leaf",
   sky: "bg-note-sky",
   rose: "bg-note-rose",
+  plum: "bg-note-plum",
+  clay: "bg-note-clay",
 }
 
-// Desktop scatter, in data order left to right: each note drops to its own height on the board.
-const boardOffsetClass = [
-  "min-[1100px]:mt-0",
-  "min-[1100px]:mt-28",
-  "min-[1100px]:mt-6",
-  "min-[1100px]:mt-20",
+const noteSizeClass: Record<NoteSize, string> = {
+  lg: "min-[1100px]:size-(--note-lg)",
+  md: "min-[1100px]:size-(--note-md)",
+  sm: "min-[1100px]:size-(--note-sm)",
+}
+
+// Desktop board placement, in data order. Row 1 reads Kira, Jia, Seth; row 2 reads Elena, John, Dewey.
+// Each note sits in a 3-column grid cell, shifted along and down it so the rows stay loose.
+const boardPlacementClass = [
+  "min-[1100px]:order-1 min-[1100px]:justify-self-start min-[1100px]:mt-2",
+  "min-[1100px]:order-3 min-[1100px]:justify-self-end min-[1100px]:mt-6",
+  "min-[1100px]:order-2 min-[1100px]:justify-self-center min-[1100px]:mt-14",
+  "min-[1100px]:order-6 min-[1100px]:justify-self-center min-[1100px]:mt-2",
+  "min-[1100px]:order-4 min-[1100px]:justify-self-end min-[1100px]:mt-0",
+  "min-[1100px]:order-5 min-[1100px]:justify-self-center min-[1100px]:mt-12",
 ]
 
 export function Testimonials() {
@@ -32,24 +43,18 @@ export function Testimonials() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--board-dot)_calc(var(--spacing)*0.375),transparent_0)] bg-size-[calc(var(--spacing)*5)_calc(var(--spacing)*5)] mask-t-from-75%"
         />
-        <ul className="flex flex-col items-center gap-8 py-12 min-[1100px]:flex-row min-[1100px]:items-start min-[1100px]:justify-between min-[1100px]:px-6 min-[1100px]:pt-16 min-[1100px]:pb-20">
+        <ul className="grid grid-cols-1 gap-6 py-12 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 min-[1100px]:items-start min-[1100px]:gap-x-8 min-[1100px]:gap-y-10 min-[1100px]:px-10 min-[1100px]:pt-16 min-[1100px]:pb-20">
           {testimonials.map((testimonial, index) => (
-            <li
-              key={testimonial.quote}
-              className={cn(
-                "w-full",
-                testimonial.featured ? "max-w-88 min-[1100px]:w-72" : "max-w-80 min-[1100px]:w-60",
-                boardOffsetClass[index],
-              )}
-            >
+            <li key={testimonial.quote} className={cn("flex", boardPlacementClass[index])}>
               <figure
                 className={cn(
-                  "flex aspect-square flex-col justify-between gap-6 rounded-sm p-6 text-note-foreground shadow-rest",
+                  "flex w-full flex-col justify-between gap-6 rounded-(--radius-note) p-6 text-note-foreground shadow-rest min-[1100px]:w-auto",
                   noteColorClass[testimonial.color],
+                  noteSizeClass[testimonial.size],
                 )}
               >
                 <blockquote>
-                  <p className={cn("text-pretty", testimonial.featured ? "text-body" : "text-small")}>
+                  <p className={cn("text-pretty", testimonial.size === "lg" ? "text-body" : "text-small")}>
                     {testimonial.quote}
                   </p>
                 </blockquote>

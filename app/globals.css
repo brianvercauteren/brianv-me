@@ -192,7 +192,13 @@
   --note-leaf: var(--leaf-200);
   --note-sky:  var(--sky-200);
   --note-rose: var(--rose-200);
+  --note-plum: var(--plum-200);
+  --note-clay: var(--clay-200);
   --note-foreground: var(--sage-900);
+  /* Sticky note edge lengths on the desktop board (notes are square) */
+  --note-lg: 20rem;
+  --note-md: 17rem;
+  --note-sm: 15rem;
   --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
@@ -215,6 +221,7 @@
   /* Radius roles */
   --radius-inner: var(--radius-12);   /* images inside cards */
   --radius-print: var(--radius-2);    /* corners of a printed photo */
+  --radius-note:  var(--radius-2);    /* corners of a sticky note */
 
   /* Elevation roles: every shadow is built from these two colors */
   --shadow-tint:      var(--sage-900);
@@ -443,6 +450,8 @@
   --color-note-leaf:            var(--note-leaf);
   --color-note-sky:             var(--note-sky);
   --color-note-rose:            var(--note-rose);
+  --color-note-plum:            var(--note-plum);
+  --color-note-clay:            var(--note-clay);
   --color-note-foreground:      var(--note-foreground);
 
   --font-sans:  var(--font-body);
