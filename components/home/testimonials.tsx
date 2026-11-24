@@ -41,7 +41,7 @@ export function Testimonials() {
       <div className="relative isolate">
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--board-dot)_calc(var(--spacing)*0.375),transparent_0)] bg-size-[calc(var(--spacing)*5)_calc(var(--spacing)*5)] mask-t-from-75%"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(circle,var(--board-dot)_calc(var(--spacing)*0.375),transparent_0)] bg-size-[calc(var(--spacing)*5)_calc(var(--spacing)*5)] mask-radial-closest-side mask-radial-at-center mask-radial-from-60% mask-radial-to-100%"
         />
         <ul className="grid grid-cols-1 gap-6 py-12 min-[640px]:grid-cols-2 min-[1100px]:grid-cols-3 min-[1100px]:items-start min-[1100px]:gap-x-8 min-[1100px]:gap-y-10 min-[1100px]:px-10 min-[1100px]:pt-16 min-[1100px]:pb-20">
           {testimonials.map((testimonial, index) => (
@@ -60,7 +60,7 @@ export function Testimonials() {
                 </blockquote>
                 <figcaption className="flex flex-col text-small">
                   <span className="font-semibold">{testimonial.name}</span>
-                  <span>
+                  <span className="text-pretty">
                     {testimonial.title}, {testimonial.company}
                   </span>
                 </figcaption>
