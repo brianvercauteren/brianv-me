@@ -373,7 +373,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                     Get in touch
                   </h2>
                   <div className="flex flex-col gap-1">
-                    <ContactOptions emailAppFirst />
+                    <ContactOptions emailAppFirst fitEmail />
                   </div>
                 </section>
               )}

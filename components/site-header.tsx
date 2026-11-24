@@ -1,4 +1,7 @@
+"use client"
+
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 import { ContactMenu } from "@/components/contact-menu"
 import { Seal } from "@/components/seal"
@@ -12,7 +15,14 @@ const frostedClassName =
 const navItemClassName =
   "rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
 
+// Off the homepage there's no hero CTA, so Contact becomes the page's primary action.
+// On the homepage it stays quiet: "Get in touch" is the primary there (BRI-112).
+const navPrimaryClassName =
+  "rounded-full px-4 py-2 text-sm font-medium bg-primary text-primary-foreground transition-colors hover:bg-primary-hover"
+
 export function SiteHeader() {
+  const isHome = usePathname() === "/"
+
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-40 hidden min-[1100px]:block">
       <div className="mx-auto flex max-w-[80rem] items-center justify-between px-(--gutter)">
@@ -44,8 +54,8 @@ export function SiteHeader() {
               <span className="sr-only">(opens in new tab)</span>
             </a>
           )}
-          <ContactMenu align="end">
-            <button type="button" className={navItemClassName}>
+          <ContactMenu align="end" fixed>
+            <button type="button" className={isHome ? navItemClassName : navPrimaryClassName}>
               Contact
             </button>
           </ContactMenu>

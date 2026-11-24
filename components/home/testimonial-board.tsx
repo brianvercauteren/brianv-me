@@ -71,6 +71,9 @@ const DESKTOP_QUERY = "(min-width: 1100px)"
 // Each character's delay varies by up to ±40% of --type-char so the typing reads as human.
 const TYPE_JITTER = 0.4
 const PAUSE_AFTER = new Set([",", ".", "…"])
+// The untyped rest of each quote is painted transparent through this CSS highlight
+// (::highlight in globals.css), so typing never changes the text or its line breaks.
+const UNTYPED_HIGHLIGHT = "bv-untyped"
 // The carry overshoots its spot by this fraction of the path, reached at SETTLE_AT of the carry, then settles back.
 const OVERSHOOT = 0.02
 const SETTLE_AT = 0.9
@@ -167,8 +170,15 @@ export function TestimonialBoard() {
     const typeChar = toMs(tokens.getPropertyValue("--type-char"))
     const typePause = toMs(tokens.getPropertyValue("--type-pause"))
     const caretBlink = toMs(tokens.getPropertyValue("--caret-blink"))
-    // A missing or malformed typing token shows every quote in full, with no caret or outline.
-    const typingEnabled = typeDelay !== null && typeChar !== null && typePause !== null && caretBlink !== null
+    // A missing or malformed typing token, or a browser without the CSS Custom Highlight API,
+    // shows every quote in full, with no caret or outline.
+    const supportsHighlights =
+      typeof CSS !== "undefined" && "highlights" in CSS && typeof Highlight === "function" && typeof StaticRange === "function"
+    const typingEnabled =
+      supportsHighlights && typeDelay !== null && typeChar !== null && typePause !== null && caretBlink !== null
+    const untyped = typingEnabled ? new Highlight() : null
+    const untypedRanges = new Map<HTMLLIElement, StaticRange>()
+    if (untyped) CSS.highlights.set(UNTYPED_HIGHLIGHT, untyped)
     const typingFade = toMs(tokens.getPropertyValue("--motion-lift")) ?? 0
     const desktopQuery = window.matchMedia(DESKTOP_QUERY)
     const isDesktop = desktopQuery.matches
@@ -252,35 +262,72 @@ export function TestimonialBoard() {
       }
     }
 
-    const clearTyping = (note: HTMLLIElement) => {
-      delete note.dataset.typing
-      note.querySelectorAll<HTMLElement>("[data-typed-text], [data-typed-rest]").forEach((part) => {
-        part.textContent = ""
-      })
+    // Paint the quote from `from` to its end transparent.
+    const hideFrom = (note: HTMLLIElement, text: Text, from: number) => {
+      if (!untyped) return
+      const previous = untypedRanges.get(note)
+      if (previous) untyped.delete(previous)
+      untypedRanges.delete(note)
+      if (from >= text.length) return
+      const range = new StaticRange({ startContainer: text, startOffset: from, endContainer: text, endOffset: text.length })
+      untyped.add(range)
+      untypedRanges.set(note, range)
     }
 
-    // The overlay holds the whole quote: typed characters, the caret, then the untyped rest
-    // in transparent ink, so its line breaks always match the real quote underneath.
+    const clearTyping = (note: HTMLLIElement) => {
+      delete note.dataset.typing
+      const range = untypedRanges.get(note)
+      if (range) untyped?.delete(range)
+      untypedRanges.delete(note)
+    }
+
+    // The quote itself is never split or edited: a highlight hides what isn't typed yet, and the
+    // caret is positioned over the text, so nothing inside the paragraph can move a line break.
     const typeNote = (note: HTMLLIElement, typeChar: number, typePause: number) => {
-      const typed = note.querySelector<HTMLElement>("[data-typed-text]")
-      const rest = note.querySelector<HTMLElement>("[data-typed-rest]")
-      const characters = Array.from(note.querySelector("[data-quote]")?.textContent ?? "")
-      if (!typed || !rest || characters.length === 0) {
+      const quote = note.querySelector<HTMLElement>("[data-quote]")
+      const caret = note.querySelector<HTMLElement>("[data-caret]")
+      const box = quote?.parentElement
+      const text = quote?.firstChild
+      if (!quote || !caret || !box || !(text instanceof Text) || text.length === 0) {
+        clearTyping(note)
         completeNote()
         return
       }
+      const characters = Array.from(text.data)
+      // UTF-16 offset where each character starts, plus the end.
+      const offsets = [0]
+      characters.forEach((character) => offsets.push(offsets[offsets.length - 1] + character.length))
       const nextDelay = (previous?: string) =>
         typeChar * (1 + (Math.random() * 2 - 1) * TYPE_JITTER) + (previous && PAUSE_AFTER.has(previous) ? typePause : 0)
 
+      // Put the caret after the last typed character (before the first one at the start).
+      // Rects include the note's scale, so convert back to the blockquote's own pixels.
+      const placeCaret = (count: number) => {
+        const range = document.createRange()
+        const index = Math.max(count - 1, 0)
+        range.setStart(text, offsets[index])
+        range.setEnd(text, offsets[index + 1])
+        const rects = range.getClientRects()
+        const rect = count === 0 ? rects[0] : rects[rects.length - 1]
+        if (!rect) return
+        const bounds = box.getBoundingClientRect()
+        const scaleX = bounds.width ? box.offsetWidth / bounds.width : 1
+        const scaleY = bounds.height ? box.offsetHeight / bounds.height : 1
+        const x = ((count === 0 ? rect.left : rect.right) - bounds.left) * scaleX
+        const y = (rect.top - bounds.top) * scaleY
+        caret.style.translate = `${x}px ${y}px`
+        caret.style.height = `${rect.height * scaleY}px`
+      }
+
       let count = 0
-      typed.textContent = ""
-      rest.textContent = characters.join("")
+      hideFrom(note, text, 0)
+      placeCaret(0)
       note.dataset.typing = "active"
 
       const step = () => {
         count += 1
-        typed.textContent = characters.slice(0, count).join("")
-        rest.textContent = characters.slice(count).join("")
+        hideFrom(note, text, offsets[count])
+        placeCaret(count)
         if (count < characters.length) {
           timers.push(window.setTimeout(step, nextDelay(characters[count - 1])))
           return
@@ -406,6 +453,7 @@ export function TestimonialBoard() {
       timers.forEach((timer) => window.clearTimeout(timer))
       animations.forEach((animation) => animation.cancel())
       stopObserving()
+      if (untyped) CSS.highlights.delete(UNTYPED_HIGHLIGHT)
       notes.forEach((note) => {
         clearTyping(note)
         delete note.dataset.state
@@ -467,28 +515,23 @@ export function TestimonialBoard() {
                   <p
                     data-quote
                     className={cn(
-                      "text-pretty group-data-typing/note:text-transparent",
+                      "text-pretty group-data-[typing=pending]/note:text-transparent",
                       testimonial.size === "lg" ? "text-body" : "text-small",
                     )}
                   >
                     {testimonial.quote}
                   </p>
-                  <p
+                  {/* Moved over the text by typeNote; hidden while the note is dragged, since rects
+                      measured under the drag tilt would put it in the wrong place. */}
+                  <span
                     aria-hidden="true"
+                    data-caret
                     className={cn(
-                      "pointer-events-none absolute inset-0 hidden text-pretty group-data-typing/note:block",
-                      testimonial.size === "lg" ? "text-body" : "text-small",
+                      "pointer-events-none absolute top-0 left-0 hidden w-px bg-note-foreground animate-[bv-caret_var(--caret-blink)_step-end_infinite]",
+                      "group-data-[typing=active]/note:block group-data-[typing=done]/note:block group-data-dragging/note:invisible",
+                      "group-data-[typing=done]/note:animate-none group-data-[typing=done]/note:opacity-0 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
                     )}
-                  >
-                    <span data-typed-text />
-                    <span
-                      className={cn(
-                        "-mr-px inline-block h-lh w-px bg-note-foreground align-top animate-[bv-caret_var(--caret-blink)_step-end_infinite] group-data-[typing=pending]/note:opacity-0",
-                        "group-data-[typing=done]/note:animate-none group-data-[typing=done]/note:opacity-0 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
-                      )}
-                    />
-                    <span data-typed-rest className="text-transparent" />
-                  </p>
+                  />
                 </blockquote>
                 <figcaption className="flex flex-col text-small">
                   <span className="font-semibold">{testimonial.name}</span>

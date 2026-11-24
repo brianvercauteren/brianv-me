@@ -46,7 +46,7 @@ export function HowIWork() {
       </ScrollReveal>
       <ScrollReveal
         as="ul"
-        className="bv-reveal bv-focus-in bv-focus-plain grid auto-rows-auto grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-2 lg:grid-cols-4"
+        className="bv-reveal bv-focus-in bv-focus-plain grid auto-rows-auto grid-cols-1 gap-6 pt-6 sm:grid-cols-2 lg:grid-cols-4"
       >
         {principles.map((principle, index) => (
           <li
