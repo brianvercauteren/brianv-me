@@ -185,6 +185,7 @@
   --backdrop-clay-shade: var(--clay-400);
   --backdrop-rose-lit:   var(--rose-200);
   --backdrop-rose-shade: var(--rose-400);
+  --staff-line: color-mix(in oklab, var(--foreground-soft) 28%, transparent); /* quartet staff. Decoration only: never text */
   --backdrop-grain-opacity: 0.05;
 
   /* Type roles */
@@ -238,6 +239,32 @@
   --pin-pop-delay: var(--duration-600);                              /* as the print lands */
   --pin-in-scale:  1.04;                                             /* the print's size as it arrives */
   --pin-in-sway:   0.2;   /* push as the pin lands, in rad/s: about a 1.25deg sway, settled by the pendulum */
+  /* Token cascade (BRI-36): the Foundations loop repaints a block grid from the bottom-middle upward. */
+  --cascade-beat:      420ms;   /* base block to the first ripple */
+  --cascade-row-step:  220ms;   /* delay between rows */
+  --cascade-side-step: 90ms;    /* side blocks after the middle one */
+  --cascade-rest:      2200ms;  /* pause between cycles */
+  --cascade-fade:      var(--duration-600) var(--easing-breeze);  /* each block's color change */
+  /* Users seesaw (BRI-36): business and tech balance the plank until the user tips it. */
+  --seesaw-stiffness: 55;       /* pull toward the target angle, in 1/s² */
+  --seesaw-damping:   4.2;      /* in 1/s. Higher settles sooner */
+  --seesaw-tilt:      8deg;     /* tip toward business before tech lands */
+  --seesaw-tilt-user: 7deg;     /* tip toward the user */
+  --seesaw-beat:      380ms;    /* a block landing to the plank moving */
+  --seesaw-step:      1200ms;   /* between drops */
+  --seesaw-hold:      2100ms;   /* holding the tip before the reset */
+  --motion-drop:      460ms var(--easing-out);  /* a shape dropping onto the plank */
+  /* Density slider (BRI-36): the Complexity loop slides a layout from simple to dense and back, eased with --easing-breeze. */
+  --density-hold:          1600ms;  /* holding each end state */
+  --density-move:          1300ms;  /* easing between the two end states */
+  --density-stagger-start: 0.25;    /* progress where the first extra cell starts growing */
+  --density-stagger-step:  0.06;    /* progress between each extra cell */
+  --density-stagger-span:  0.3;     /* progress each extra cell takes to grow in */
+  /* Team chord (BRI-36): the Teams loop sings a quartet, one voice at a time, then writes the staff. */
+  --chord-voice-step: 480ms;   /* between singers */
+  --chord-line-step:  70ms;    /* between staff lines, and between stems */
+  --chord-hold:       1950ms;  /* holding the finished chord before it fades */
+  --motion-draw:      420ms var(--easing-out);  /* a stroke drawing itself */
 
   /* Layout roles (everyday spacing uses Tailwind's 4px scale: p-4 = 16px) */
   --gutter:      max(1.5rem, env(safe-area-inset-left), env(safe-area-inset-right));
