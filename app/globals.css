@@ -295,7 +295,8 @@
   --board-carry-scale: 1.04;                     /* a note's size while it's carried */
   --board-carry-variance: 0.25;                  /* each note's carry time ranges from base × (1 − this) to base × (1 + this) */
   --board-arc: 0.12;                             /* how far a carry path bows sideways, as a fraction of its length */
-  --board-carry-tilt: 2deg;                      /* largest tilt while a note is carried */
+  --board-carry-tilt: 2deg;                      /* largest tilt while a note is carried, by the drag-in or a visitor */
+  --board-drag-threshold: 4px;                   /* pointer travel before a press on a resting note becomes a drag */
   /* Testimonials board: after each drop, a collaborator types the note's quote. */
   --type-delay:  300ms;                          /* from a note's drop to its first character */
   --type-char:   30ms;                           /* per character, with small random variation */

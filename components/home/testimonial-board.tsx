@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef } from "react"
 import { MousePointer2 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { testimonials, type NoteColor, type NoteSize } from "@/lib/testimonials"
+import { useNoteDrag } from "@/components/home/use-note-drag"
 
 const noteColorClass: Record<NoteColor, string> = {
   sun: "bg-note-sun",
@@ -129,6 +130,8 @@ export function TestimonialBoard() {
   const canvasRef = useRef<HTMLDivElement>(null)
   const notesRef = useRef<HTMLUListElement>(null)
   const noteRefs = useRef<(HTMLLIElement | null)[]>([])
+
+  useNoteDrag(notesRef)
 
   useLayoutEffect(() => {
     const canvas = canvasRef.current
@@ -427,81 +430,94 @@ export function TestimonialBoard() {
               "data-[state=hidden]:translate-x-(--carry-x) data-[state=hidden]:translate-y-(--carry-y) data-[state=hidden]:scale-(--board-carry-scale) data-[state=hidden]:opacity-0",
               "data-[state=carry]:z-10 data-[state=carry]:translate-x-0 data-[state=carry]:translate-y-0 data-[state=carry]:scale-(--board-carry-scale) data-[state=carry]:rotate-(--carry-tilt) data-[state=carry]:opacity-100 data-[state=carry]:[transition:scale_var(--board-carry),rotate_var(--motion-lift),opacity_var(--motion-lift)]",
               "data-[state=drop]:z-10 data-[state=drop]:scale-100 data-[state=drop]:rotate-0 data-[state=drop]:[transition:scale_var(--motion-spring),rotate_var(--motion-spring)]",
+              // Set by useNoteDrag once the note is at rest, desktop only.
+              "data-draggable:cursor-grab data-dragging:cursor-grabbing",
               boardPlacementClass[index],
             )}
           >
-            <figure
+            {/* A visitor's drag moves this layer, on top of the note's layout position and the drag-in. */}
+            <div
+              data-drag-layer
               className={cn(
-                "relative flex w-full flex-col justify-between gap-6 rounded-(--radius-note) p-6 text-note-foreground shadow-rest min-[1100px]:w-auto",
-                "group-data-[state=hidden]/note:shadow-raised group-data-[state=carry]/note:shadow-raised group-data-[state=drop]/note:[transition:box-shadow_var(--motion-spring)]",
-                noteColorClass[testimonial.color],
-                noteSizeClass[testimonial.size],
+                "flex w-full translate-x-(--drag-x) translate-y-(--drag-y) min-[1100px]:w-auto",
+                "[transition:scale_var(--motion-spring),rotate_var(--motion-spring)] motion-reduce:transition-none",
+                "group-data-dragging/note:scale-(--board-carry-scale) group-data-dragging/note:rotate-(--drag-tilt) group-data-dragging/note:[transition:scale_var(--motion-lift)] motion-reduce:group-data-dragging/note:transition-none",
               )}
             >
-              <blockquote className="relative">
-                <p
-                  data-quote
-                  className={cn(
-                    "text-pretty group-data-typing/note:text-transparent",
-                    testimonial.size === "lg" ? "text-body" : "text-small",
-                  )}
-                >
-                  {testimonial.quote}
-                </p>
-                <p
-                  aria-hidden="true"
-                  className={cn(
-                    "pointer-events-none absolute inset-0 hidden text-pretty group-data-typing/note:block",
-                    testimonial.size === "lg" ? "text-body" : "text-small",
-                  )}
-                >
-                  <span data-typed-text />
-                  <span
-                    className={cn(
-                      "-mr-px inline-block h-lh w-px bg-note-foreground align-top animate-[bv-caret_var(--caret-blink)_step-end_infinite] group-data-[typing=pending]/note:opacity-0",
-                      "group-data-[typing=done]/note:animate-none group-data-[typing=done]/note:opacity-0 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
-                    )}
-                  />
-                  <span data-typed-rest className="text-transparent" />
-                </p>
-              </blockquote>
-              <figcaption className="flex flex-col text-small">
-                <span className="font-semibold">{testimonial.name}</span>
-                <span className="text-pretty">
-                  {testimonial.title}, {testimonial.company}
-                </span>
-              </figcaption>
-              <div
-                aria-hidden="true"
+              <figure
                 className={cn(
-                  "pointer-events-none absolute inset-0 rounded-(--radius-note) opacity-0 outline-(length:--note-selection-width)",
-                  "group-data-[typing=active]/note:opacity-100 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
-                  cursorOutlineClass[testimonial.color],
-                )}
-              />
-              {/* MousePointer2's tip sits 4px in from the icon's corner; -translate-1 lands it on the grab point. */}
-              <div
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute top-1/4 left-1/4 flex -translate-1 items-start gap-1 opacity-0",
-                  "group-data-[state=hidden]/note:opacity-100 group-data-[state=carry]/note:opacity-100",
-                  "group-data-[state=drop]/note:translate-x-3 group-data-[state=drop]/note:translate-y-2 group-data-[state=drop]/note:[transition:opacity_var(--motion-focus)_var(--duration-240),translate_var(--motion-focus)_var(--duration-240)]",
+                  "relative flex w-full flex-col justify-between gap-6 rounded-(--radius-note) p-6 text-note-foreground shadow-rest min-[1100px]:w-auto",
+                  "[transition:box-shadow_var(--motion-spring)] motion-reduce:transition-none group-data-dragging/note:shadow-raised",
+                  "group-data-[state=hidden]/note:shadow-raised group-data-[state=carry]/note:shadow-raised group-data-[state=drop]/note:[transition:box-shadow_var(--motion-spring)]",
+                  noteColorClass[testimonial.color],
+                  noteSizeClass[testimonial.size],
                 )}
               >
-                <MousePointer2
-                  className={cn("size-6 shrink-0 text-cursor-foreground", cursorArrowClass[testimonial.color])}
-                  strokeWidth={1.75}
-                />
-                <span
+                <blockquote className="relative">
+                  <p
+                    data-quote
+                    className={cn(
+                      "text-pretty group-data-typing/note:text-transparent",
+                      testimonial.size === "lg" ? "text-body" : "text-small",
+                    )}
+                  >
+                    {testimonial.quote}
+                  </p>
+                  <p
+                    aria-hidden="true"
+                    className={cn(
+                      "pointer-events-none absolute inset-0 hidden text-pretty group-data-typing/note:block",
+                      testimonial.size === "lg" ? "text-body" : "text-small",
+                    )}
+                  >
+                    <span data-typed-text />
+                    <span
+                      className={cn(
+                        "-mr-px inline-block h-lh w-px bg-note-foreground align-top animate-[bv-caret_var(--caret-blink)_step-end_infinite] group-data-[typing=pending]/note:opacity-0",
+                        "group-data-[typing=done]/note:animate-none group-data-[typing=done]/note:opacity-0 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
+                      )}
+                    />
+                    <span data-typed-rest className="text-transparent" />
+                  </p>
+                </blockquote>
+                <figcaption className="flex flex-col text-small">
+                  <span className="font-semibold">{testimonial.name}</span>
+                  <span className="text-pretty">
+                    {testimonial.title}, {testimonial.company}
+                  </span>
+                </figcaption>
+                <div
+                  aria-hidden="true"
                   className={cn(
-                    "mt-4 rounded-(--radius-note) px-2 py-0.5 text-small font-semibold text-cursor-foreground shadow-raised",
-                    cursorLabelClass[testimonial.color],
+                    "pointer-events-none absolute inset-0 rounded-(--radius-note) opacity-0 outline-(length:--note-selection-width)",
+                    "group-data-[typing=active]/note:opacity-100 group-data-[typing=done]/note:[transition:opacity_var(--motion-lift)]",
+                    cursorOutlineClass[testimonial.color],
+                  )}
+                />
+                {/* MousePointer2's tip sits 4px in from the icon's corner; -translate-1 lands it on the grab point. */}
+                <div
+                  aria-hidden="true"
+                  className={cn(
+                    "pointer-events-none absolute top-1/4 left-1/4 flex -translate-1 items-start gap-1 opacity-0",
+                    "group-data-[state=hidden]/note:opacity-100 group-data-[state=carry]/note:opacity-100",
+                    "group-data-[state=drop]/note:translate-x-3 group-data-[state=drop]/note:translate-y-2 group-data-[state=drop]/note:[transition:opacity_var(--motion-focus)_var(--duration-240),translate_var(--motion-focus)_var(--duration-240)]",
                   )}
                 >
-                  {testimonial.name.split(" ")[0]}
-                </span>
-              </div>
-            </figure>
+                  <MousePointer2
+                    className={cn("size-6 shrink-0 text-cursor-foreground", cursorArrowClass[testimonial.color])}
+                    strokeWidth={1.75}
+                  />
+                  <span
+                    className={cn(
+                      "mt-4 rounded-(--radius-note) px-2 py-0.5 text-small font-semibold text-cursor-foreground shadow-raised",
+                      cursorLabelClass[testimonial.color],
+                    )}
+                  >
+                    {testimonial.name.split(" ")[0]}
+                  </span>
+                </div>
+              </figure>
+            </div>
           </li>
         ))}
       </ul>
