@@ -66,24 +66,36 @@ function captionClass(item: BoardItem) {
 
 // The pin sits on the print, near the top, like a pin pushed through a photo.
 // Its centre is the point the print swings from (--pin-pivot).
-function Pin() {
+const pinColorClass = {
+  1: { head: "bg-pin-1", glint: "bg-pin-1-highlight" },
+  2: { head: "bg-pin-2", glint: "bg-pin-2-highlight" },
+  3: { head: "bg-pin-3", glint: "bg-pin-3-highlight" },
+  4: { head: "bg-pin-4", glint: "bg-pin-4-highlight" },
+  5: { head: "bg-pin-5", glint: "bg-pin-5-highlight" },
+} as const
+
+function Pin({ index }: { index: number }) {
+  const color = pinColorClass[((index % 5) + 1) as keyof typeof pinColorClass]
   return (
     <span
       aria-hidden="true"
-      className="bv-pin pointer-events-none absolute top-(--pin-pivot) left-1/2 z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full bg-pin shadow-pin"
+      className={cn(
+        "bv-pin pointer-events-none absolute top-(--pin-pivot) left-1/2 z-10 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-pin",
+        color.head,
+      )}
     >
-      <span className="absolute top-0.5 left-1 size-1.5 rounded-full bg-pin-highlight" />
+      <span className={cn("absolute top-0.5 left-1 size-1.5 rounded-full", color.glint)} />
     </span>
   )
 }
 
 // Holds a swinging print and its pin. The wrapper never turns, so the pin
 // stays fixed while the print swings beneath it.
-function Pinned({ children }: { children: ReactNode }) {
+function Pinned({ index, children }: { index: number; children: ReactNode }) {
   return (
     <div className="bv-pin-press relative">
       {children}
-      <Pin />
+      <Pin index={index} />
     </div>
   )
 }
@@ -104,10 +116,10 @@ function Gloss() {
   )
 }
 
-function BoardEntry({ item }: { item: BoardItem }) {
+function BoardEntry({ item, index }: { item: BoardItem; index: number }) {
   if (item.kind === "note") {
     return (
-      <Pinned>
+      <Pinned index={index}>
         <div className="bv-card bv-pendulum relative p-6 pt-12">
           <p className="text-foreground-soft text-pretty">{item.caption}</p>
         </div>
@@ -117,7 +129,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
 
   if (item.kind === "audio") {
     return (
-      <Pinned>
+      <Pinned index={index}>
         <div className="bv-card bv-pendulum relative flex flex-col gap-3 p-6 pt-12">
           {item.embedUrl ? (
             <SpotifyPlayer embedUrl={item.embedUrl} title={item.embedTitle ?? "Audio player"} />
@@ -131,7 +143,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
   // An instant-camera print: a wider paper border, with the caption written on the bottom margin.
   if (item.kind === "photo" && item.polaroid && item.src && item.width && item.height) {
     return (
-      <Pinned>
+      <Pinned index={index}>
         <figure className={cn(printClass, "p-3 pb-4")}>
           <MediaLightbox
             src={item.src}
@@ -162,7 +174,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "photo" && item.src && item.width && item.height) {
     return (
       <figure className="flex flex-col gap-3">
-        <Pinned>
+        <Pinned index={index}>
           <div className={printClass}>
             <MediaLightbox
               src={item.src}
@@ -195,7 +207,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
   if (item.kind === "video" && item.src && item.poster && item.width && item.height) {
     return (
       <figure className="flex flex-col gap-3">
-        <Pinned>
+        <Pinned index={index}>
           <div className={printClass}>
             <Lightbox>
               <LightboxTrigger
@@ -235,7 +247,7 @@ function BoardEntry({ item }: { item: BoardItem }) {
 
   return (
     <figure className="flex flex-col gap-3">
-      <Pinned>
+      <Pinned index={index}>
         <div className={printClass}>
           <div
             role="img"
@@ -263,7 +275,7 @@ export function AboutBoard() {
       className="pb-(--section-gap) min-[1100px]:pt-(--header-clearance)"
     >
       <ul className="grid grid-cols-2 pt-2 gap-x-4 gap-y-8 max-sm:grid-flow-row-dense sm:grid-cols-6 sm:gap-x-6 sm:gap-y-10">
-        {boardItems.map((item) => (
+        {boardItems.map((item, index) => (
           <ScrollReveal
             as="li"
             key={item.id}
@@ -275,7 +287,7 @@ export function AboutBoard() {
               item.rowSpan === 2 && "sm:row-span-2",
             )}
           >
-            <BoardEntry item={item} />
+            <BoardEntry item={item} index={index} />
           </ScrollReveal>
         ))}
       </ul>
