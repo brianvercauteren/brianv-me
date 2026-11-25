@@ -64,8 +64,8 @@ function captionClass(item: BoardItem) {
   return cn("text-small text-pretty", item.lead ? "text-foreground-soft" : "text-muted-foreground")
 }
 
-// The pin sits on the print, near the top, like a pin pushed through a photo.
-// Its centre is the point the print swings from (--pin-pivot).
+// Pin colors cycle through five in board order, so no color lines up down a
+// column in the 2- or 3-column grid.
 const pinColorClass = {
   1: { head: "bg-pin-1", glint: "bg-pin-1-highlight" },
   2: { head: "bg-pin-2", glint: "bg-pin-2-highlight" },
@@ -74,6 +74,8 @@ const pinColorClass = {
   5: { head: "bg-pin-5", glint: "bg-pin-5-highlight" },
 } as const
 
+// The pin sits on the print, near the top, like a pin pushed through a photo.
+// Its centre is the point the print swings from (--pin-pivot).
 function Pin({ index }: { index: number }) {
   const color = pinColorClass[((index % 5) + 1) as keyof typeof pinColorClass]
   return (
