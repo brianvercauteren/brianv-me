@@ -172,8 +172,17 @@
   --foreground-soft: var(--sage-700);
   --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
   --well:            var(--sage-100);
-  --pin:                  var(--clay-600);   /* head of a board pin (About page) */
-  --pin-highlight:        var(--clay-200);   /* the glint on a pin */
+  /* Board pins (About page): head and glint, five colors in board order. Decorative only. */
+  --pin-1:                var(--sky-600);
+  --pin-1-highlight:      var(--sky-200);
+  --pin-2:                var(--sun-600);
+  --pin-2-highlight:      var(--sun-200);
+  --pin-3:                var(--rose-600);
+  --pin-3-highlight:      var(--rose-200);
+  --pin-4:                var(--leaf-600);
+  --pin-4-highlight:      var(--leaf-200);
+  --pin-5:                var(--clay-600);
+  --pin-5-highlight:      var(--clay-200);
   /* Sweep backdrops behind case study images. Decoration only: never text or numbers. */
   --backdrop-sky-lit:   var(--sky-200);
   --backdrop-sky-shade: var(--sky-400);
@@ -467,8 +476,16 @@
   --color-highlight:            var(--highlight);
   --color-status-live: var(--status-live);
   --color-well:                 var(--well);
-  --color-pin:                  var(--pin);
-  --color-pin-highlight:        var(--pin-highlight);
+  --color-pin-1:                var(--pin-1);
+  --color-pin-2:                var(--pin-2);
+  --color-pin-3:                var(--pin-3);
+  --color-pin-4:                var(--pin-4);
+  --color-pin-5:                var(--pin-5);
+  --color-pin-1-highlight:      var(--pin-1-highlight);
+  --color-pin-2-highlight:      var(--pin-2-highlight);
+  --color-pin-3-highlight:      var(--pin-3-highlight);
+  --color-pin-4-highlight:      var(--pin-4-highlight);
+  --color-pin-5-highlight:      var(--pin-5-highlight);
   --color-board-dot:            var(--board-dot);
   --color-note-sun:             var(--note-sun);
   --color-note-leaf:            var(--note-leaf);
