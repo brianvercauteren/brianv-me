@@ -62,7 +62,7 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
         href="#top"
         className="inline-flex items-center gap-2 text-small text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowUp className="size-4" aria-hidden="true" />
+        <ArrowUp className="bv-nudge bv-nudge-up size-4" aria-hidden="true" />
         Back to top
       </a>
     </nav>

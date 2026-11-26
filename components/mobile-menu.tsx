@@ -303,7 +303,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       className={cn(menuRowClassName, "shrink-0")}
                     >
                       <span className="flex items-center gap-3">
-                        <ArrowUp className="size-4 text-muted-foreground" aria-hidden="true" />
+                        <ArrowUp className="bv-nudge bv-nudge-up size-4 text-muted-foreground" aria-hidden="true" />
                         Back to top
                       </span>
                     </a>
