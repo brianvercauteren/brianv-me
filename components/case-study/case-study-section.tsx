@@ -3,6 +3,7 @@ import { ArrowDown, ArrowRight } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { MediaCaption, MediaFrame } from "@/components/case-study/case-study-media"
 import { CaseStudyVideo } from "@/components/case-study/case-study-video"
+import { NavStructureDiagram } from "@/components/case-study/nav-structure-diagram"
 import { TokenRoles } from "@/components/case-study/token-roles"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import type {
@@ -205,6 +206,13 @@ export function CaseStudyBlockContent({ block, wide = false }: { block: CaseStud
             stills={block.stills}
             {...(wide ? { sizes: "(min-width: 80rem) 77rem, 100vw" } : {})}
           />
+          <MediaCaption caption={block.caption} tag={block.tag} />
+        </figure>
+      )
+    case "diagram":
+      return (
+        <figure className="flex flex-col gap-3 py-4">
+          {block.diagram === "cs1-nav-structure" ? <NavStructureDiagram label={block.label} /> : null}
           <MediaCaption caption={block.caption} tag={block.tag} />
         </figure>
       )

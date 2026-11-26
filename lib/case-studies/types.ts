@@ -41,6 +41,8 @@ export type CaseStudyBlock =
       caption?: string
       tag?: string
     }
+  /** A coded animated diagram, rendered in case-study-section.tsx. */
+  | { type: "diagram"; diagram: "cs1-nav-structure"; label: string; caption?: string; tag?: string }
   | { type: "quote"; text: string; attribution?: string }
   | { type: "metric"; value: string; label: string }
   | {

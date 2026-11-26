@@ -315,32 +315,10 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
           text: "Readers find things faster, and search crawlers no longer have to dig.",
         },
         {
-          type: "video",
+          // Coded version of cs1-nav-structure-diagram.mp4 (BRI-49). The MP4 and stills stay in public/ for decks.
+          type: "diagram",
+          diagram: "cs1-nav-structure",
           label: "Animated diagram of the navigation change across tabs, level 1 pages and level 2 pages. The Financials and Research & Ratings landing pages disappear, the three financial statements merge into one level 1 page with a toggle, Historical Prices and Options become level 1 pages with their own tabs, analyst ratings and estimate trends are absorbed into the Overview page, and no level 2 pages remain. The tabs then become a horizontally scrolling bar.",
-          src: "/work/wsj-quote-pages/cs1-nav-structure-diagram.mp4",
-          poster: "/work/wsj-quote-pages/cs1-nav-structure-diagram-poster.png",
-          width: 1520,
-          height: 950,
-          stills: [
-            {
-              src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-1-before.png",
-              width: 1520,
-              height: 950,
-              alt: "Navigation before the redesign. Each tab leads to a level 1 page; Financials and Research & Ratings lead to landing pages with level 2 pages beneath them.",
-            },
-            {
-              src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-2-removed.png",
-              width: 1520,
-              height: 950,
-              alt: "The same structure with the Research & Ratings tab and both landing pages struck through in red to show what was removed.",
-            },
-            {
-              src: "/work/wsj-quote-pages/cs1-nav-structure-diagram-3-after.png",
-              width: 1520,
-              height: 950,
-              alt: "Navigation after the redesign. Every tab leads directly to a level 1 page: Overview now includes analyst ratings and estimate trends, Financials uses a segmented control, and Historical Prices and Options have their own tabs.",
-            },
-          ],
         },
         {
           type: "imagePair",
