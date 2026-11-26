@@ -2,7 +2,7 @@
 // Prints a resume page to its PDF.
 //
 //   npm run dev                    (in another terminal)
-//   npm run resume:pdf             -> public/resume.pdf (the design resume)
+//   npm run resume:pdf             -> public/Brian-Vercauteren-Resume.pdf (the design resume)
 //   npm run resume:pdf -- verkada  -> the `output` set in lib/resume/verkada.ts
 //
 // The page is /resume/<slug>, styled by the paper theme in app/globals.css,
