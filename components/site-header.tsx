@@ -13,7 +13,7 @@ const frostedClassName =
   "bg-background/70 shadow-rest backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
 
 const navItemClassName =
-  "rounded-full px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+  "rounded-full px-4 py-2 text-sm font-medium text-foreground bv-item"
 
 // Off the homepage there's no hero CTA, so Contact becomes the page's primary action.
 // On the homepage it stays quiet: "Get in touch" is the primary there (BRI-112).

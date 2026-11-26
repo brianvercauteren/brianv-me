@@ -39,7 +39,7 @@ export function HomeIntro() {
             className={cn(buttonVariants({ variant: "secondary" }))}
           >
             Resume
-            <ArrowUpRight aria-hidden="true" />
+            <ArrowUpRight aria-hidden="true" className="bv-nudge bv-nudge-up-right" />
             <span className="sr-only">(opens in new tab)</span>
           </a>
         )}

@@ -48,8 +48,8 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  "block rounded-md px-3 py-1.5 text-small transition-colors hover:bg-muted hover:text-foreground",
-                  isActive ? "bg-muted text-foreground" : "text-foreground-soft",
+                  "bv-item block rounded-md px-3 py-1.5 text-small hover:text-foreground",
+                  isActive ? "text-foreground" : "text-foreground-soft",
                 )}
               >
                 {item.label}
@@ -62,7 +62,7 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
         href="#top"
         className="inline-flex items-center gap-2 text-small text-muted-foreground transition-colors hover:text-foreground"
       >
-        <ArrowUp className="size-4" aria-hidden="true" />
+        <ArrowUp className="bv-nudge bv-nudge-up size-4" aria-hidden="true" />
         Back to top
       </a>
     </nav>

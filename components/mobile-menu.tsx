@@ -49,7 +49,7 @@ const pillClassName =
   "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-foreground transition-colors"
 
 const rowClassName =
-  "flex w-full items-center justify-between gap-3 rounded-md px-3 py-3 text-left text-base text-foreground transition-colors hover:bg-muted"
+  "flex w-full items-center justify-between gap-3 rounded-md px-3 py-3 text-left text-base text-foreground bv-item"
 
 const EDGE_FADE_REM = 1.5
 
@@ -290,7 +290,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                           href={`#${section.id}`}
                           aria-current={isCurrent ? "location" : undefined}
                           onClick={(event) => handleSectionLinkClick(event, section.id)}
-                          className={cn(menuRowClassName, isCurrent && "bg-muted")}
+                          className={menuRowClassName}
                         >
                           {section.label}
                         </a>
@@ -303,7 +303,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       className={cn(menuRowClassName, "shrink-0")}
                     >
                       <span className="flex items-center gap-3">
-                        <ArrowUp className="size-4 text-muted-foreground" aria-hidden="true" />
+                        <ArrowUp className="bv-nudge bv-nudge-up size-4 text-muted-foreground" aria-hidden="true" />
                         Back to top
                       </span>
                     </a>
@@ -341,7 +341,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                           Resume
                           <span className="sr-only"> (opens in new tab)</span>
                         </span>
-                        <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
+                        <ArrowUpRight className="bv-nudge bv-nudge-up-right size-4 text-muted-foreground" aria-hidden="true" />
                       </a>
                     )}
                     <button

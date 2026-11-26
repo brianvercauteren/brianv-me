@@ -23,7 +23,7 @@ export function NextCaseStudy({ study }: { study: CaseStudy }) {
             "group-hover:bg-primary-tint",
           )}
         >
-          <ArrowRight />
+          <ArrowRight className="bv-nudge" />
         </span>
       </Link>
     </nav>
