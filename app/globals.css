@@ -663,6 +663,26 @@
   .bv-backdrop[data-backdrop="clay"] { --backdrop-lit: var(--backdrop-clay-lit); --backdrop-shade: var(--backdrop-clay-shade); }
   .bv-backdrop[data-backdrop="rose"] { --backdrop-lit: var(--backdrop-rose-lit); --backdrop-shade: var(--backdrop-rose-shade); }
 
+  /* Interactive item (BRI-51): nav items, menu rows, TOC links. Owns the
+     state fill only; shape, padding and text color stay in each component.
+     Hover, current (aria-current) and selected (data-selected) share the
+     --muted fill. Keyboard focus is the global :focus-visible outline, so
+     it isn't set here. Hover needs a hover-capable pointer, like Tailwind's
+     hover: variant. Utilities beat this layer, so an item with its own
+     background utility (the frosted menu pill) keeps hover:bg-muted. */
+  .bv-item {
+    transition: background-color var(--motion-lift), color var(--motion-lift);
+  }
+  .bv-item[aria-current],
+  .bv-item[data-selected] {
+    background-color: var(--muted);
+  }
+  @media (hover: hover) {
+    .bv-item:hover {
+      background-color: var(--muted);
+    }
+  }
+
   /* Links inside running text are always underlined. Standalone links
      (nav, rows, "Back to top") don't use this. */
   .bv-inline-link {

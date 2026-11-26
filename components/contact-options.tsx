@@ -9,7 +9,7 @@ import { useCopyToClipboard } from "@/lib/use-copy-to-clipboard"
 import { cn } from "@/lib/utils"
 
 const rowClassName =
-  "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors hover:bg-muted"
+  "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left bv-item"
 
 export function ContactOptions({
   emailAppFirst = false,
@@ -27,7 +27,8 @@ export function ContactOptions({
         type="button"
         onClick={() => copy(site.email)}
         aria-label={`Copy email address ${site.email}`}
-        className={cn(rowClassName, copied && "bg-muted")}
+        data-selected={copied || undefined}
+        className={rowClassName}
       >
         <Mail aria-hidden="true" className="size-4 shrink-0 text-primary" />
         <EmailLabel fit={fitEmail} className="font-medium" />
