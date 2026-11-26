@@ -341,7 +341,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                           Resume
                           <span className="sr-only"> (opens in new tab)</span>
                         </span>
-                        <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
+                        <ArrowUpRight className="bv-nudge bv-nudge-up-right size-4 text-muted-foreground" aria-hidden="true" />
                       </a>
                     )}
                     <button

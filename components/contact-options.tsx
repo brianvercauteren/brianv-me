@@ -71,7 +71,7 @@ export function ContactOptions({
         LinkedIn
         <span className="sr-only"> (opens in new tab)</span>
       </span>
-      <ArrowUpRight aria-hidden="true" className="size-4 text-muted-foreground" />
+      <ArrowUpRight aria-hidden="true" className="bv-nudge bv-nudge-up-right size-4 text-muted-foreground" />
     </a>
   )
 
