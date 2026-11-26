@@ -3,23 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
-  // The resume keeps one stable URL (/resume.pdf) and saves with a readable
-  // file name. /resume is a shortcut to it.
-  async headers() {
-    return [
-      {
-        source: "/resume.pdf",
-        headers: [
-          {
-            key: "Content-Disposition",
-            value: 'inline; filename="Brian-Vercauteren-Resume.pdf"',
-          },
-        ],
-      },
-    ];
-  },
+  // The resume's file name is its URL, so it saves as Brian-Vercauteren-Resume.pdf.
+  // /resume.pdf was its old URL and stays redirected so shared links keep
+  // working. /resume is a shortcut to it.
   async redirects() {
-    return [{ source: "/resume", destination: "/resume.pdf", permanent: false }];
+    return [
+      { source: "/resume.pdf", destination: "/Brian-Vercauteren-Resume.pdf", permanent: true },
+      { source: "/resume", destination: "/Brian-Vercauteren-Resume.pdf", permanent: false },
+    ];
   },
   partialPrefetching: true,
   turbopack: {

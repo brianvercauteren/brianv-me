@@ -2,7 +2,7 @@ import { identity } from "./shared"
 import type { Resume } from "./types"
 
 /**
- * The design resume linked from the site (public/resume.pdf).
+ * The design resume linked from the site (public/Brian-Vercauteren-Resume.pdf).
  * Source: the master resume, checked against the live case studies.
  * Use [brackets] for any value that is not confirmed yet, and resolve them
  * before publishing.
@@ -11,7 +11,7 @@ export const design: Resume = {
   ...identity,
   slug: "design",
   published: true,
-  output: "public/resume.pdf",
+  output: "public/Brian-Vercauteren-Resume.pdf",
   headline: "Product Designer · Systems & Strategy",
   summary:
     "Product designer with 8+ years in financial media, most recently at Dow Jones, designing market data products for The Wall Street Journal, MarketWatch, Barron's and Investor's Business Daily (IBD). I make dense financial data and complicated flows clear, and I build the tokens, components and AI-assisted workflows that help teams ship them.",
