@@ -27,7 +27,7 @@ export const design: Resume = {
           bullets: [
             "Redesigned The Wall Street Journal's stock quote pages as the sole designer with six engineers. Delivered the MVP in **six weeks** after the CTO made it a company-wide priority. Now live on **10,000+** WSJ.com pages.",
             "Built the pages from shared market data components (charts, tickers, data strips) that any Dow Jones brand can theme.",
-            "Structured Figma components and tokens so engineers' AI agents could build from the files directly (Claude Code, Figma Make), cutting a build cycle of months to weeks.",
+            "Structured Figma components and tokens so AI tools (Claude Code, Figma Make) could build from the files directly, getting a working prototype in front of the team in about a week.",
             "Paused a high-profile redesign to migrate IBD into Index, the Dow Jones design system: mapped **180+** color, type and spacing tokens with the Design Ops lead and owned two platform component libraries.",
             "Shipped a real-time Polymarket prediction market widget on Investors.com in **30 days** for a multi-million-dollar partnership.",
           ],
@@ -39,7 +39,7 @@ export const design: Resume = {
             "Finished a stalled cart and checkout redesign during a platform migration, resolving conflicting offers with marketing. It became Dow Jones's first reusable consumer cart and cut cart abandonment **12%**.",
             "Made the case to the VP of Product to modernize high-traffic quote and article pages before low-traffic landing pages, then ran a cross-functional workshop of about 20 people that set the roadmap.",
             "Launched MarketDiem, a low-price newsletter for investors under 25 who research showed were priced out: **1,600+** paid subscriptions in three weeks, about **10,000** by 2026.",
-            "Co-created IBD Live, a real-time trading room scoped through a customer beta: about **5,000** active subscribers by 2026.",
+            "Owned UX for IBD Live, a real-time trading room scoped through a customer beta: about **5,000** active subscribers by 2026.",
           ],
         },
       ],
