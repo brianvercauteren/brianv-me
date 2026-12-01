@@ -16,7 +16,7 @@ export const wsjQuotePages: CaseStudy = {
   stats: [
     { value: "~1M", label: "WSJ readers a month use these pages to make money decisions." },
     { value: "10,000+", label: "Pages now run the redesigned overview, covering every US-traded stock." },
-    { value: "1 day", label: "To a clickable first prototype with Figma Make, down from about a month." },
+    { value: "~1 week", label: "To a working first prototype with Figma Make, skipping wireframes entirely." },
     { value: "4", label: "Dow Jones brands can pull the new charts and modules from one shared library." },
   ],
   summary: {
@@ -25,7 +25,7 @@ export const wsjQuotePages: CaseStudy = {
     problem:
       "Data was **buried and breaking**: charts that looked broken, 404s straight from search, key stats hidden behind a mobile accordion. WSJ also trailed our other brands in search, and the MVP had **six weeks**.",
     whatIDid:
-      "Instead of one template, I designed **a library of components each brand can theme**. AI got us moving: a **one-day Figma Make prototype** replaced wireframes, and chart prototypes I built with **Claude and Gemini** shaped the final charts.",
+      "Instead of one template, I designed **a library of components each brand can theme**. AI got us moving: a **Figma Make prototype built in about a week** replaced wireframes, and chart prototypes I built with **Claude and Gemini** shaped the final charts.",
     impact:
       "The redesigned overview went live on **10,000+ pages**, every US-traded stock, **on the milestones I set**. **AI sped up the hand-off:** engineers built from my Figma Make prototype instead of waiting on final specs. The components are **ready for all four Dow Jones brands**.",
   },
