@@ -14,7 +14,7 @@ export const design: Resume = {
   output: "public/Brian-Vercauteren-Resume.pdf",
   headline: "Product Designer · Systems & Strategy",
   summary:
-    "Product designer with 8+ years in financial media, most recently at Dow Jones, designing market data products for The Wall Street Journal, MarketWatch, Barron's and Investor's Business Daily (IBD). I make dense financial data and complicated flows clear, and I build the tokens, components and AI-assisted workflows that help teams ship them.",
+    "Product designer with 8+ years building financial products, from real-time market data and trading tools to checkout and subscriptions, most recently at Dow Jones for The Wall Street Journal, MarketWatch, Barron's and IBD. I make dense financial data and complicated flows clear, and I build the tokens, components and AI-assisted workflows that help teams ship them.",
   experience: [
     {
       name: "Dow Jones",
