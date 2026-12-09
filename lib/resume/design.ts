@@ -39,7 +39,6 @@ export const design: Resume = {
             "Finished a stalled cart and checkout redesign during a platform migration, resolving conflicting offers with marketing. It became Dow Jones's first reusable consumer cart and cut cart abandonment **12%**.",
             "Made the case to the VP of Product to modernize high-traffic quote and article pages before low-traffic landing pages, then ran a cross-functional workshop of about 20 people that set the roadmap.",
             "Launched MarketDiem, a low-price newsletter for investors under 25 who research showed were priced out: **1,600+** paid subscriptions in three weeks, about **10,000** by 2026.",
-            "Owned UX for IBD Live, a real-time trading room scoped through a customer beta: about **5,000** active subscribers by 2026.",
           ],
         },
       ],
@@ -51,6 +50,7 @@ export const design: Resume = {
           title: "UX Designer",
           dates: "Oct 2019 – Jul 2022",
           bullets: [
+            "Owned UX for IBD Live, a real-time trading room scoped through a customer beta: about **5,000** active subscribers by 2026.",
             "Designed IBD's first subscriber onboarding: 30-day retention of **75%** for onboarded subscribers against **61%** for the rest.",
             "Designed the cancellation flow and a 28-day grace period for failed payments that recovered **$650K** in revenue.",
             "Redesigned site search with the vendor Queryly, lifting click-through from about **30% to 50%**.",
