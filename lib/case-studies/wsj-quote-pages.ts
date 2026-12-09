@@ -3,11 +3,11 @@ import type { CaseStudy } from "./types"
 export const wsjQuotePages: CaseStudy = {
   slug: "wsj-quote-pages",
   backdrop: { palette: "sweep", color: "sky" },
-  title: "Redesigning stock quote pages at The Wall Street Journal",
+  title: "Replatforming and redesigning stock quote pages at The Wall Street Journal",
   tags: ["Data visualization", "Design systems", "AI prototyping", "Financial data"],
   subhead:
-    "I redesigned the stock pages nearly a million WSJ readers a month use to make money decisions, and built them from components every Dow Jones brand can share.",
-  cardDescription: "A redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
+    "With 8 engineers moving off legacy back-end systems, I redesigned the stock pages nearly a million WSJ readers a month use to make money decisions, and built them from components every Dow Jones brand can share.",
+  cardDescription: "A replatform and redesign of WSJ's stock quote pages, built from components every Dow Jones brand can share.",
   cardStats: [
     { value: "10,000+", label: "pages live" },
     { value: "~1M", label: "monthly readers" },
@@ -21,7 +21,7 @@ export const wsjQuotePages: CaseStudy = {
   ],
   summary: {
     context:
-      "WSJ's quote pages serve **nearly a million readers a month** making money decisions. As **Lead Product Designer for Market Data**, I owned the component library every Dow Jones brand would pull from.",
+      "WSJ's quote pages serve **nearly a million readers a month** making money decisions. WSJ was rebuilding them on a new platform with 8 front-end and back-end engineers. As **Lead Product Designer for Market Data**, I owned the component library every Dow Jones brand would pull from.",
     problem:
       "Data was **buried and breaking**: charts that looked broken, 404s straight from search, key stats hidden behind a mobile accordion. WSJ also trailed our other brands in search, and the MVP had **six weeks**.",
     whatIDid:
@@ -50,7 +50,7 @@ export const wsjQuotePages: CaseStudy = {
   },
   facts: [
     { label: "Role", value: "Lead Product Designer, Market Data" },
-    { label: "Team", value: "PM partner, WSJ design and engineering, Dow Jones accessibility" },
+    { label: "Team", value: "WSJ design and branding teams; 8 front-end and back-end engineers; Dow Jones accessibility and design ops teams; my design manager; a PM partner" },
     { label: "Timeline", value: "March to October · 6-week MVP sprint" },
     { label: "Scope", value: "WSJ and IBD quote pages, shared components for 4 brands" },
   ],
@@ -159,6 +159,10 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
         {
           type: "list",
           items: [
+            {
+              lead: "A replatform, not just a redesign.",
+              text: "WSJ was moving the quote pages off legacy back-end systems onto a new platform, with a team of 8 front-end and back-end engineers. The back-end engineers helped me understand how market data feeds into the components I was designing.",
+            },
             {
               lead: "A migration underway.",
               text: "WSJ was moving its tokens and components onto the global Dow Jones design system. Some components I needed weren't migrated yet, so I tracked those dependencies with WSJ's design and branding teams. Modernizing the front end was a goal, so I flagged early that WSJ's library needed the new global semantic tokens before I could use them, and that held up my work.",
