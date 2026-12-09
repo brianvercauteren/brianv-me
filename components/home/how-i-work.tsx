@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type CSSProperties } from "react"
-import { Pause, Play } from "lucide-react"
+import { ArrowUpRight, Pause, Play } from "lucide-react"
 
 import { ComplexitySlider } from "@/components/home/loops/complexity-slider"
 import { FoundationCascade } from "@/components/home/loops/foundation-cascade"
@@ -10,6 +10,7 @@ import { UsersSeesaw } from "@/components/home/loops/users-seesaw"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { Button } from "@/components/ui/button"
 import { principles } from "@/lib/principles"
+import { site } from "@/lib/site"
 
 const USERS_INDEX = 0
 const COMPLEXITY_INDEX = 1
@@ -67,6 +68,24 @@ export function HowIWork() {
             <p className="text-small text-foreground-soft text-pretty">{principle.body}</p>
           </li>
         ))}
+      </ScrollReveal>
+      <ScrollReveal as="div" className="bv-reveal bv-focus-in bv-focus-plain pt-6">
+        <p className="text-small text-foreground-soft text-pretty">
+          Curious how I work with AI?{" "}
+          <a
+            href={site.buildStory}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bv-inline-link whitespace-nowrap"
+          >
+            Read how I built this site
+            <span className="sr-only"> (opens in new tab)</span>
+            <ArrowUpRight
+              aria-hidden="true"
+              className="bv-nudge bv-nudge-up-right ml-0.5 inline size-3.5 align-[-0.125em]"
+            />
+          </a>
+        </p>
       </ScrollReveal>
     </section>
   )
