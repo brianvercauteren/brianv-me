@@ -1,7 +1,8 @@
-import { ArrowUp } from "lucide-react"
+import { ArrowUp, ArrowUpRight } from "lucide-react"
 
 import { FooterContactList } from "@/components/footer-contact-list"
 import { LocalTime } from "@/components/local-time"
+import { site } from "@/lib/site"
 
 export function SiteFooter() {
   return (
@@ -31,7 +32,20 @@ export function SiteFooter() {
             <p>© 2026 Brian Vercauteren</p>
             <p className="max-w-[68ch] text-pretty">
               Built with Claude Code, versioned on GitHub, and deployed on Vercel. Tracked in
-              Linear. Image assets made in Figma. Set in Gabarito and Instrument Sans.
+              Linear. Image assets made in Figma. Set in Gabarito and Instrument Sans.{" "}
+              <a
+                href={site.buildStory}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bv-inline-link whitespace-nowrap"
+              >
+                Read how I built it
+                <span className="sr-only"> (opens in new tab)</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="bv-nudge bv-nudge-up-right ml-0.5 inline size-3.5 align-[-0.125em]"
+                />
+              </a>
             </p>
           </div>
 
