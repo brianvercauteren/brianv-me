@@ -5,9 +5,9 @@ import { buttonVariants } from "@/components/ui/button"
 import type { CaseStudy } from "@/lib/case-studies"
 import { cn } from "@/lib/utils"
 
-export function NextCaseStudy({ study }: { study: CaseStudy }) {
+export function NextCaseStudy({ id, study }: { id?: string; study: CaseStudy }) {
   return (
-    <nav aria-label="Next case study">
+    <nav id={id} aria-label="Next case study">
       <Link
         href={`/work/${study.slug}`}
         className="bv-card group flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:gap-6 md:p-8"

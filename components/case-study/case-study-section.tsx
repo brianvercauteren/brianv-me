@@ -35,7 +35,7 @@ export function CaseStudySection({ id, eyebrow, heading, blocks }: CaseStudySect
     <section id={id} className="flex scroll-mt-[calc(var(--header-clearance)-var(--header-height))] flex-col gap-6">
       <ScrollReveal className={`flex flex-col gap-2 ${REVEAL}`}>
         <p className="bv-eyebrow text-muted-foreground">{eyebrow}</p>
-        <h2 id={`${id}-heading`} className="text-title text-balance">
+        <h2 id={`${id}-heading`} tabIndex={-1} className="text-title text-balance outline-none">
           {heading}
         </h2>
       </ScrollReveal>

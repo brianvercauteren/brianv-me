@@ -39,7 +39,7 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
     <nav aria-label="On this page" className="sticky top-(--header-clearance) flex flex-col gap-4">
       <p className="bv-eyebrow text-muted-foreground">On this page</p>
       <ol className="-mx-3 flex flex-col gap-1">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const isActive = item.id === activeId
           return (
             <li key={item.id}>
@@ -48,10 +48,11 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  "bv-item block rounded-md px-3 py-1.5 text-small hover:text-foreground",
+                  "bv-item flex gap-3 rounded-md px-3 py-1.5 text-small hover:text-foreground",
                   isActive ? "text-foreground" : "text-foreground-soft",
                 )}
               >
+                <span className="w-4 shrink-0 text-muted-foreground tabular-nums">{index + 1}</span>
                 {item.label}
               </a>
             </li>

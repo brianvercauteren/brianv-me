@@ -3,27 +3,22 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowUp, ArrowUpRight, X } from "lucide-react"
+import { ArrowUpRight, X } from "lucide-react"
 
 import { ContactOptions } from "@/components/contact-options"
 import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetClose, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { caseStudies, isLive } from "@/lib/case-studies"
-import { getCurrentSectionId } from "@/lib/current-section"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 type MobileMenuView = "menu" | "contact"
-
-type PageSection = { id: string; label: string }
 
 type MobileMenuContextValue = {
   open: boolean
   view: MobileMenuView
   openMenu: (view?: MobileMenuView) => void
   closeMenu: () => void
-  pageSections: PageSection[]
-  setPageSections: (sections: PageSection[]) => void
   /** The header's Menu button: where focus goes when the sheet closes and its opener is gone. */
   menuButtonRef: React.RefObject<HTMLButtonElement | null>
 }
@@ -38,17 +33,6 @@ export function useMobileMenu() {
   return context
 }
 
-export function MobileMenuPageSections({ items }: { items: PageSection[] }) {
-  const { setPageSections } = useMobileMenu()
-
-  React.useEffect(() => {
-    setPageSections(items)
-    return () => setPageSections([])
-  }, [items, setPageSections])
-
-  return null
-}
-
 const pillClassName =
   "inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-foreground transition-colors"
 
@@ -58,36 +42,8 @@ const rowLayoutClassName =
 
 const rowClassName = `${rowLayoutClassName} text-foreground bv-item`
 
-const EDGE_FADE_REM = 1.5
-
-// Scroll only the list (not the page) so the current section's link is visible, like block: "nearest",
-// keeping it clear of the edge fade.
-function scrollCurrentLinkIntoView(list: HTMLElement) {
-  const links = list.querySelectorAll<HTMLElement>("a[href]")
-  const currentLink = list.querySelector<HTMLElement>('[aria-current="location"]')
-  if (!currentLink) return
-  if (currentLink === links[links.length - 1]) {
-    list.scrollTo({ top: list.scrollHeight, behavior: "auto" })
-  } else if (currentLink === links[0]) {
-    list.scrollTo({ top: 0, behavior: "auto" })
-  } else {
-    const fade = EDGE_FADE_REM * parseFloat(getComputedStyle(document.documentElement).fontSize)
-    const listRect = list.getBoundingClientRect()
-    const linkRect = currentLink.getBoundingClientRect()
-    let delta = 0
-    if (linkRect.top < listRect.top + fade) delta = linkRect.top - (listRect.top + fade)
-    else if (linkRect.bottom > listRect.bottom - fade) delta = linkRect.bottom - (listRect.bottom - fade)
-    if (delta !== 0) list.scrollTo({ top: list.scrollTop + delta, behavior: "auto" })
-  }
-}
-
-function useScrollFade(element: HTMLElement | null, onResize?: (element: HTMLElement) => void) {
+function useScrollFade(element: HTMLElement | null) {
   const [fade, setFade] = React.useState({ top: false, bottom: false })
-  const onResizeRef = React.useRef(onResize)
-
-  React.useEffect(() => {
-    onResizeRef.current = onResize
-  })
 
   React.useEffect(() => {
     if (!element) return
@@ -99,15 +55,10 @@ function useScrollFade(element: HTMLElement | null, onResize?: (element: HTMLEle
       setFade((previous) => (previous.top === top && previous.bottom === bottom ? previous : { top, bottom }))
     }
 
-    function handleResize() {
-      onResizeRef.current?.(target)
-      updateFade()
-    }
-
-    handleResize()
+    updateFade()
     target.addEventListener("scroll", updateFade, { passive: true })
     window.addEventListener("resize", updateFade)
-    const resizeObserver = new ResizeObserver(handleResize)
+    const resizeObserver = new ResizeObserver(updateFade)
     resizeObserver.observe(target)
     return () => {
       target.removeEventListener("scroll", updateFade)
@@ -132,32 +83,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const menuHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const contactHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const workLabelId = React.useId()
-  const [pageSections, setPageSections] = React.useState<PageSection[]>([])
-  const pendingScrollTargetRef = React.useRef<string | null>(null)
-  const [currentSectionId, setCurrentSectionId] = React.useState<string | null>(null)
-  const [sectionList, setSectionList] = React.useState<HTMLDivElement | null>(null)
   const [siteNav, setSiteNav] = React.useState<HTMLElement | null>(null)
-  const readerScrolledSectionListRef = React.useRef(false)
-
-  // The list mounts before the sheet's max height applies, so keep re-centering the current link on
-  // each size change until the reader scrolls the list themselves.
-  React.useEffect(() => {
-    if (!sectionList) return
-    const list = sectionList
-    readerScrolledSectionListRef.current = false
-    const markReaderScrolled = () => {
-      readerScrolledSectionListRef.current = true
-    }
-    const events = ["wheel", "touchstart", "pointerdown", "keydown"] as const
-    for (const event of events) list.addEventListener(event, markReaderScrolled, { passive: true })
-    return () => {
-      for (const event of events) list.removeEventListener(event, markReaderScrolled)
-    }
-  }, [sectionList])
-
-  const sectionListFade = useScrollFade(sectionList, (list) => {
-    if (!readerScrolledSectionListRef.current) scrollCurrentLinkIntoView(list)
-  })
   const siteNavFade = useScrollFade(siteNav)
 
   const openMenu = React.useCallback(
@@ -165,30 +91,12 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
       const active = document.activeElement
       openerRef.current = active instanceof HTMLElement && active !== document.body ? active : null
       setView(nextView)
-      setCurrentSectionId(
-        pageSections.length > 0 ? getCurrentSectionId(pageSections.map((section) => section.id)) : null
-      )
       setOpen(true)
     },
-    [pageSections]
+    []
   )
 
   const closeMenu = React.useCallback(() => setOpen(false), [])
-
-  function handleSectionLinkClick(event: React.MouseEvent<HTMLAnchorElement>, targetId: string) {
-    event.preventDefault()
-    pendingScrollTargetRef.current = targetId
-    closeMenu()
-  }
-
-  function handleOpenChangeComplete(nextOpen: boolean) {
-    if (nextOpen) return
-    const targetId = pendingScrollTargetRef.current
-    pendingScrollTargetRef.current = null
-    if (!targetId) return
-    document.getElementById(targetId)?.scrollIntoView()
-    window.history.replaceState(window.history.state, "", `#${targetId}`)
-  }
 
   // Back to the opener if it's still on the page and visible (a menu link may have navigated away),
   // otherwise to the header's Menu button.
@@ -198,103 +106,40 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
     return opener?.isConnected && opener.checkVisibility() ? opener : menuButtonRef.current
   }
 
-  const twoColumnLandscape = view === "menu" && pageSections.length > 0
-  const menuRowClassName = cn(rowClassName, twoColumnLandscape && "landscape:py-2")
-
   const value = React.useMemo(
-    () => ({ open, view, openMenu, closeMenu, pageSections, setPageSections, menuButtonRef }),
-    [open, view, openMenu, closeMenu, pageSections]
+    () => ({ open, view, openMenu, closeMenu, menuButtonRef }),
+    [open, view, openMenu, closeMenu]
   )
 
   return (
     <MobileMenuContext.Provider value={value}>
-      <Sheet open={open} onOpenChange={setOpen} onOpenChangeComplete={handleOpenChangeComplete}>
+      <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="bottom"
           showCloseButton={false}
           initialFocus={view === "contact" ? contactHeadingRef : undefined}
           finalFocus={returnFocus}
-          className={cn(
-            "gap-0 rounded-xl border border-border shadow-raised data-[side=bottom]:inset-x-(--gutter) data-[side=bottom]:bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[side=bottom]:max-h-[calc(100dvh_-_1rem_-_env(safe-area-inset-bottom)_-_var(--gutter))] data-[side=bottom]:border data-[side=bottom]:transition-[translate,opacity] duration-(--duration-240) ease-(--easing-spring) min-[1100px]:hidden motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0 motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:duration-(--duration-180)! motion-reduce:ease-(--easing-standard)",
-            twoColumnLandscape && "landscape:grid landscape:grid-cols-2 landscape:grid-rows-[minmax(0,1fr)_auto]"
-          )}
+          className="gap-0 rounded-xl border border-border shadow-raised data-[side=bottom]:inset-x-(--gutter) data-[side=bottom]:bottom-[calc(1rem+env(safe-area-inset-bottom))] data-[side=bottom]:max-h-[calc(100dvh_-_1rem_-_env(safe-area-inset-bottom)_-_var(--gutter))] data-[side=bottom]:border data-[side=bottom]:transition-[translate,opacity] duration-(--duration-240) ease-(--easing-spring) min-[1100px]:hidden motion-reduce:data-[side=bottom]:data-starting-style:translate-y-0 motion-reduce:data-[side=bottom]:data-ending-style:translate-y-0 motion-reduce:duration-(--duration-180)! motion-reduce:ease-(--easing-standard)"
         >
           <SheetTitle ref={menuHeadingRef} tabIndex={-1} className="sr-only">
             Menu
           </SheetTitle>
-          <div
-            className={cn(
-              "flex min-h-0 flex-col overflow-hidden",
-              twoColumnLandscape &&
-                "landscape:col-span-2 landscape:col-start-1 landscape:row-span-2 landscape:row-start-1 landscape:grid landscape:grid-cols-subgrid landscape:grid-rows-subgrid"
-            )}
-          >
-            <div
-              key={view}
-              className={cn(
-                "flex min-h-0 flex-col",
-                twoColumnLandscape &&
-                  "landscape:col-span-2 landscape:row-span-2 landscape:grid landscape:grid-cols-subgrid landscape:grid-rows-subgrid"
-              )}
-            >
+          <div className="flex min-h-0 flex-col overflow-hidden">
+            <div key={view} className="flex min-h-0 flex-col">
               {view === "menu" ? (
-                <>
-                {pageSections.length > 0 ? (
-                  <nav
-                    aria-label="On this page"
-                    className="flex min-h-0 flex-col gap-1 border-b border-border p-3 landscape:col-start-1 landscape:row-span-2 landscape:row-start-1 landscape:border-r landscape:border-b-0"
-                  >
-                    <p className="bv-eyebrow shrink-0 px-3 pt-1 pb-2 text-muted-foreground">On this page</p>
-                    <div
-                      ref={setSectionList}
-                      className={cn(
-                        "-m-1 flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain p-1",
-                        sectionListFade.top && fadeTopClassName,
-                        sectionListFade.bottom && fadeBottomClassName
-                      )}
-                    >
-                    {pageSections.map((section) => {
-                      const isCurrent = section.id === currentSectionId
-                      return (
-                        <a
-                          key={section.id}
-                          href={`#${section.id}`}
-                          aria-current={isCurrent ? "location" : undefined}
-                          onClick={(event) => handleSectionLinkClick(event, section.id)}
-                          className={menuRowClassName}
-                        >
-                          {section.label}
-                        </a>
-                      )
-                    })}
-                    </div>
-                    <a
-                      href="#top"
-                      onClick={(event) => handleSectionLinkClick(event, "top")}
-                      className={cn(menuRowClassName, "shrink-0")}
-                    >
-                      <span className="flex items-center gap-3">
-                        <ArrowUp className="bv-nudge bv-nudge-up size-4 text-muted-foreground" aria-hidden="true" />
-                        Back to top
-                      </span>
-                    </a>
-                  </nav>
-                ) : null}
                 <nav
                   ref={setSiteNav}
                   aria-label="Mobile"
                   className={cn(
-                    "flex flex-col gap-1 p-3 landscape:col-start-2 landscape:row-start-1",
-                    // Alone in the sheet it scrolls when the Work list outgrows a short screen.
-                    pageSections.length > 0 ? "shrink-0" : "min-h-0 overflow-y-auto overscroll-contain *:shrink-0",
-                    twoColumnLandscape && "landscape:min-h-0 landscape:overflow-y-auto landscape:overscroll-contain",
+                    // It scrolls when the Work list outgrows a short screen.
+                    "flex min-h-0 flex-col gap-1 overflow-y-auto overscroll-contain p-3 *:shrink-0",
                     siteNavFade.top && fadeTopClassName,
                     siteNavFade.bottom && fadeBottomClassName
                   )}
                 >
                   <p
                     id={workLabelId}
-                    className={cn(rowLayoutClassName, "text-foreground", twoColumnLandscape && "landscape:py-2")}
+                    className={cn(rowLayoutClassName, "text-foreground")}
                   >
                     Work
                   </p>
@@ -309,7 +154,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                               href={href}
                               aria-current={pathname === href ? "page" : undefined}
                               onClick={closeMenu}
-                              className={cn(menuRowClassName, "pl-6")}
+                              className={cn(rowClassName, "pl-6")}
                             >
                               {study.navLabel}
                             </Link>
@@ -318,8 +163,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                               className={cn(
                                 rowLayoutClassName,
                                 // The title stays on one line; the badge wraps below it when the row is narrow.
-                                "flex-wrap gap-y-1 pl-6 text-muted-foreground",
-                                twoColumnLandscape && "landscape:py-2"
+                                "flex-wrap gap-y-1 pl-6 text-muted-foreground"
                               )}
                             >
                               <span className="whitespace-nowrap">{study.navLabel}</span>
@@ -334,7 +178,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                     href="/about"
                     aria-current={pathname === "/about" ? "page" : undefined}
                     onClick={closeMenu}
-                    className={menuRowClassName}
+                    className={rowClassName}
                   >
                     About
                   </Link>
@@ -344,7 +188,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={closeMenu}
-                      className={menuRowClassName}
+                      className={rowClassName}
                     >
                       <span>
                         Resume
@@ -354,7 +198,6 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                     </a>
                   )}
                 </nav>
-                </>
               ) : (
                 <section aria-labelledby="mobile-contact-heading" className="flex flex-col gap-1 p-3 landscape:min-h-0 landscape:overflow-y-auto landscape:overscroll-contain">
                   <h2
@@ -372,12 +215,7 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
               )}
             </div>
           </div>
-          <div
-            className={cn(
-              "flex shrink-0 justify-end p-2",
-              twoColumnLandscape && "landscape:col-start-2 landscape:row-start-2 landscape:items-end"
-            )}
-          >
+          <div className="flex shrink-0 justify-end p-2">
             <SheetClose className={`${pillClassName} bg-muted`}>
               <X className="size-4" aria-hidden="true" />
               Close

@@ -3,15 +3,17 @@ import Image from "next/image"
 import { notFound, redirect } from "next/navigation"
 import { Suspense, type CSSProperties } from "react"
 import { CaseStudyBlockContent, CaseStudySection } from "@/components/case-study/case-study-section"
+import { CaseStudySectionBar } from "@/components/case-study/case-study-section-bar"
 import { CaseStudySummary } from "@/components/case-study/case-study-summary"
 import { CaseStudyToc } from "@/components/case-study/case-study-toc"
 import { NextCaseStudy } from "@/components/case-study/next-case-study"
 import { FocusHeadline } from "@/components/focus-headline"
-import { MobileMenuPageSections } from "@/components/mobile-menu"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { Badge } from "@/components/ui/badge"
 import { pageMetadata } from "@/lib/metadata"
 import { getCaseStudy, getNextCaseStudy, isLive, liveCaseStudies } from "@/lib/case-studies"
+
+const NEXT_CASE_STUDY_ID = "next-case-study"
 
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>
@@ -52,8 +54,10 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
   const next = getNextCaseStudy(study.slug)
 
   return (
+    <>
+      {/* After the header and before the content in the DOM; it takes no space in the flow. */}
+      <CaseStudySectionBar items={tocItems} endId={next ? NEXT_CASE_STUDY_ID : undefined} />
       <div className="flex flex-col gap-10">
-        <MobileMenuPageSections items={tocItems} />
         <header className="grid grid-cols-[minmax(0,1fr)] gap-6 min-[1100px]:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] min-[1100px]:gap-x-(--column-gap)">
           <div className="flex flex-col gap-4">
             {study.tags.length > 0 ? (
@@ -69,7 +73,7 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
                 ))}
               </ul>
             ) : null}
-            <h1 className="text-hero text-balance">
+            <h1 id="top-heading" tabIndex={-1} className="text-hero text-balance outline-none">
               <FocusHeadline text={study.title} />
             </h1>
             <p
@@ -142,11 +146,12 @@ async function CaseStudyContent({ params }: CaseStudyPageProps) {
             ))}
             {next ? (
               <ScrollReveal className="bv-reveal bv-focus-in bv-focus-sequence">
-                <NextCaseStudy study={next} />
+                <NextCaseStudy id={NEXT_CASE_STUDY_ID} study={next} />
               </ScrollReveal>
             ) : null}
           </div>
         </div>
       </div>
+    </>
   )
 }
