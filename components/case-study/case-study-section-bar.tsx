@@ -161,7 +161,7 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-(--progress-bar-height) origin-left bg-highlight"
+        className="absolute inset-x-0 top-0 h-(--progress-bar-height) origin-left bg-progress"
       />
       <button
         ref={buttonRef}
