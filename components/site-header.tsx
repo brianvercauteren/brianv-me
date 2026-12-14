@@ -25,7 +25,7 @@ const navPrimaryClassName =
 
 export function SiteHeader() {
   const pathname = usePathname()
-    const isAbout = pathname.startsWith("/about")
+  const isAbout = pathname.startsWith("/about")
   const isWork = pathname.startsWith("/work/")
   const [isWorkOpen, setIsWorkOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)

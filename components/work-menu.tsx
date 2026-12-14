@@ -48,7 +48,7 @@ export function WorkMenu({
                     {study.navLabel}
                   </Link>
                 ) : (
-                  <span className="bv-item flex items-center justify-between gap-3 rounded-md px-3 py-2 text-small">
+                  <span className="flex items-center justify-between gap-3 rounded-md px-3 py-2 text-small text-muted-foreground">
                     {study.navLabel}
                     <Badge variant="muted">Coming soon</Badge>
                   </span>
