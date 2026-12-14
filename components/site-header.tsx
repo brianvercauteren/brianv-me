@@ -17,15 +17,13 @@ const frostedClassName =
 const navItemClassName =
   "rounded-full px-4 py-2 text-sm font-medium text-foreground bv-item"
 
-// Off the homepage there's no hero CTA, so Contact becomes the page's primary action.
-// On the homepage it stays quiet: "Get in touch" is the primary there (BRI-112).
+// Contact is the solid primary action on every page, the homepage included.
 const navPrimaryClassName =
   "rounded-full px-4 py-2 text-sm font-medium bg-primary text-primary-foreground transition-colors hover:bg-primary-hover"
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const isHome = pathname === "/"
-  const isAbout = pathname.startsWith("/about")
+    const isAbout = pathname.startsWith("/about")
   const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -111,7 +109,7 @@ export function SiteHeader() {
           <ContactMenu align="end" fixed>
             <button
               type="button"
-              className={cn("ml-4", isHome ? navItemClassName : navPrimaryClassName)}
+              className={cn("ml-4", navPrimaryClassName)}
             >
               Contact
             </button>
