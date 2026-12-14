@@ -2,6 +2,7 @@ import type { CaseStudy } from "./types"
 
 export const swingtraderApp: CaseStudy = {
   slug: "swingtrader-app",
+  navLabel: "SwingTrader app redesign",
   backdrop: { palette: "sweep", color: "leaf" },
   title: "Redesigning the SwingTrader app into a shippable MVP",
   tags: ["Mobile app", "Component library", "MVP scoping"],

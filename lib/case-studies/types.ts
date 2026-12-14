@@ -81,6 +81,8 @@ export type CaseStudy = {
   /** Missing status means the study is live. */
   status?: "live" | "coming-soon"
   title: string
+  /** Short noun label for the Work menus. */
+  navLabel: string
   tags: string[]
   subhead: string
   cardDescription: string
