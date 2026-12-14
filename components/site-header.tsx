@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 // Frosted surface for the header bar, so content scrolling
 // under the fixed header blurs instead of showing through.
 const frostedClassName =
-  "bg-background/70 shadow-rest backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
+  "bg-background/70 backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
 
 const navItemClassName =
   "rounded-full px-4 py-2 text-sm font-medium text-foreground bv-item"
@@ -25,30 +25,52 @@ const navPrimaryClassName =
 export function SiteHeader() {
   const isHome = usePathname() === "/"
   const [isScrolled, setIsScrolled] = useState(false)
+  const headerRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     let frame = 0
+    let threshold = 0
+
+    // Content starts at --header-clearance, so frost once it reaches the bar's bottom edge.
+    const measure = () => {
+      const rootStyle = getComputedStyle(document.documentElement)
+      const rootFontSize = parseFloat(rootStyle.fontSize) || 16
+      const clearance = rootStyle.getPropertyValue("--header-clearance").trim()
+      const clearancePx = clearance.endsWith("rem")
+        ? parseFloat(clearance) * rootFontSize
+        : parseFloat(clearance) || 0
+      threshold = clearancePx - (headerRef.current?.offsetHeight ?? 0)
+    }
 
     const update = () => {
       frame = 0
-      setIsScrolled(window.scrollY > 0)
+      setIsScrolled(window.scrollY > 0 && window.scrollY >= threshold)
     }
 
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update)
     }
 
+    const handleResize = () => {
+      measure()
+      schedule()
+    }
+
+    measure()
     update()
     window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", handleResize, { passive: true })
 
     return () => {
       window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", handleResize)
       if (frame) window.cancelAnimationFrame(frame)
     }
   }, [])
 
   return (
     <header
+      ref={headerRef}
       className={cn(
         "fixed inset-x-0 top-0 z-40 hidden border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-(--duration-180) ease-(--easing-standard) motion-reduce:transition-none min-[1100px]:block",
         isScrolled
