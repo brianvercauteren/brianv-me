@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { ArrowUp } from "lucide-react"
 import { getCurrentSectionId } from "@/lib/current-section"
-import { getReadingProgress } from "@/lib/reading-progress"
+import { getReadingProgress, writeReadingProgress } from "@/lib/reading-progress"
 import { cn } from "@/lib/utils"
 
 type CaseStudyTocProps = {
@@ -28,7 +28,7 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
       if (!nav || !progressBar) return
       // The sticky top resolves --header-clearance.
       const tocTop = parseFloat(getComputedStyle(nav).top) || 0
-      progressBar.style.transform = `scaleX(${getReadingProgress(ids, tocTop, tocTop)})`
+      writeReadingProgress(progressBar, getReadingProgress(ids, tocTop, tocTop))
     }
 
     const schedule = () => {
@@ -51,7 +51,7 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="h-(--progress-bar-height) w-full origin-left bg-progress"
+        className="h-(--progress-bar-height) w-full origin-left bg-progress data-[jump]:transition-transform data-[jump]:duration-(--duration-600) data-[jump]:ease-(--easing-out) motion-reduce:transition-none"
         style={{ transform: "scaleX(0)" }}
       />
       <p className="bv-eyebrow text-muted-foreground">On this page</p>

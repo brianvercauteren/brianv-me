@@ -3,7 +3,7 @@
 import * as React from "react"
 import { ArrowUp, ChevronDown } from "lucide-react"
 import { getCurrentSectionId } from "@/lib/current-section"
-import { getReadingProgress } from "@/lib/reading-progress"
+import { getReadingProgress, writeReadingProgress } from "@/lib/reading-progress"
 import { cn } from "@/lib/utils"
 
 type CaseStudySectionBarProps = {
@@ -58,7 +58,7 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
       // bottom edge. Written straight to the element so scrolling doesn't re-render.
       const progressBar = progressRef.current
       if (progressBar) {
-        progressBar.style.transform = `scaleX(${getReadingProgress(ids, landing, barBottom)})`
+        writeReadingProgress(progressBar, getReadingProgress(ids, landing, barBottom))
       }
 
       const end = endId ? document.getElementById(endId) : null
@@ -157,7 +157,7 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-(--progress-bar-height) origin-left bg-progress"
+        className="absolute inset-x-0 top-0 h-(--progress-bar-height) origin-left bg-progress data-[jump]:transition-transform data-[jump]:duration-(--duration-600) data-[jump]:ease-(--easing-out) motion-reduce:transition-none"
       />
       <button
         ref={buttonRef}
