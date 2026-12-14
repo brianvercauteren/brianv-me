@@ -215,6 +215,7 @@
     "column-gap":  { "$value": "4.5rem" },
     "portrait-pair-max": { "$value": "41rem", "$description": "656px. Max width of an image pair when both items are portrait (phone screens): 2 × 20rem plus the 1rem gap, so phones never render far larger than life. CSS: --portrait-pair-max." },
     "header-height": { "$value": "4rem", "$description": "64px. Height of the fixed site header at every width: its h-16 bar plus the notch inset. CSS: calc(var(--spacing) * 16 + env(safe-area-inset-top)). Also the page's scroll-padding-top, so anchor jumps stop below the header." },
+    "progress-bar-height": { "$value": "0.125rem", "$description": "2px. Height of the case study reading progress bar along the top edge of the section bar below 1100px. Decorative (aria-hidden); filled with scaleX, not width. CSS: calc(var(--spacing) * 0.5)." },
     "header-clearance": { "$value": "6.75rem", "$description": "Space content needs below the fixed header, 1100px and up. Below 1100px: header-height + 1.5rem (24px). CSS: calc(var(--header-height) + var(--spacing) * 6) inside @media (width < 1100px)." },
     "section-bar-top": { "$value": "4rem", "$description": "Where the fixed case study section bar sits below 1100px. Defaults to header-height so it sits right under the header. CSS: var(--header-height)." },
     "section-bar-height": { "$value": "3rem", "$description": "48px. Height of the case study section bar below 1100px. While the bar shows, the page's scroll-padding-top is section-bar-top + section-bar-height. CSS: calc(var(--spacing) * 12)." },

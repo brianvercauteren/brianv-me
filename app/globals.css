@@ -322,6 +322,7 @@
   --header-clearance: 6.75rem;                 /* where content starts below the fixed header; narrower below 1100px */
   --section-bar-top: var(--header-height);     /* where the case study section bar sits: right under the header */
   --section-bar-height: calc(var(--spacing) * 12); /* 48px: the case study section bar below 1100px */
+  --progress-bar-height: calc(var(--spacing) * 0.5); /* 2px: the case study reading progress bar */
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
   --button-pad-x: calc(var(--spacing) * 6);    /* 24px */

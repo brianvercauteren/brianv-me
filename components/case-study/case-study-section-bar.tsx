@@ -30,6 +30,7 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
   const [activeId, setActiveId] = React.useState<string | null>(null)
   const navRef = React.useRef<HTMLElement>(null)
   const buttonRef = React.useRef<HTMLButtonElement>(null)
+  const progressRef = React.useRef<HTMLDivElement>(null)
   const panelId = React.useId()
 
   React.useEffect(() => {
@@ -49,7 +50,21 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
       // Show once the first section reaches the spot a jump to it lands on, below the bar, so picking
       // Part 1 from the panel doesn't hide the bar.
       const landing = barBottom + (parseFloat(getComputedStyle(first).scrollMarginTop) || 0)
-      const started = first.getBoundingClientRect().top <= landing + 1
+      const firstTop = first.getBoundingClientRect().top
+      const started = firstTop <= landing + 1
+
+      // Reading progress: 0 when the bar first shows, 1 when the last section's bottom reaches the bar's
+      // bottom edge. Written straight to the element so scrolling doesn't re-render.
+      const lastId = ids[ids.length - 1]
+      const last = lastId ? document.getElementById(lastId) : null
+      const progressBar = progressRef.current
+      if (progressBar && last) {
+        const scrolled = landing - firstTop
+        const total = scrolled + last.getBoundingClientRect().bottom - barBottom
+        const progress = total > 0 ? Math.min(1, Math.max(0, scrolled / total)) : scrolled > 0 ? 1 : 0
+        progressBar.style.transform = `scaleX(${progress})`
+      }
+
       const end = endId ? document.getElementById(endId) : null
       const ended = end ? end.getBoundingClientRect().top <= barBottom : false
       setVisible(started && !ended)
@@ -143,6 +158,11 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
         visible ? "visible opacity-100" : "invisible opacity-0",
       )}
     >
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-(--progress-bar-height) origin-left bg-highlight"
+      />
       <button
         ref={buttonRef}
         type="button"
