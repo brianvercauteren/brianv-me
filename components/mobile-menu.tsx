@@ -341,7 +341,12 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                       )
                     })}
                   </ul>
-                  <Link href="/about" onClick={closeMenu} className={menuRowClassName}>
+                  <Link
+                    href="/about"
+                    aria-current={pathname === "/about" ? "page" : undefined}
+                    onClick={closeMenu}
+                    className={menuRowClassName}
+                  >
                     About
                   </Link>
                   {site.resume && (
