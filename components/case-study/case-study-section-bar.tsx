@@ -3,6 +3,7 @@
 import * as React from "react"
 import { ArrowUp, ChevronDown } from "lucide-react"
 import { getCurrentSectionId } from "@/lib/current-section"
+import { getReadingProgress, writeReadingProgress } from "@/lib/reading-progress"
 import { cn } from "@/lib/utils"
 
 type CaseStudySectionBarProps = {
@@ -55,14 +56,9 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
 
       // Reading progress: 0 when the bar first shows, 1 when the last section's bottom reaches the bar's
       // bottom edge. Written straight to the element so scrolling doesn't re-render.
-      const lastId = ids[ids.length - 1]
-      const last = lastId ? document.getElementById(lastId) : null
       const progressBar = progressRef.current
-      if (progressBar && last) {
-        const scrolled = landing - firstTop
-        const total = scrolled + last.getBoundingClientRect().bottom - barBottom
-        const progress = total > 0 ? Math.min(1, Math.max(0, scrolled / total)) : scrolled > 0 ? 1 : 0
-        progressBar.style.transform = `scaleX(${progress})`
+      if (progressBar) {
+        writeReadingProgress(progressBar, getReadingProgress(ids, landing, barBottom))
       }
 
       const end = endId ? document.getElementById(endId) : null
@@ -161,7 +157,7 @@ export function CaseStudySectionBar({ items, endId }: CaseStudySectionBarProps) 
       <div
         ref={progressRef}
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-(--progress-bar-height) origin-left bg-progress"
+        className="absolute inset-x-0 top-0 h-(--progress-bar-height) origin-left bg-progress data-[jump]:transition-transform data-[jump]:duration-(--duration-600) data-[jump]:ease-(--easing-out) motion-reduce:transition-none"
       />
       <button
         ref={buttonRef}
