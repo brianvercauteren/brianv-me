@@ -23,7 +23,9 @@ const navPrimaryClassName =
   "rounded-full px-4 py-2 text-sm font-medium bg-primary text-primary-foreground transition-colors hover:bg-primary-hover"
 
 export function SiteHeader() {
-  const isHome = usePathname() === "/"
+  const pathname = usePathname()
+  const isHome = pathname === "/"
+  const isAbout = pathname.startsWith("/about")
   const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -88,7 +90,11 @@ export function SiteHeader() {
           <span className="font-heading text-body text-foreground">Brian Vercauteren</span>
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
-          <Link href="/about" className={navItemClassName}>
+          <Link
+            href="/about"
+            aria-current={isAbout ? "page" : undefined}
+            className={cn(navItemClassName, isAbout && "bg-muted")}
+          >
             About
           </Link>
           {site.resume && (
@@ -103,7 +109,10 @@ export function SiteHeader() {
             </a>
           )}
           <ContactMenu align="end" fixed>
-            <button type="button" className={isHome ? navItemClassName : navPrimaryClassName}>
+            <button
+              type="button"
+              className={cn("ml-4", isHome ? navItemClassName : navPrimaryClassName)}
+            >
               Contact
             </button>
           </ContactMenu>
