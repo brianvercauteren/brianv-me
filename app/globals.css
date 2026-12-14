@@ -171,6 +171,7 @@
   --primary-hover:   var(--pine-800);
   --foreground-soft: var(--sage-700);
   --highlight:       var(--sky-400);  /* decoration only: underlines, quote rules. Never text. */
+  --progress:        var(--sky-600);  /* the case study reading progress bar. Decoration only, never text. */
   --well:            var(--sage-100);
   /* Board pins (About page): head and glint, five colors in board order. Decorative only. */
   --pin-1:                var(--sky-600);
@@ -322,6 +323,7 @@
   --header-clearance: 6.75rem;                 /* where content starts below the fixed header; narrower below 1100px */
   --section-bar-top: var(--header-height);     /* where the case study section bar sits: right under the header */
   --section-bar-height: calc(var(--spacing) * 12); /* 48px: the case study section bar below 1100px */
+  --progress-bar-height: calc(var(--spacing) * 0.75); /* 3px */
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
   --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
@@ -484,6 +486,7 @@
   --color-ring:                 var(--ring);
   --color-foreground-soft:      var(--foreground-soft);
   --color-highlight:            var(--highlight);
+  --color-progress:             var(--progress);
   --color-status-live: var(--status-live);
   --color-well:                 var(--well);
   --color-pin-1:                var(--pin-1);
