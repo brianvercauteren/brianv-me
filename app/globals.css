@@ -550,6 +550,11 @@
     border-color: var(--border);
   }
 
+  /* Anchor jumps stop below the fixed site header. */
+  html {
+    scroll-padding-top: var(--header-height);
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);

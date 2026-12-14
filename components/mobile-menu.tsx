@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowUp, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react"
+import { ArrowUp, ArrowUpRight, ChevronDown, X } from "lucide-react"
 
 import { ContactOptions } from "@/components/contact-options"
 import { Badge } from "@/components/ui/badge"
@@ -127,7 +127,6 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
   const [view, setView] = React.useState<MobileMenuView>("menu")
   const [isWorkOpen, setIsWorkOpen] = React.useState(true)
   const pathname = usePathname()
-  const menuPillRef = React.useRef<HTMLButtonElement>(null)
   const menuButtonRef = React.useRef<HTMLButtonElement>(null)
   // The button that opened the sheet (Menu, Contact or "Get in touch"), so closing returns focus to it.
   const openerRef = React.useRef<HTMLElement | null>(null)
@@ -211,18 +210,6 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
 
   return (
     <MobileMenuContext.Provider value={value}>
-      {/* Before the page content, so the pill (the only site nav below 1100px) comes early in the tab order. */}
-      <button
-        ref={menuPillRef}
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        onClick={() => openMenu()}
-        className={`${pillClassName} fixed right-(--gutter) bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 border border-border bg-background/70 shadow-rest backdrop-blur-md hover:bg-muted min-[1100px]:hidden [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none`}
-      >
-        <Menu className="size-4" aria-hidden="true" />
-        Menu
-      </button>
       <Sheet open={open} onOpenChange={setOpen} onOpenChangeComplete={handleOpenChangeComplete}>
         <SheetContent
           side="bottom"
