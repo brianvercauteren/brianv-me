@@ -1,8 +1,9 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { ArrowUp } from "lucide-react"
 import { getCurrentSectionId } from "@/lib/current-section"
+import { getReadingProgress } from "@/lib/reading-progress"
 import { cn } from "@/lib/utils"
 
 type CaseStudyTocProps = {
@@ -11,13 +12,23 @@ type CaseStudyTocProps = {
 
 export function CaseStudyToc({ items }: CaseStudyTocProps) {
   const [activeId, setActiveId] = useState<string | null>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const progressRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let frame = 0
 
     const update = () => {
       frame = 0
-      setActiveId(getCurrentSectionId(items.map((item) => item.id)))
+      const ids = items.map((item) => item.id)
+      setActiveId(getCurrentSectionId(ids))
+
+      const nav = navRef.current
+      const progressBar = progressRef.current
+      if (!nav || !progressBar) return
+      // The sticky top resolves --header-clearance.
+      const tocTop = parseFloat(getComputedStyle(nav).top) || 0
+      progressBar.style.transform = `scaleX(${getReadingProgress(ids, tocTop, tocTop)})`
     }
 
     const schedule = () => {
@@ -36,7 +47,13 @@ export function CaseStudyToc({ items }: CaseStudyTocProps) {
   }, [items])
 
   return (
-    <nav aria-label="On this page" className="sticky top-(--header-clearance) flex flex-col gap-4">
+    <nav ref={navRef} aria-label="On this page" className="sticky top-(--header-clearance) flex flex-col gap-4">
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="h-(--progress-bar-height) w-full origin-left bg-progress"
+        style={{ transform: "scaleX(0)" }}
+      />
       <p className="bv-eyebrow text-muted-foreground">On this page</p>
       <ol className="-mx-3 flex flex-col gap-1">
         {items.map((item, index) => {
