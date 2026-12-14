@@ -317,11 +317,12 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                             <span
                               className={cn(
                                 rowLayoutClassName,
-                                "pl-6 text-muted-foreground",
+                                // The title stays on one line; the badge wraps below it when the row is narrow.
+                                "flex-wrap gap-y-1 pl-6 text-muted-foreground",
                                 twoColumnLandscape && "landscape:py-2"
                               )}
                             >
-                              {study.navLabel}
+                              <span className="whitespace-nowrap">{study.navLabel}</span>
                               <Badge variant="muted">Coming soon</Badge>
                             </span>
                           )}
