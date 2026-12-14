@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowUp, ArrowUpRight, ChevronDown, X } from "lucide-react"
+import { ArrowUp, ArrowUpRight, X } from "lucide-react"
 
 import { ContactOptions } from "@/components/contact-options"
 import { Badge } from "@/components/ui/badge"
@@ -125,14 +125,13 @@ const fadeBottomClassName = "mask-b-from-[calc(100%_-_1.5rem)]"
 export function MobileMenuProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = React.useState(false)
   const [view, setView] = React.useState<MobileMenuView>("menu")
-  const [isWorkOpen, setIsWorkOpen] = React.useState(true)
   const pathname = usePathname()
   const menuButtonRef = React.useRef<HTMLButtonElement>(null)
   // The button that opened the sheet (Menu, Contact or "Get in touch"), so closing returns focus to it.
   const openerRef = React.useRef<HTMLElement | null>(null)
   const menuHeadingRef = React.useRef<HTMLHeadingElement>(null)
   const contactHeadingRef = React.useRef<HTMLHeadingElement>(null)
-  const workListId = React.useId()
+  const workLabelId = React.useId()
   const [pageSections, setPageSections] = React.useState<PageSection[]>([])
   const pendingScrollTargetRef = React.useRef<string | null>(null)
   const [currentSectionId, setCurrentSectionId] = React.useState<string | null>(null)
@@ -166,7 +165,6 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
       const active = document.activeElement
       openerRef.current = active instanceof HTMLElement && active !== document.body ? active : null
       setView(nextView)
-      setIsWorkOpen(true)
       setCurrentSectionId(
         pageSections.length > 0 ? getCurrentSectionId(pageSections.map((section) => section.id)) : null
       )
@@ -287,31 +285,21 @@ export function MobileMenuProvider({ children }: { children: React.ReactNode }) 
                   aria-label="Mobile"
                   className={cn(
                     "flex flex-col gap-1 p-3 landscape:col-start-2 landscape:row-start-1",
-                    // Alone in the sheet it scrolls when the open Work list outgrows a short screen.
+                    // Alone in the sheet it scrolls when the Work list outgrows a short screen.
                     pageSections.length > 0 ? "shrink-0" : "min-h-0 overflow-y-auto overscroll-contain *:shrink-0",
                     twoColumnLandscape && "landscape:min-h-0 landscape:overflow-y-auto landscape:overscroll-contain",
                     siteNavFade.top && fadeTopClassName,
                     siteNavFade.bottom && fadeBottomClassName
                   )}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={isWorkOpen}
-                    aria-controls={workListId}
-                    onClick={() => setIsWorkOpen((wasOpen) => !wasOpen)}
-                    className={menuRowClassName}
+                  <p
+                    id={workLabelId}
+                    className={cn(rowLayoutClassName, "text-foreground", twoColumnLandscape && "landscape:py-2")}
                   >
                     Work
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={cn(
-                        "size-4 text-muted-foreground transition-transform duration-(--duration-180) ease-(--easing-standard) motion-reduce:transition-none",
-                        isWorkOpen && "rotate-180"
-                      )}
-                    />
-                  </button>
+                  </p>
                   {/* pl-6 indents the case studies under Work; each link still fills its row. */}
-                  <ul id={workListId} hidden={!isWorkOpen} className="flex flex-col gap-1">
+                  <ul aria-labelledby={workLabelId} className="flex flex-col gap-1">
                     {caseStudies.map((study) => {
                       const href = `/work/${study.slug}`
                       return (
