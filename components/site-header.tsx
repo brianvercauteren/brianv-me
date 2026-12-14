@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { ArrowUpRight } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
@@ -100,10 +101,11 @@ export function SiteHeader() {
               href={site.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className={navItemClassName}
-            >
-              Resume
-              <span className="sr-only">(opens in new tab)</span>
+            className={cn(navItemClassName, "inline-flex items-center gap-1")}
+          >
+            Resume
+            <ArrowUpRight aria-hidden="true" className="bv-nudge bv-nudge-up-right size-4" />
+            <span className="sr-only">(opens in new tab)</span>
             </a>
           )}
           <ContactMenu align="end" fixed>
