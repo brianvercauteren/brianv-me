@@ -320,6 +320,8 @@
   --portrait-pair-max: 41rem; /* two phone screens side by side: 2 × 20rem + the 1rem gap */
   --header-height: calc(var(--spacing) * 16 + env(safe-area-inset-top)); /* the fixed site header: its h-16 bar plus the notch inset */
   --header-clearance: 6.75rem;                 /* where content starts below the fixed header; narrower below 1100px */
+  --section-bar-top: var(--header-height);     /* where the case study section bar sits: right under the header */
+  --section-bar-height: calc(var(--spacing) * 12); /* 48px: the case study section bar below 1100px */
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
   --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
@@ -553,6 +555,13 @@
   /* Anchor jumps stop below the fixed site header. */
   html {
     scroll-padding-top: var(--header-height);
+  }
+
+  /* While the case study section bar shows, they stop below the bar too. */
+  @media (width < 1100px) {
+    html[data-section-bar] {
+      scroll-padding-top: calc(var(--section-bar-top) + var(--section-bar-height));
+    }
   }
 
   body {
