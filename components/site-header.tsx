@@ -1,11 +1,13 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { ContactMenu } from "@/components/contact-menu"
 import { Seal } from "@/components/seal"
 import { site } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
 // Frosted surface for the header bar, so content scrolling
 // under the fixed header blurs instead of showing through.
@@ -22,10 +24,37 @@ const navPrimaryClassName =
 
 export function SiteHeader() {
   const isHome = usePathname() === "/"
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      setIsScrolled(window.scrollY > 0)
+    }
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+
+    return () => {
+      window.removeEventListener("scroll", schedule)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
+  }, [])
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 hidden border-b border-border min-[1100px]:block ${frostedClassName}`}
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 hidden border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-(--duration-180) ease-(--easing-standard) motion-reduce:transition-none min-[1100px]:block",
+        isScrolled
+          ? cn("border-border", frostedClassName)
+          : "border-transparent bg-transparent shadow-none backdrop-blur-none",
+      )}
     >
       <div className="mx-auto flex h-16 max-w-[80rem] items-center justify-between px-(--gutter)">
         <Link
