@@ -318,11 +318,19 @@
   --section-gap: 4rem;
   --column-gap:  4.5rem;
   --portrait-pair-max: 41rem; /* two phone screens side by side: 2 × 20rem + the 1rem gap */
-  --header-clearance: 6.75rem;
+  --header-height: calc(var(--spacing) * 16 + env(safe-area-inset-top)); /* the fixed site header: its h-16 bar plus the notch inset */
+  --header-clearance: 6.75rem;                 /* where content starts below the fixed header; narrower below 1100px */
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
   --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
   --button-pad-y: calc(var(--spacing) * 2.5);  /* 10px */
+}
+
+/* Below 1100px the header bar is all the chrome, so content starts just under it. */
+@media (width < 1100px) {
+  :root {
+    --header-clearance: calc(var(--header-height) + var(--spacing) * 6); /* + 24px */
+  }
 }
 
 
