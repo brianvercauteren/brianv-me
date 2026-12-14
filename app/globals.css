@@ -318,11 +318,19 @@
   --section-gap: 4rem;
   --column-gap:  4.5rem;
   --portrait-pair-max: 41rem; /* two phone screens side by side: 2 × 20rem + the 1rem gap */
-  --header-clearance: 6.75rem;
+  --header-height: calc(var(--spacing) * 16 + env(safe-area-inset-top)); /* the fixed site header: its h-16 bar plus the notch inset */
+  --header-clearance: 6.75rem;                 /* where content starts below the fixed header; narrower below 1100px */
   --tag-pad-x:   calc(var(--spacing) * 2.5);   /* 10px */
   --tag-pad-y:   calc(var(--spacing) * 1);     /* 4px */
   --button-pad-x: calc(var(--spacing) * 6);    /* 24px */
   --button-pad-y: calc(var(--spacing) * 2.5);  /* 10px */
+}
+
+/* Below 1100px the header bar is all the chrome, so content starts just under it. */
+@media (width < 1100px) {
+  :root {
+    --header-clearance: calc(var(--header-height) + var(--spacing) * 6); /* + 24px */
+  }
 }
 
 
@@ -542,6 +550,11 @@
     border-color: var(--border);
   }
 
+  /* Anchor jumps stop below the fixed site header. */
+  html {
+    scroll-padding-top: var(--header-height);
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);
@@ -594,9 +607,7 @@
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
     }
-    /* Outranks the reset above so the sheet's view change and entrances still cross-fade. */
-    .bv-view-forward,
-  .bv-view-back,
+    /* Outranks the reset above so entrances still cross-fade. */
   .bv-focus-in,
   .bv-fade-in,
   .bv-pin-in {
@@ -739,19 +750,6 @@
   a:hover .bv-seal,
   .bv-seal:hover {
     transform: rotate(0deg);
-  }
-
-  .bv-view-forward {
-    animation: bv-view-from-end var(--motion-spring) both;
-  }
-  .bv-view-back {
-    animation: bv-view-from-start var(--motion-spring) both;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bv-view-forward,
-    .bv-view-back {
-      animation: bv-view-fade var(--motion-lift) both;
-    }
   }
 
   /* Entrance: rises and sharpens into place. Set --bv-index to stagger a
@@ -906,12 +904,6 @@
   }
 }
 
-@keyframes bv-view-from-end {
-  from { transform: translateX(2rem); opacity: 0; }
-}
-@keyframes bv-view-from-start {
-  from { transform: translateX(-2rem); opacity: 0; }
-}
 @keyframes bv-view-fade {
   from { opacity: 0; }
 }

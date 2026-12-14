@@ -11,7 +11,7 @@ export function HomeIntro() {
   return (
     <section
       aria-labelledby="home-intro-heading"
-      className="flex flex-col justify-center gap-6 py-(--section-gap) min-[1100px]:sticky min-[1100px]:top-0 min-[1100px]:h-svh min-[1100px]:py-0"
+      className="flex flex-col justify-center gap-6 pt-(--header-clearance) pb-(--section-gap) min-[1100px]:sticky min-[1100px]:top-0 min-[1100px]:h-svh min-[1100px]:py-0"
     >
       <p className="bv-eyebrow text-muted-foreground">Brian Vercauteren</p>
       <h1 id="home-intro-heading" className="text-hero text-balance">

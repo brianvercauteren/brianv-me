@@ -9,7 +9,7 @@ export function AboutIntro() {
     <StickyColumn>
       <section
         aria-labelledby="about-intro-heading"
-        className="flex flex-col gap-6 py-(--section-gap) min-[1100px]:pt-(--header-clearance)"
+        className="flex flex-col gap-6 pt-(--header-clearance) pb-(--section-gap)"
       >
         <p className="bv-eyebrow text-muted-foreground">About</p>
         <h1 id="about-intro-heading" className="text-hero text-balance">
