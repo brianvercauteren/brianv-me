@@ -1,12 +1,13 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, ChevronDown } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 
 import { ContactMenu } from "@/components/contact-menu"
 import { Seal } from "@/components/seal"
+import { WorkMenu } from "@/components/work-menu"
 import { site } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
@@ -25,6 +26,8 @@ const navPrimaryClassName =
 export function SiteHeader() {
   const pathname = usePathname()
     const isAbout = pathname.startsWith("/about")
+  const isWork = pathname.startsWith("/work/")
+  const [isWorkOpen, setIsWorkOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
 
@@ -89,6 +92,21 @@ export function SiteHeader() {
           <span className="font-heading text-body text-foreground">Brian Vercauteren</span>
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
+          <WorkMenu open={isWorkOpen} onOpenChange={setIsWorkOpen}>
+            <button
+              type="button"
+              className={cn(navItemClassName, "inline-flex items-center gap-1", isWork && "bg-muted")}
+            >
+              Work
+              <ChevronDown
+                aria-hidden="true"
+                className={cn(
+                  "size-4 transition-transform duration-(--duration-180) ease-(--easing-standard) motion-reduce:transition-none",
+                  isWorkOpen && "rotate-180",
+                )}
+              />
+            </button>
+          </WorkMenu>
           <Link
             href="/about"
             aria-current={isAbout ? "page" : undefined}

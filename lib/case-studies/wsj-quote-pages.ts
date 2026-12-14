@@ -2,6 +2,7 @@ import type { CaseStudy } from "./types"
 
 export const wsjQuotePages: CaseStudy = {
   slug: "wsj-quote-pages",
+  navLabel: "WSJ quote pages",
   backdrop: { palette: "sweep", color: "sky" },
   title: "Replatforming and redesigning stock quote pages at The Wall Street Journal",
   tags: ["Data visualization", "Design systems", "AI prototyping", "Financial data"],
