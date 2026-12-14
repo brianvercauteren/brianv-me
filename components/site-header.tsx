@@ -7,7 +7,7 @@ import { ContactMenu } from "@/components/contact-menu"
 import { Seal } from "@/components/seal"
 import { site } from "@/lib/site"
 
-// Frosted surface shared by the seal and the nav pill, so content scrolling
+// Frosted surface for the header bar, so content scrolling
 // under the fixed header blurs instead of showing through.
 const frostedClassName =
   "bg-background/70 shadow-rest backdrop-blur-md [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-reduced-transparency:reduce)]:backdrop-blur-none"
@@ -24,22 +24,19 @@ export function SiteHeader() {
   const isHome = usePathname() === "/"
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-4 z-40 hidden min-[1100px]:block">
-      <div className="mx-auto flex max-w-[80rem] items-center justify-between px-(--gutter)">
+    <header
+      className={`fixed inset-x-0 top-0 z-40 hidden border-b border-border min-[1100px]:block ${frostedClassName}`}
+    >
+      <div className="mx-auto flex h-16 max-w-[80rem] items-center justify-between px-(--gutter)">
         <Link
           href="/"
           aria-label="Brian Vercauteren, home"
-          className="pointer-events-auto relative rounded-full"
+          className="flex items-center gap-3 rounded-full"
         >
-          {/* The disk sits exactly inside the seal's outer ring
-              (r 56 of a 120 viewBox, so inset 4/120). */}
-          <span aria-hidden className={`absolute inset-[3.333%] rounded-full ${frostedClassName}`} />
-          <Seal size={52} decorative className="relative" />
+          <Seal size={40} decorative />
+          <span className="font-heading text-body text-foreground">Brian Vercauteren</span>
         </Link>
-        <nav
-          aria-label="Main"
-          className={`pointer-events-auto flex items-center gap-1 rounded-full border border-border p-1 ${frostedClassName}`}
-        >
+        <nav aria-label="Main" className="flex items-center gap-1">
           <Link href="/about" className={navItemClassName}>
             About
           </Link>
