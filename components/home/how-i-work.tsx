@@ -27,7 +27,7 @@ export function HowIWork() {
     >
       <ScrollReveal as="div" className="bv-reveal bv-focus-in bv-focus-plain flex items-center justify-between gap-4">
         <h2 id="how-i-work-heading" className="text-heading text-balance">
-          How I work
+          Principles I work by
         </h2>
         <Button
           variant="ghost"
@@ -42,7 +42,7 @@ export function HowIWork() {
       </ScrollReveal>
       <ScrollReveal as="div" className="bv-reveal bv-focus-in bv-focus-plain">
         <p className="text-body text-foreground-soft text-pretty max-w-prose">
-          Because my process changes with each project, I try to stay grounded in these core principles:
+          I bring these four to every project, whatever the process looks like.
         </p>
       </ScrollReveal>
       <ScrollReveal

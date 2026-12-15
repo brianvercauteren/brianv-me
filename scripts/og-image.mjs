@@ -41,7 +41,7 @@ const token = (value) => value.replace(/^\{(.+)\}$/, (_, path) => lookup(path))
 const color = (name) => token(semantic.color[name].$value)
 const weight = (name) => primitives.fontWeight[name].$value
 
-const headline = "Clear design for products that aren’t always simple."
+const headline = "I make complex products feel intuitive."
 
 const html = `<!doctype html>
 <html><head>
