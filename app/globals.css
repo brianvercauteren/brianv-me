@@ -228,6 +228,9 @@
 
   --type-display: clamp(2.5rem, 5vw, var(--font-size-4xl));
   --type-hero:    clamp(2rem, 1rem + 2.2vw, 3rem);   /* 32px → 48px */
+  /* Homepage headline only: 36px at 320 wide, 44px from about 390, 48px on desktop.
+     Page titles keep --type-hero, because case study titles are much longer. */
+  --type-home-hero: max(clamp(2.25rem, 11.25vw, 2.75rem), min(1rem + 2.2vw, 3rem));
   --type-heading: var(--font-size-2xl);              /* 32px: section headlines, e.g. the footer */
   --type-title:   var(--font-size-xl);
   --type-body:    var(--font-size-lg);
@@ -531,6 +534,7 @@
 
   --text-display: var(--type-display);
   --text-hero:    var(--type-hero);
+  --text-home-hero: var(--type-home-hero);
   --text-heading: var(--type-heading);
   --text-title:   var(--type-title);
   --text-body:    var(--type-body);
