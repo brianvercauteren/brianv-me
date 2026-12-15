@@ -151,7 +151,7 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
     {
       id: "constraints",
       eyebrow: "Constraints",
-      heading: "Designing while the ground moved",
+      heading: "Designing on moving ground",
       blocks: [
         {
           type: "paragraph",
@@ -161,7 +161,7 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
           type: "list",
           items: [
             {
-              lead: "A replatform, not just a redesign.",
+              lead: "A full replatform.",
               text: "WSJ was moving the quote pages off legacy back-end systems onto a new platform, with a team of 8 front-end and back-end engineers. The back-end engineers helped me understand how market data feeds into the components I was designing.",
             },
             {
@@ -191,7 +191,7 @@ text: "IBD is a maze of good information, but you have to dig or go in circles t
     {
       id: "approach",
       eyebrow: "Approach",
-    heading: "A library of components, not one template",
+    heading: "One library of components every brand can share",
     blocks: [
       {
         type: "paragraph",

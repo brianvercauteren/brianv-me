@@ -6,10 +6,10 @@ export const siteName = "Brian Vercauteren"
 // Bump ?v= whenever the image changes: LinkedIn, iMessage and Slack cache
 // previews by image URL, so the same URL keeps showing the old card.
 export const shareImage = {
-  url: "/og-image.png?v=2",
+  url: "/og-image.png?v=3",
   width: 1200,
   height: 630,
-  alt: "Brian Vercauteren: \u201cClear design for products that aren\u2019t always simple.\u201d",
+  alt: "Brian Vercauteren: \u201cI make complex products feel intuitive.\u201d",
 }
 
 type PageMetadata = {

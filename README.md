@@ -1,8 +1,8 @@
 # brianv.me
 
-[![brianv.me — Clear design for products that aren't always simple.](public/og-image.png)](https://brianv.me)
+[![brianv.me — I make complex products feel intuitive.](public/og-image.png)](https://brianv.me)
 
-The portfolio of **Brian Vercauteren**, a product designer with eight years in financial media, most recently designing market data products at Dow Jones for The Wall Street Journal, MarketWatch, Barron's and Investor's Business Daily.
+The portfolio of **Brian Vercauteren**, a product designer with eight years designing financial tools, data-rich pages and the design systems behind them, most recently at Dow Jones for The Wall Street Journal and Investor's Business Daily, with shared components for MarketWatch and Barron's.
 
 **Live site → [brianv.me](https://brianv.me)**
 

@@ -13,17 +13,16 @@ export function HomeIntro() {
       aria-labelledby="home-intro-heading"
       className="flex flex-col justify-center gap-6 pt-(--header-clearance) pb-(--section-gap) min-[1100px]:sticky min-[1100px]:top-0 min-[1100px]:h-svh min-[1100px]:py-0"
     >
-      <p className="bv-eyebrow text-muted-foreground">Brian Vercauteren</p>
-      <h1 id="home-intro-heading" className="text-hero text-balance">
-        <FocusHeadline text="Clear design for products that aren't always simple." />
+      <h1 id="home-intro-heading" className="text-home-hero text-balance">
+        <FocusHeadline text="I make complex products feel intuitive." />
       </h1>
       <p
         className="bv-fade-in text-foreground-soft text-pretty"
         style={{ "--bv-index": 3 } as CSSProperties}
       >
-        Welcome, I&apos;m Brian. I&apos;m a product designer with eight years in financial media,
-        most recently at Dow Jones, designing market data products for The Wall Street Journal,
-        MarketWatch, Barron&apos;s and Investor&apos;s Business Daily.
+        Hello! I&apos;m Brian, a product designer who loves asking questions and figuring out how
+        things work beneath the surface. I&apos;ve spent eight years designing financial tools,
+        data-rich pages and design systems, most recently at Dow Jones.
       </p>
       <div
         className="bv-fade-in flex flex-wrap gap-4"
