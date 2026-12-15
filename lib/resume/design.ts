@@ -25,7 +25,7 @@ export const design: Resume = {
           team: "Market Data Platform",
           dates: "Jul 2024 – Jun 2026",
           bullets: [
-            "Redesigned The Wall Street Journal's stock quote pages as the sole designer with six engineers. Delivered the MVP in **six weeks** after the CTO made it a company-wide priority. Now live on **10,000+** WSJ.com pages.",
+            "Redesigned The Wall Street Journal's stock quote pages as the sole designer with eight engineers. Delivered the MVP in **six weeks** after the CTO made it a company-wide priority. Now live on **10,000+** WSJ.com pages.",
             "Built the pages from shared market data components (charts, tickers, data strips) that any Dow Jones brand can theme.",
             "Structured Figma components and tokens so AI tools (Claude Code, Figma Make) could build from the files directly, getting a working prototype in front of the team in about a week.",
             "Paused a high-profile redesign to migrate IBD into Index, the Dow Jones design system: mapped **180+** color, type and spacing tokens with the Design Ops lead and owned two platform component libraries.",
