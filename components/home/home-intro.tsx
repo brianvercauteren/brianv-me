@@ -21,9 +21,8 @@ export function HomeIntro() {
         style={{ "--bv-index": 3 } as CSSProperties}
       >
         Hello! I&apos;m Brian, a product designer who loves asking questions and figuring out how
-        things work beneath the surface. For eight years I&apos;ve designed financial tools,
-        data-rich pages and the design systems behind them, most recently at Dow Jones for The Wall
-        Street Journal, MarketWatch, Barron&apos;s and Investor&apos;s Business Daily.
+        things work beneath the surface. I&apos;ve spent eight years designing financial tools,
+        data-rich pages and design systems, most recently at Dow Jones.
       </p>
       <div
         className="bv-fade-in flex flex-wrap gap-4"
