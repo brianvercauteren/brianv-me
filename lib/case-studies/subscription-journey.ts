@@ -84,6 +84,7 @@ export const subscriptionJourney: CaseStudy = {
         {
           type: "diagram",
           diagram: "cs4-onboarding-cohorts",
+          caption: "Subscribers who went through onboarding vs. those who didn't, over the same period.",
           label: "Bar chart comparing subscribers with and without onboarding. Trial-to-paid: 51% with onboarding, 40% without. 30-day retention: 75% with, 61% without. 60-day retention: 62% with, 47% without.",
         },
         {
@@ -138,8 +139,8 @@ export const subscriptionJourney: CaseStudy = {
           items: [
             {
               src: "/work/subscription-journey/cs4-legacy-account.png",
-              width: 3049,
-              height: 1949,
+              width: 2080,
+              height: 1837,
               alt: "IBD's legacy account page: a dense list of links surrounded by third-party investment ads, with an empty Messages box and a paragraph explaining RSS.",
             },
             {
@@ -165,6 +166,7 @@ export const subscriptionJourney: CaseStudy = {
         },
         {
           type: "image",
+          caption: "Baymard Institute's 2017 checkout scorecard for Investors.com.",
           src: "/work/subscription-journey/cs4-baymard-broken-rows.png",
           width: 2680,
           height: 1530,
@@ -355,6 +357,7 @@ export const subscriptionJourney: CaseStudy = {
         {
           type: "diagram",
           diagram: "cs4-onboarding-funnel",
+          caption: "How many new subscribers reached each onboarding step.",
           label: "Funnel chart of the seven onboarding steps and how many subscribers reached each one. App download: 1,403. Webinar: 1,093. Watchlist: 983. Newsletters: 901. Podcasts: 892. Popular features: 883. Investor profile: 669, so 48% finished.",
         },
         { type: "subheading", text: "3. Catching failed payments before they cost a subscriber" },
