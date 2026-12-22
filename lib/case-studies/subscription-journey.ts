@@ -24,7 +24,7 @@ export const subscriptionJourney: CaseStudy = {
   ],
   cardStats: [
     { value: "$650K", label: "Revenue recovered" },
-    { value: "51% vs 40%", label: "Trial-to-paid" },
+    { value: "+11 pts", label: "Trial-to-paid" },
     { value: "−12%", label: "Cart abandonment" },
   ],
   summary: {
@@ -32,13 +32,6 @@ export const subscriptionJourney: CaseStudy = {
     problem: "Each step had its own break. Checkout **violated 28 usability guidelines**, new subscribers **didn't know what they'd paid for**, cards **expired without anyone noticing**, and people **called support to cancel**, some calling IBD a scam.",
     whatIDid: "I proposed **fixing cancellation first**, so what we learned there would shape every other flow. Then I designed **IBD's first onboarding**, the **alerts for failed payments**, and a **new cart and checkout** with more ways to pay. For account settings, I made the case to **adopt the Dow Jones template** and theme it for IBD.",
     impact: "**51% vs 40% trial-to-paid** with onboarding, **$650,686 recovered** from failed payments, and **12% less cart abandonment**. The work spanned **two shelved attempts and an acquisition**, and came back to me each time.",
-  },
-  featured: {
-    type: "image",
-    src: "/work/subscription-journey/cs4-featured-save-journey.png",
-    width: 1968,
-    height: 905,
-    alt: "Before and after of IBD's cancellation page. The old page pushes a free month with a small \"Proceed with cancellation\" link. The 2022 redesign lists the subscription's benefits and gives \"Keep my subscription\" and \"Proceed with cancellation\" equal weight.",
   },
   facts: [
     { label: "Role", value: "Product Designer, IBD (Dow Jones)" },
@@ -333,7 +326,7 @@ export const subscriptionJourney: CaseStudy = {
         },
         {
           type: "paragraph",
-          text: "About half finished it: 669 of 1,403, or 48%. The biggest drops came at the first step, the webinar, and the last, the investor profile. The ones who went through it converted and stayed at higher rates.",
+          text: "About half finished it: 669 of 1,403, or 48%. The biggest drops came at the webinar step and at the last step, the investor profile. The ones who went through it converted and stayed at higher rates.",
         },
         {
           type: "imageRow",
