@@ -6,7 +6,7 @@ import { wsjQuotePages } from "./wsj-quote-pages"
 
 export type { CaseStudy } from "./types"
 
-export const caseStudies: CaseStudy[] = [wsjQuotePages, swingtraderApp, ibdFoundations, subscriptionJourney]
+export const caseStudies: CaseStudy[] = [wsjQuotePages, subscriptionJourney, ibdFoundations, swingtraderApp]
 
 export function isLive(study: CaseStudy): boolean {
   return (study.status ?? "live") === "live"
